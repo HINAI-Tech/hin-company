@@ -48,9 +48,9 @@ const UI = {
     ar: "لا تكتفِ بالصور. جرّب المنتجات.",
   },
   promoBody: {
-    id: "Empat produk ini kami rancang, bangun, dan rilis sendiri. Buka sekarang, rasakan hasil kerjanya, lalu ceritakan apa yang ingin Anda buat.",
-    en: "We designed, built, and released these four products ourselves. Open them now, feel the quality, then tell us what you want to build.",
-    ar: "صممنا هذه المنتجات الأربعة وبنيناها وأطلقناها بأنفسنا. افتحها الآن وجرّب جودتها، ثم أخبرنا بما تريد بناءه.",
+    id: "Lima produk ini kami rancang, bangun, dan rilis sendiri. Buka sekarang, rasakan hasil kerjanya, lalu ceritakan apa yang ingin Anda buat.",
+    en: "We designed, built, and released these five products ourselves. Open them now, feel the quality, then tell us what you want to build.",
+    ar: "صممنا هذه المنتجات الخمسة وبنيناها وأطلقناها بأنفسنا. افتحها الآن وجرّب جودتها، ثم أخبرنا بما تريد بناءه.",
   },
   promoAsk: { id: "Konsultasi gratis", en: "Free consultation", ar: "استشارة مجانية" },
   promoAll: { id: "Lihat semua produk", en: "See all products", ar: "عرض كل المنتجات" },
@@ -114,7 +114,7 @@ export function PortfolioPromo() {
 
         <ul className="grid grid-cols-2 gap-3 sm:gap-4">
           {live.map((item) => (
-            <li key={item.slug}>
+            <li key={item.slug} className="last:odd:col-span-2">
               <Link
                 href={`/products/${item.slug}`}
                 className="group block overflow-hidden rounded-2xl bg-white text-slate-900 shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-2xl"
@@ -123,7 +123,7 @@ export function PortfolioPromo() {
                   src={item.images[0]}
                   alt=""
                   loading="lazy"
-                  className="aspect-[16/10] w-full object-cover object-top"
+                  className="aspect-[16/10] w-full object-cover object-top [li:last-child:nth-child(odd)_&]:aspect-[16/5]"
                 />
                 <span className="flex items-center gap-2.5 p-3">
                   <ProductIcon product={item} className="hidden h-9 w-9 sm:flex" />

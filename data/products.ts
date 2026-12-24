@@ -2,7 +2,7 @@ import type { Text3 } from "@/data/portfolio-showcase"
 
 /**
  * Produk HINAI Tech untuk /products dan /products/[slug].
- * Fakta diambil dari situs resmi tiap produk (24 Desember 2026).
+ * Fakta diambil dari situs resmi tiap produk (24-25 Desember 2026).
  * Ubah harga atau versi di sini bila situs produknya berubah.
  */
 
@@ -13,7 +13,7 @@ export type Product = {
   name: string
   url: string
   host: string
-  icon: "pos" | "drop" | "schedule" | "globe" | "campus"
+  icon: "pos" | "drop" | "schedule" | "globe" | "campus" | "crm"
   /** Warna latar panel produk */
   tone: string
   kind: Text3
@@ -78,6 +78,31 @@ export const products: Product[] = [
       { title: t("Lanjut dari yang terakhir", "Resumes where it stopped", "يستأنف من حيث توقف"), body: t("Kalau koneksi putus, transfer tidak mengulang dari awal.", "If the connection drops, the transfer does not restart.", "إذا انقطع الاتصال لا يبدأ النقل من جديد.") },
     ],
     images: [IMG + "hindrop-beranda.webp", IMG + "hindrop-aplikasi.webp", IMG + "hindrop-kirim.webp", IMG + "hindrop-pesanan.webp"],
+  },
+  {
+    slug: "hincrm",
+    name: "HINCRM",
+    url: "https://crm.hinaitech.com/",
+    host: "crm.hinaitech.com",
+    icon: "crm",
+    tone: "from-[#0b1b38] to-[#163a78]",
+    kind: t("Aplikasi CRM", "CRM app", "تطبيق إدارة علاقات العملاء"),
+    headline: t("Pelanggan, prospek, dan follow-up dalam satu aplikasi.", "Customers, leads, and follow-ups in one app.", "العملاء والفرص والمتابعة في تطبيق واحد."),
+    summary: t(
+      "HINCRM mencatat pelanggan, transaksi, dan tugas follow-up supaya tidak ada yang terlewat. Data tersimpan di perangkat Anda dan tetap bisa dibuka tanpa internet.",
+      "HINCRM keeps track of customers, deals, and follow-up tasks so nothing slips through. Data stays on your device and opens without internet.",
+      "يسجل HINCRM العملاء والصفقات ومهام المتابعة حتى لا يفوتك شيء. تبقى البيانات على جهازك وتُفتح دون إنترنت."
+    ),
+    price: t("Gratis. Paket berbayar mulai Rp39.000 per bulan", "Free. Paid plans from Rp39,000 per month", "مجاني. الباقات المدفوعة من Rp39.000 شهريًا"),
+    platforms: t("Windows 10 dan 11, Android, serta browser di Mac, Linux, iPhone, dan iPad.", "Windows 10 and 11, Android, and browsers on Mac, Linux, iPhone, and iPad.", "Windows 10 و11 وAndroid، والمتصفح على Mac وLinux وiPhone وiPad."),
+    forWhom: t("UMKM, freelancer, konsultan, tim sales, dan perusahaan dengan banyak cabang.", "Small businesses, freelancers, consultants, sales teams, and multi-branch companies.", "المشاريع الصغيرة والمستقلون والمستشارون وفرق المبيعات والشركات متعددة الفروع."),
+    points: [
+      { title: t("Posisi transaksi terlihat", "See where every deal stands", "موقع كل صفقة أمامك"), body: t("Geser kartu dari kontak pertama sampai menang. Penjualannya langsung masuk laporan.", "Drag a card from first contact to won. The sale goes straight into your reports.", "اسحب البطاقة من أول تواصل حتى إتمام الصفقة، وتدخل المبيعات في التقارير مباشرة.") },
+      { title: t("Follow-up tidak terlupa", "Follow-ups get done", "متابعة لا تُنسى"), body: t("Buat tugas otomatis saat prospek baru masuk, lalu hubungi lewat WhatsApp atau email.", "Create tasks automatically when a lead comes in, then reach out by WhatsApp or email.", "أنشئ المهام تلقائيًا عند وصول عميل محتمل، ثم تواصل عبر واتساب أو البريد.") },
+      { title: t("Tahu sebab penjualan berubah", "Know why sales change", "اعرف سبب تغيّر المبيعات"), body: t("Bandingkan penjualan antarperiode dan lihat siapa yang perlu dihubungi lagi.", "Compare sales between periods and see who to contact again.", "قارن المبيعات بين الفترات واعرف من يجب التواصل معه مجددًا.") },
+      { title: t("Data tetap milik Anda", "Your data stays yours", "بياناتك تبقى ملكك"), body: t("Impor dari Excel, lalu backup dan ekspor kapan saja di semua paket.", "Import from Excel, then back up and export anytime on every plan.", "استورد من Excel، ثم انسخ احتياطيًا وصدّر في أي وقت ضمن كل الباقات.") },
+    ],
+    images: [IMG + "hincrm-dasbor.webp", IMG + "hincrm-pipeline.webp", IMG + "hincrm-pelanggan.webp"],
   },
   {
     slug: "jadwal-pintarku",

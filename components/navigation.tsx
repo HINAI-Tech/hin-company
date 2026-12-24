@@ -16,6 +16,7 @@ import {
   GraduationCap,
   ReceiptText,
   Send,
+  UsersRound,
   ChevronDown,
   Home,
   User,
@@ -64,6 +65,7 @@ const PRODUCT_ICONS = {
   schedule: CalendarDays,
   globe: Globe2,
   campus: GraduationCap,
+  crm: UsersRound,
 } as const
 
 const isExternal = (href: string) => href.startsWith("https://")
