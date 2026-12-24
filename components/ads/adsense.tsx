@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect, useRef } from "react"
-import Script from "next/script"
 import { usePathname } from "next/navigation"
 
 import { useLanguage } from "@/components/language-provider"
@@ -14,13 +13,13 @@ export function AdSenseScript() {
   const pathname = usePathname() ?? "/"
   if (!ADSENSE_CLIENT || NO_ADS.test(pathname)) return null
 
+  // Tag <script> biasa, bukan next/script: tag ini harus sudah ada di <head>
+  // HTML mentah supaya terbaca saat AdSense memverifikasi situs.
   return (
-    <Script
-      id="adsense"
+    <script
       async
-      strategy="afterInteractive"
-      crossOrigin="anonymous"
       src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
+      crossOrigin="anonymous"
     />
   )
 }
