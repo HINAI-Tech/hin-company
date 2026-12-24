@@ -21,7 +21,7 @@ export function Testimonials() {
       name: "Siti Khomsiyah",
       company: "Entepreneur",
       content:
-        "The service is friendly and responsible in completing the tasks until they are finished.",
+        "Bermanfaat banget kak, membantu UMKM aplikasinya",
       rating: 5,
     },
     {
@@ -35,7 +35,7 @@ export function Testimonials() {
       name: "Afifah Khoirunnisa",
       company: "Student",
       content:
-        "The service is friendly and responsible in completing the tasks until they are finished.",
+        "Makasih kak, keren banget tampilan aplikasinya",
       rating: 5,
     },
     {
