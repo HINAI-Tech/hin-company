@@ -1,3 +1,12 @@
+---
+title: Akurasi 99% Bisa Menipu: Memahami Model Machine Learning Pakai Contoh Spam
+date: 2026-12-19
+updated: 2026-12-24
+category: AI & Data
+excerpt: Model dengan akurasi tinggi belum tentu berguna. Kita pakai kotak masuk email untuk memahami akurasi, presisi, dan recall tanpa rumus yang bikin pusing.
+keywords: confusion matrix, presisi dan recall, akurasi machine learning
+imageAlt: Ilustrasi confusion matrix sederhana dengan contoh email spam dan bukan spam
+---
 Bayangkan ada yang menawarkan alat pendeteksi penyakit langka dengan akurasi 99%. Kedengarannya hebat.
 
 Lalu kamu cek cara kerjanya. Ternyata alat itu selalu menjawab "sehat" ke semua orang. Karena yang sakit cuma 1 dari 100, jawabannya benar 99 kali. Akurasinya memang 99%. Gunanya nol.
@@ -57,6 +66,30 @@ Kalau butuh satu angka yang menyeimbangkan keduanya, ada F1-score. Di contoh ini
 4. Datanya mirip kondisi di tempat saya?
 
 Kalau pertanyaan kedua dijawab dengan mengalihkan pembicaraan, kamu sudah dapat jawabannya.
+
+## Mengubah ambang batas
+
+Model biasanya tidak langsung menjawab ya atau tidak. Ia memberi nilai kemungkinan, misalnya 0,72 spam. Kita yang menentukan di angka berapa sebuah email dianggap spam.
+
+![Dampak menurunkan dan menaikkan ambang batas model klasifikasi](/blog-img/akurasi-99-persen-bisa-menipu-1.webp)
+
+Tidak ada ambang yang benar untuk semua keadaan. Filter spam kantor hukum sebaiknya hati-hati karena satu email klien yang hilang bisa berakibat besar. Filter komentar blog bisa lebih galak.
+
+## Data yang bocor tanpa disadari
+
+Akurasi yang terlalu bagus sering bukan kabar gembira. Kemungkinan jawabannya ikut masuk ke data latihan.
+
+Contoh klasik: model memprediksi pasien yang akan dirawat inap dengan akurasi hampir sempurna. Ternyata salah satu kolomnya adalah nomor kamar. Tentu saja yang punya nomor kamar dirawat inap.
+
+Pertanyaan yang perlu diajukan untuk setiap kolom: apakah informasi ini sudah tersedia pada saat prediksi dibuat? Kalau belum, keluarkan.
+
+## Cara menuliskannya di laporan
+
+Alih-alih "model menghasilkan akurasi 92% sehingga dapat disimpulkan sangat baik", coba begini:
+
+> Model mendeteksi 15 dari 20 email spam (recall 75%). Dari 18 email yang ditandai, 3 di antaranya email biasa (presisi 83%). Spam yang lolos umumnya berupa pesan pendek tanpa tautan. Penambahan contoh jenis tersebut dapat dicoba pada penelitian berikutnya.
+
+Kalimatnya lebih panjang, tapi pembaca tahu apa yang bisa dan belum bisa dilakukan model itu. Dosen penguji biasanya lebih menghargai penjelasan semacam ini daripada angka yang diberi huruf tebal.
 
 ## Penutup buat yang sedang skripsi
 

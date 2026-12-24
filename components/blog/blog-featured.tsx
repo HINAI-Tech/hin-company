@@ -13,6 +13,7 @@ ArrowRight,
 } from "lucide-react"
 
 import { sortedBlogPosts } from "@/lib/blog-data"
+import { mainCategory } from "@/lib/blog-categories"
 import { useLanguage } from "@/components/language-provider"
 
 export function BlogFeatured() {
@@ -30,7 +31,7 @@ const featuredPosts = [
   excerpt:
     "Kenali ancaman cyber security yang sering menyerang website serta langkah-langkah praktis untuk meningkatkan keamanan website bisnis Anda.",
   image: "/artikel/hacker.png",
-  category: "Cyber Security",
+  category: "Keamanan Digital",
   date: "2026-06-15",
   readTime: 9,
   href: "/blog/cara-melindungi-website-dari-hacker",
@@ -102,7 +103,7 @@ return ( <section className="py-20 bg-muted/30"> <div className="max-w-7xl mx-au
             <div className="flex flex-wrap items-center gap-3 mb-4 text-xs text-muted-foreground">
 
               <span className="rounded-full bg-primary/10 text-primary px-3 py-1 font-medium">
-                {post.category}
+                {mainCategory(post.category).name}
               </span>
 
               <div className="flex items-center gap-1">

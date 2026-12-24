@@ -1,3 +1,12 @@
+---
+title: Bikin Website Tiga Bahasa, dan Kejutan dari Bahasa Arab
+date: 2026-12-24
+updated: 2026-12-24
+category: Pembuatan Website
+excerpt: Menerjemahkan website bukan sekadar mengganti kata. Ini yang kami temui waktu menambahkan bahasa Inggris dan Arab di website sendiri.
+keywords: website multibahasa, website bahasa arab, RTL website
+imageAlt: Halaman utama HINAI Tech versi bahasa Arab dengan tata letak dari kanan ke kiri
+---
 Kalau kamu perhatikan, di pojok atas website ini ada tombol bahasa. Isinya Indonesia, Inggris, dan Arab.
 
 Kelihatannya fitur kecil. Kami juga mengira begitu. Ternyata ada beberapa kejutan yang layak diceritakan, siapa tahu kamu sedang merencanakan hal yang sama.
@@ -43,6 +52,26 @@ Tanyakan ini:
 3. Siapa yang memperbarui terjemahannya kalau harga berubah?
 
 Kalau nomor dua dan tiga belum terjawab, tunda dulu. Website satu bahasa yang terurus lebih baik daripada tiga bahasa yang dua di antaranya basi.
+
+## Daftar yang mudah terlewat
+
+![Daftar bagian website yang sering lupa diterjemahkan](/blog-img/website-tiga-bahasa-termasuk-arab-1.webp)
+
+Pengunjung yang memilih bahasa Inggris lalu melihat "Nomor telepon wajib diisi" saat mengirim formulir akan ragu apakah pesannya sampai. Bagian kecil seperti ini justru muncul di saat paling penting.
+
+Angka dan tanggal juga perlu perhatian. "03/04/2026" dibaca 3 April di Indonesia dan 4 Maret di Amerika Serikat. Menulis nama bulannya menghindari salah paham.
+
+## Satu alamat atau alamat terpisah?
+
+Ada dua cara umum. Pertama, satu alamat yang isinya berganti sesuai pilihan bahasa. Kedua, alamat terpisah seperti `/en/layanan` dan `/ar/layanan`.
+
+Cara pertama lebih sederhana dan cocok kalau tujuannya memudahkan pengunjung yang sudah datang. Cara kedua lebih baik kalau kamu ingin setiap bahasa ditemukan sendiri di mesin pencari, karena setiap versi punya alamat yang bisa diindeks. Konsekuensinya, jumlah halaman yang harus dirawat ikut berlipat.
+
+Tentukan sejak awal mana yang kamu butuhkan. Pindah dari cara pertama ke cara kedua di tengah jalan bisa dilakukan, tapi cukup merepotkan.
+
+## Menguji bahasa yang tidak kamu kuasai
+
+Kamu tidak harus bisa membaca Arab untuk menemukan masalah tampilannya. Periksa apakah ada teks terpotong, tombol bertumpuk, angka terbalik, atau bagian yang masih berbahasa Indonesia. Setelah tampilannya beres, barulah minta penutur asli membaca maknanya. Dua pemeriksaan itu butuh mata yang berbeda.
 
 ## Kalau jadi, mulai dari sini
 

@@ -1,3 +1,13 @@
+---
+title: Jasa Pembuatan Landing Page: Halaman yang Siap Menyambut Orang dari Iklanmu
+date: 2026-12-02
+updated: 2026-12-24
+category: Landing Page
+excerpt: Iklan mendatangkan orang, landing page yang meyakinkan mereka. Lihat apa saja yang kami siapkan supaya klik iklanmu tidak terbuang.
+keywords: jasa pembuatan landing page, jasa landing page, landing page untuk iklan
+imageAlt: Landing page HINPOS buatan HINAI Tech ditampilkan di laptop
+service: /services/landing-page | Halo HINAI Tech, saya ingin konsultasi pembuatan landing page.
+---
 Bayangkan kamu membayar orang untuk membagikan brosur di jalan. Brosurnya bagus, banyak yang datang. Sampai di toko, lampunya mati dan tidak ada yang menyambut.
 
 Itulah iklan tanpa landing page yang benar. Yang mahal bukan halamannya, tapi pengunjung yang sudah dibayar lalu pergi.
@@ -44,6 +54,35 @@ Kurang cocok kalau kamu butuh banyak halaman, toko dengan ratusan produk, atau b
 3. Setelah disetujui, halaman dikerjakan.
 4. Kamu cek, kami revisi sesuai kesepakatan.
 5. Halaman tayang dan siap menerima iklan.
+
+## Isi halaman, dari atas ke bawah
+
+![Urutan bagian landing page dari atas ke bawah](/blog-img/jasa-pembuatan-landing-page-untuk-iklan-1.webp)
+
+**Kalimat pembuka** menyambung janji di iklan. Kalau iklannya berbunyi "sepatu kerja untuk kaki lebar", halaman harus dibuka dengan hal yang sama, bukan dengan sejarah perusahaan.
+
+**Masalah** ditulis dengan kata yang dipakai pembeli. **Bukti** bisa berupa foto asli, contoh hasil, atau penjelasan proses. **Tanya jawab** menghapus keraguan terakhir: ongkir, garansi, dan lama pengerjaan.
+
+## Contoh perubahan kecil yang terasa
+
+| Sebelum | Sesudah |
+|---|---|
+| Tombol "Submit" | Tombol "Tanya stok ukuran saya" |
+| Formulir berisi 9 kolom | Nama dan nomor WhatsApp |
+| Foto model dari internet | Foto produk di meja sendiri |
+| Harga disembunyikan | Kisaran harga dan apa yang memengaruhinya |
+
+Tidak satu pun dari perubahan itu soal warna. Semuanya soal mengurangi usaha dan keraguan pengunjung.
+
+## Apa yang kami butuhkan darimu
+
+- Satu produk atau layanan yang ingin didorong
+- Siapa yang biasanya membeli, dan kenapa
+- Tiga pertanyaan yang paling sering masuk ke chat
+- Foto asli, walaupun dari HP
+- Iklan yang sedang atau akan dijalankan, kalau ada
+
+Kalau daftar itu belum lengkap, tidak masalah. Bagian yang kosong bisa kita isi bersama saat konsultasi. Yang penting, keputusannya berdasarkan pembelimu, bukan berdasarkan tren desain bulan ini.
 
 ## Pertanyaan yang sering muncul
 

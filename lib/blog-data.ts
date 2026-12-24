@@ -17,8 +17,8 @@ export const blogPosts: BlogPost[] = [
       "Manfaat Video Animasi 2D dan 3D untuk Promosi, Pendidikan, dan Bisnis",
     excerpt:
       "Pelajari manfaat video animasi 2D dan 3D untuk promosi, pendidikan, dan bisnis. Kenali perbedaan, proses produksi, contoh penerapan, serta solusi animasi dari HINAI Tech.",
-    image: "/artikel/manfaat-video-animasi-2d-3d.jpg",
-    category: "Animation, AR/VR & IoT",
+    image: "/blog-img/video-animasi-2d-3d.webp",
+    category: "AR & Animasi",
     date: "2026-11-03",
     readTime: 15,
     slug: "manfaat-video-animasi-2d-3d-promosi-pendidikan-bisnis",
@@ -29,9 +29,8 @@ export const blogPosts: BlogPost[] = [
       "Mengenal Artificial Intelligence, Machine Learning, dan Deep Learning serta Penerapannya dalam Dunia Bisnis",
     excerpt:
       "Pelajari pengertian Artificial Intelligence, Machine Learning, dan Deep Learning, perbedaan, cara kerja, contoh penerapan, manfaat, serta implementasinya untuk bisnis modern.",
-    image:
-      "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?auto=format&fit=crop&fm=jpg&q=85&w=1200",
-    category: "Artificial Intelligence",
+    image: "/blog-img/mengenal-ai-machine-learning.webp",
+    category: "AI & Data",
     date: "2026-11-02",
     readTime: 15,
     slug:
@@ -43,8 +42,8 @@ export const blogPosts: BlogPost[] = [
       "Aplikasi Web, Mobile, dan Desktop: Apa Perbedaan dan Keunggulannya?",
     excerpt:
       "Kenali perbedaan aplikasi web, mobile, dan desktop dari cara kerja, kelebihan, kekurangan, teknologi, biaya pengembangan, hingga cara memilih solusi yang tepat untuk bisnis.",
-    image: "/artikel/aplikasi-web-mobile-desktop.jpg",
-    category: "Teknologi",
+    image: "/blog-img/aplikasi-web-mobile-desktop.webp",
+    category: "Pembuatan Aplikasi",
     date: "2026-11-01",
     readTime: 18,
     slug:
@@ -56,7 +55,7 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "Biaya pembuatan website bervariasi tergantung jenis, fitur, desain, dan kompleksitasnya. Temukan faktor-faktor yang memengaruhi harga website.",
     image: "/artikel/why-choose-us.png",
-    category: "Website Development",
+    category: "Pembuatan Website",
     date: "2026-10-31",
     readTime: 9,
     slug: "berapa-biaya-pembuatan-website-faktor-yang-memengaruhi-harga",     
@@ -65,8 +64,8 @@ export const blogPosts: BlogPost[] = [
     title: "Mengapa Bisnis Membutuhkan Website Profesional di Era Digital?",
     excerpt:
       "Website profesional adalah fondasi penting untuk membangun kehadiran digital bisnis, meningkatkan kredibilitas, dan memperluas jangkauan pasar.",
-    image: "/artikel/butuh-website.jpg",
-    category: "Website Development",
+    image: "/blog-img/mengapa-bisnis-butuh-website.webp",
+    category: "Pembuatan Website",
     date: "2026-10-30",
     readTime: 8,
     slug: "mengapa-bisnis-butuh-website-profesional",
@@ -75,8 +74,8 @@ export const blogPosts: BlogPost[] = [
     title: "Website vs Landing Page: Perbedaan, Fungsi, dan Kegunaannya",
     excerpt:
       "Masih bingung memilih website atau landing page untuk bisnis? Kenali perbedaan, fungsi, kelebihan, kekurangan, biaya, serta kapan bisnis membutuhkan keduanya.",
-    image: "/artikel/landing-web.jpg",
-    category: "Website & Landing Page",
+    image: "/blog-img/website-vs-landing-page-cover.webp",
+    category: "Landing Page",
     date: "2026-10-29",
     readTime: 12,
     slug: "website-vs-landing-page",
@@ -87,7 +86,7 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "Solusi jasa pembuatan website profesional untuk bisnis, UMKM, perusahaan, dan institusi pendidikan di Bandar Lampung.",
     image: "/jasaweb_mufid-t.png",
-    category: "Website Development",
+    category: "Pembuatan Website",
     date: "2026-06-15",
     readTime: 7,
     slug: "jasa-pembuatan-website-bandar-lampung",
@@ -96,8 +95,8 @@ export const blogPosts: BlogPost[] = [
     title: "Apa Itu Website? Pengertian, Fungsi, Jenis, dan Manfaatnya untuk Bisnis",
     excerpt:
       "Pelajari pengertian website, fungsi, jenis, dan manfaatnya sebagai sarana informasi, branding, dan pengembangan bisnis digital.",
-    image: "/artikel/apa-itu-website.jpg",
-    category: "Website Development",
+    image: "/blog-img/apa-itu-website.webp",
+    category: "Pembuatan Website",
     date: "2026-10-28",
     readTime: 7,
     slug: "apa-itu-website",
@@ -107,7 +106,7 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "Landing page adalah halaman fokus untuk meningkatkan konversi iklan digital seperti Meta Ads dan Google Ads secara maksimal.",
     image: "/Jasa Landing Page/1.png",
-    category: "Marketing",
+    category: "Landing Page",
     date: "2026-06-15",
     readTime: 5,
     slug: "apa-itu-landing-page",
@@ -127,7 +126,7 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "Pemanfaatan AI untuk UMKM dalam meningkatkan efisiensi operasional, menghemat biaya, dan meningkatkan konversi penjualan secara otomatis.",
     image: "/artikel/ai-services.png",
-    category: "AI",
+    category: "AI & Data",
     date: "2026-01-08",
     readTime: 7,
     slug: "ai-automation-untuk-bisnis-kecil",
@@ -137,7 +136,7 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "Panduan lengkap keamanan website modern untuk melindungi bisnis dari serangan siber, malware, dan kebocoran data sensitif perusahaan.",
     image: "/artikel/hacker.png",
-    category: "Security",
+    category: "Keamanan Digital",
     date: "2026-01-05",
     readTime: 5,
     slug: "cara-melindungi-website-dari-hacker",

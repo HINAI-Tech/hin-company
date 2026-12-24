@@ -21,19 +21,13 @@ import {
 } from "lucide-react"
 
 import { setBlogFilter, useBlogFilter } from "@/lib/blog-filter"
+import { groupByCategory } from "@/lib/blog-categories"
 import { sortedBlogPosts } from "@/lib/blog-data"
 
 export function BlogSidebar() {
   const { query, category: activeCategory } = useBlogFilter()
 
-  const categories = Array.from(
-    new Set(sortedBlogPosts.map((post) => post.category))
-  ).map((name) => ({
-    name,
-    count: sortedBlogPosts.filter(
-      (post) => post.category === name
-    ).length,
-  }))
+  const categories = groupByCategory(sortedBlogPosts)
 
   const tags = [
     "Website",
@@ -107,22 +101,43 @@ export function BlogSidebar() {
               <span>{sortedBlogPosts.length}</span>
             </Button>
 
-            {categories.map((category) => (
-              <button
-                key={category.name}
-                type="button"
-                aria-pressed={activeCategory === category.name}
-                onClick={() => setBlogFilter({ query: "", category: category.name }, true)}
-                className={`flex w-full items-center justify-between gap-3 rounded-md px-4 py-2 text-start text-sm transition-colors hover:bg-primary/10 hover:text-primary ${
-                  activeCategory === category.name ? "bg-primary/10 font-medium text-primary" : ""
-                }`}
-              >
-                <span>{category.name}</span>
-                <span className="text-muted-foreground">
-                  {category.count}
-                </span>
-              </button>
-            ))}
+            {categories.map((main) => {
+              const open = main.name === activeCategory || main.groups.some((sub) => sub.name === activeCategory)
+              const row = "flex w-full items-center justify-between gap-3 rounded-md py-2 text-start text-sm transition-colors hover:bg-primary/10 hover:text-primary"
+
+              return (
+                <div key={main.slug}>
+                  <button
+                    type="button"
+                    aria-expanded={main.groups.length > 1 ? open : undefined}
+                    aria-pressed={activeCategory === main.name}
+                    onClick={() => setBlogFilter({ query: "", category: main.name }, true)}
+                    className={`${row} px-4 font-medium ${open ? "bg-primary/10 text-primary" : ""}`}
+                  >
+                    <span>{main.name}</span>
+                    <span className="text-muted-foreground">{main.posts.length}</span>
+                  </button>
+
+                  {/* Subkategori hanya dibuka untuk kategori yang sedang dipilih */}
+                  {open && main.groups.length > 1 && (
+                    <div className="ms-4 mt-1 border-s border-border ps-2">
+                      {main.groups.map((sub) => (
+                        <button
+                          key={sub.name}
+                          type="button"
+                          aria-pressed={activeCategory === sub.name}
+                          onClick={() => setBlogFilter({ query: "", category: sub.name }, true)}
+                          className={`${row} px-3 ${activeCategory === sub.name ? "font-medium text-primary" : "text-muted-foreground"}`}
+                        >
+                          <span>{sub.name}</span>
+                          <span>{sub.posts.length}</span>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )
+            })}
 
           </div>
         </CardContent>

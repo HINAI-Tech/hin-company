@@ -1,3 +1,13 @@
+---
+title: Jasa Pembuatan Aplikasi AR untuk Media Pembelajaran, dari Ide sampai Siap Dipakai
+date: 2026-11-26
+updated: 2026-12-24
+category: AR & Animasi
+excerpt: Punya materi yang susah dibayangkan siswa? Lihat bagaimana kami mengubahnya menjadi objek 3D di layar ponsel, dan apa saja yang disiapkan.
+keywords: jasa pembuatan aplikasi AR, aplikasi AR media pembelajaran, jasa augmented reality
+imageAlt: Menu dan hasil pemindaian aplikasi AR budaya Lampung buatan HINAI Tech
+service: /services/ar-development | Halo HINAI Tech, saya ingin konsultasi pembuatan aplikasi AR.
+---
 Guru menggambar limas di papan tulis. Siswa di baris belakang melihat segitiga.
 
 Augmented reality menutup jarak itu. Arahkan kamera ke gambar, dan bendanya muncul di atas meja. Bisa diputar, didekati, dilihat dari belakang.
@@ -42,6 +52,35 @@ Cerita di baliknya ada di artikel [belajar geometri dari Siger](/blog/belajar-ge
 Bagian teknis bisa kami kerjakan: aplikasi, model 3D, dan dokumentasi pembuatannya. Instrumen, pengambilan data, dan analisisnya tetap milikmu, karena itulah penelitianmu.
 
 Sampaikan jadwal validasi ahli dan uji lapangan sejak awal. Revisi dari validator hampir pasti ada, dan lebih enak kalau waktunya sudah disisihkan.
+
+## Materi apa saja yang cocok?
+
+| Bidang | Contoh objek | Kenapa cocok |
+|---|---|---|
+| Matematika | Bangun ruang dan jaring-jaring | Bisa diputar dan dibandingkan |
+| Biologi | Organ tubuh, sel | Sulit dilihat langsung |
+| Geografi | Lapisan bumi, gunung api | Skalanya terlalu besar |
+| Sejarah dan budaya | Rumah adat, artefak | Tidak semua siswa bisa berkunjung |
+| Kejuruan | Mesin dan komponennya | Mengurangi risiko di praktik awal |
+
+![Tujuh tahap membuat aplikasi AR untuk pembelajaran](/blog-img/jasa-pembuatan-aplikasi-ar-media-pembelajaran-1.webp)
+
+## Menyiapkan naskah materi
+
+Aplikasi yang bagus dimulai dari naskah yang jelas. Untuk setiap objek, siapkan:
+
+- Nama dan penjelasan singkat, dua sampai tiga kalimat
+- Bagian yang harus bisa dilihat dari dekat
+- Satu pertanyaan yang ingin dijawab siswa setelah melihatnya
+- Sumber informasi yang bisa dipertanggungjawabkan
+
+Butir ketiga paling membantu. Tanpa pertanyaan, siswa akan memutar model 3D selama satu menit, bilang "keren", lalu berhenti. Dengan pertanyaan, mereka mencari sesuatu.
+
+## Yang perlu dipikirkan setelah aplikasi selesai
+
+Siapa yang membagikannya ke siswa? Bagaimana kalau ada HP yang tidak mendukung? Apakah gambar penandanya dicetak di buku, kartu, atau poster?
+
+Kami biasanya menyarankan mencetak penanda dalam ukuran cukup besar di kertas doff, dan menyiapkan satu perangkat cadangan untuk demonstrasi. Aplikasi yang sudah jadi tapi tidak pernah dibuka di kelas belum menyelesaikan apa pun.
 
 ## Pertanyaan yang sering muncul
 

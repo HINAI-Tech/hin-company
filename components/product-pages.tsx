@@ -3,12 +3,13 @@
 import Link from "next/link"
 import { useState } from "react"
 import {
-  ArrowUpRight, CalendarDays, CircleCheck, Globe2, GraduationCap, MessageCircle, ReceiptText, Send,
+  ArrowUpRight, BookOpen, CalendarDays, CircleCheck, Download, Globe2, GraduationCap, MessageCircle, ReceiptText, Send,
 } from "lucide-react"
 
 import { useLanguage } from "@/components/language-provider"
 import { CAPTIONS, type Text3 } from "@/data/portfolio-showcase"
 import { getProduct, products, type Product } from "@/data/products"
+import type { ProductGuide } from "@/lib/product-guide"
 
 const ICONS = { pos: ReceiptText, drop: Send, schedule: CalendarDays, globe: Globe2, campus: GraduationCap }
 
@@ -22,6 +23,8 @@ const UI = {
   open: { id: "Buka", en: "Open", ar: "افتح" },
   detail: { id: "Lihat ringkasan", en: "Quick look", ar: "نظرة سريعة" },
   ask: { id: "Tanya lewat WhatsApp", en: "Ask on WhatsApp", ar: "اسأل عبر واتساب" },
+  read: { id: "Baca buku panduan", en: "Read the user guide", ar: "اقرأ دليل الاستخدام" },
+  download: { id: "Unduh PDF", en: "Download PDF", ar: "تنزيل PDF" },
   price: { id: "Harga", en: "Price", ar: "السعر" },
   platforms: { id: "Bisa dipakai di", en: "Available on", ar: "متوفر على" },
   forWhom: { id: "Cocok untuk", en: "Made for", ar: "مناسب لـ" },
@@ -109,7 +112,7 @@ export function ProductsOverview() {
   )
 }
 
-export function ProductDetail({ slug }: { slug: string }) {
+export function ProductDetail({ slug, guide }: { slug: string; guide?: ProductGuide | null }) {
   const { language } = useLanguage()
   const [active, setActive] = useState(0)
   const product = getProduct(slug)
@@ -152,6 +155,22 @@ export function ProductDetail({ slug }: { slug: string }) {
                 <MessageCircle className="h-5 w-5" aria-hidden="true" />
                 {UI.ask[language]}
               </a>
+
+              {guide && (
+                <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+                  <Link
+                    href={`/products/${product.slug}/panduan`}
+                    className="inline-flex items-center gap-2 rounded-full bg-[#ffd43b] px-6 py-3 font-bold text-slate-900 transition hover:bg-[#ffe066]"
+                  >
+                    <BookOpen className="h-5 w-5" aria-hidden="true" />
+                    {UI.read[language]}
+                  </Link>
+                  <a href={guide.file} download className="inline-flex items-center gap-2 border-b border-white/60 pb-0.5 font-semibold transition hover:border-white">
+                    <Download className="h-4 w-4" aria-hidden="true" />
+                    {UI.download[language]} <bdi className="font-normal text-white/80">({guide.size})</bdi>
+                  </a>
+                </div>
+              )}
             </div>
 
             <figure>

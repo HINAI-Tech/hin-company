@@ -1,3 +1,12 @@
+---
+title: Menulis Kalimat Pembuka Landing Page: Berhenti Bilang "Solusi Terbaik"
+date: 2026-12-21
+updated: 2026-12-24
+category: Landing Page
+excerpt: Kalimat paling atas menentukan orang lanjut membaca atau kabur. Ini cara menulisnya, lengkap dengan contoh sebelum dan sesudah.
+keywords: headline landing page, copywriting landing page, cara menulis headline
+imageAlt: Ilustrasi kalimat pembuka yang dicoret dan ditulis ulang di halaman web
+---
 Coba buka lima website perusahaan secara acak. Kemungkinan besar kamu akan menemukan "Solusi Terbaik untuk Bisnis Anda" atau saudaranya.
 
 Tidak salah. Cuma tidak ada isinya. Kalimat itu bisa ditempel di website asuransi, pabrik paku, atau jasa sedot WC, dan tetap nyambung. Kalau kalimatmu bisa dipakai pesaing tanpa diubah, berarti belum jadi.
@@ -49,6 +58,35 @@ Tulis minimal sepuluh versi. Tiga yang pertama biasanya klise, dan itu wajar.
 Setelah kalimat besar, beri satu dua kalimat penjelas berisi hal yang belum tersebut. Lalu tombol dengan kata kerja yang jelas.
 
 "Kirim" itu dingin. "Pelajari Lebih Lanjut" itu PR. Bandingkan dengan "Lihat harga paket" atau "Tanya jadwal kosong". Orang tahu persis apa yang terjadi setelah menekannya.
+
+## Latihan mengubah satu kalimat, langkah demi langkah
+
+Kalimat awal: "Jasa Kebersihan Rumah Profesional dan Terpercaya."
+
+![Enam langkah memperbaiki kalimat pembuka landing page](/blog-img/kalimat-pembuka-landing-page-1.webp)
+
+- **Siapa:** pasangan yang bekerja dan pulang malam.
+- **Hasil:** rumah bersih saat mereka tiba.
+- **Angka:** dua petugas, tiga jam.
+- **Buang:** "profesional", "terpercaya".
+
+Hasilnya: "Pulang kerja, rumah sudah bersih. Dua petugas, tiga jam, mulai pagi saat kamu berangkat."
+
+Sekarang orang bisa membayangkan harinya. Kata "terpercaya" tidak perlu ditulis, karena akan dibuktikan oleh foto petugas, ulasan, dan penjelasan soal keamanan kunci rumah di bagian bawah.
+
+## Menguji dua versi tanpa alat mahal
+
+Kamu tidak butuh perangkat uji khusus. Beberapa cara sederhana:
+
+- Pasang dua kalimat berbeda di status WhatsApp pada hari yang berbeda, lihat mana yang memancing pertanyaan.
+- Tunjukkan dua versi ke sepuluh orang selama lima detik, lalu minta mereka menceritakan ulang.
+- Kalau memasang iklan, jalankan dua judul dengan gambar yang sama.
+
+Pilih yang paling mudah diceritakan ulang, bukan yang paling dipuji. Orang memuji kalimat yang indah, tapi mengingat kalimat yang jelas.
+
+## Kata yang sebaiknya dicurigai
+
+Terbaik, terpercaya, berkualitas, inovatif, solusi, terdepan, premium. Kata-kata ini tidak dilarang, tapi setiap kali muncul, tanyakan: apa buktinya? Kalau ada buktinya, tulis buktinya saja. "Garansi 30 hari" bekerja lebih keras daripada "berkualitas".
 
 ## Tes baca keras-keras
 

@@ -9,7 +9,7 @@ const articleUrl =
   "https://hinaitech.com/blog/manfaat-video-animasi-2d-3d-promosi-pendidikan-bisnis"
 
 const articleImage =
-  "/artikel/manfaat-video-animasi-2d-3d.jpg"
+  "/blog-img/video-animasi-2d-3d.webp"
 
 const articleTitle =
   "Manfaat Video Animasi 2D dan 3D untuk Promosi, Pendidikan, dan Bisnis"

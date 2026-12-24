@@ -16,7 +16,7 @@ const ARTICLE_URL = `${SITE_URL}/blog/${ARTICLE_SLUG}`;
 const ARTICLE_IMAGE = "/artikel/why-choose-us.png";
 
 const IMAGE_SOURCE =
-  "https://unsplash.com/";
+  "/lisensi-gambar";
 
 const TITLE =
   "Berapa Biaya Pembuatan Website? Faktor yang Memengaruhi Harga";
@@ -773,7 +773,7 @@ export default function WebsiteCostArticle() {
                   rel="noopener noreferrer"
                   className="font-semibold text-blue-700 underline underline-offset-2 hover:text-blue-900"
                 >
-                  Unsplash
+                  HINAI Tech
                 </a>
                 .
               </figcaption>

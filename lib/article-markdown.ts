@@ -28,6 +28,12 @@ const cells = (line: string) => line.trim().replace(/^\||\|$/g, "").split("|").m
 export const slugifyHeading = (text: string) =>
   text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "")
 
+/** Membuang bagian --- di atas file. */
+export const stripFrontmatter = (text: string) => text.replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").replace(/^---\n[\s\S]*?\n---\n?/, "")
+
+export const articleImages = (markdown: string) =>
+  Array.from(markdown.matchAll(/^!\[([^\]]*)\]\(([^)]+)\)$/gm)).map(([, alt, src]) => ({ src, alt }))
+
 export function renderArticle(markdown: string): string[] {
   const blocks: string[] = []
 
@@ -44,7 +50,7 @@ export function renderArticle(markdown: string): string[] {
 
     const image = lines[0].match(/^!\[([^\]]*)\]\(([^)]+)\)$/)
     if (image) {
-      blocks.push(`<figure><img src="${escape(image[2])}" alt="${escape(image[1])}" loading="lazy" decoding="async" /><figcaption>${inline(image[1])}</figcaption></figure>`)
+      blocks.push(`<figure><img src="${escape(image[2])}" alt="${escape(image[1])}" loading="lazy" decoding="async" /><figcaption><span>${inline(image[1])}</span> <a href="/lisensi-gambar">Sumber gambar: HINAI Tech</a></figcaption></figure>`)
     } else if (lines[0].startsWith("|")) {
       const [head, , ...rows] = lines
       const th = cells(head).map((cell) => `<th scope="col">${inline(cell)}</th>`).join("")

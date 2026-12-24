@@ -1,3 +1,12 @@
+---
+title: "Logonya Kurang Greget, Kak": Cara Bikin Brief Biar Revisi Tidak Sampai Sepuluh Kali
+date: 2026-12-13
+updated: 2026-12-24
+category: Konten & Desain
+excerpt: Revisi logo yang tidak selesai-selesai biasanya bukan karena desainernya, tapi karena brief-nya. Pakai enam pertanyaan ini sebelum mulai.
+keywords: brief desain logo, cara membuat brief, revisi logo
+imageAlt: Variasi logo HINAI Tech dalam beberapa bentuk dan warna
+---
 Desainer mengirim konsep pertama. Kamu balas, "Bagus sih, tapi kurang greget."
 
 Dikirim lagi. "Hmm, coba lebih elegan tapi tetap fun."
@@ -48,6 +57,32 @@ Lakukan lima tes ini. Tidak butuh aplikasi apa pun.
 ![Salah satu variasi logo HINAI Tech](/portfolio-img/karya/desain-logo-2.webp)
 
 Logo kami sendiri punya beberapa variasi, karena bentuk yang pas di header website belum tentu pas di foto profil yang bulat.
+
+## Contoh brief yang sudah jadi
+
+Ini contoh rekaan untuk usaha kue rumahan, supaya kamu punya gambaran seberapa detail yang dibutuhkan:
+
+> **Usaha:** kue kering rumahan, dijual lewat WhatsApp dan bazar.
+> **Pembeli:** ibu usia 30 sampai 50, membeli untuk hampers dan arisan.
+> **Dipasang di:** stiker toples 5 cm, foto profil, spanduk bazar.
+> **Suka:** logo yang hurufnya tebal dan gampang dibaca dari jauh.
+> **Tidak mau:** gambar topi koki, warna ungu, tulisan sambung yang susah dibaca.
+> **Yang memutuskan:** saya sendiri.
+> **Tenggat:** tiga minggu, sebelum pesanan Lebaran.
+
+Tujuh baris. Tapi seorang desainer langsung tahu bahwa logonya harus terbaca di stiker lima sentimeter, dan itu sudah menghapus separuh kemungkinan yang salah.
+
+![Tujuh tahap pengerjaan logo dari brief sampai serah terima](/blog-img/cara-bikin-brief-logo-1.webp)
+
+## Cara memberi masukan yang berguna
+
+Tunda komentar sehari. Reaksi pertama sering soal selera, reaksi kedua lebih banyak soal fungsi.
+
+Lalu tulis masukan dalam satu pesan, bukan dua belas pesan terpisah. Urutkan dari yang paling penting. Sebutkan masalahnya, bukan solusinya: "Dari jauh hurufnya menyatu" memberi desainer ruang untuk mencari jalan keluar terbaik, sedangkan "Gedein hurufnya 20 persen" belum tentu menyelesaikan masalah.
+
+## Kapan logo lama perlu diganti?
+
+Tidak harus karena bosan. Alasan yang lebih kuat: tidak terbaca di ukuran kecil, jenis usahanya sudah berubah, atau terlalu mirip pesaing. Kalau pelanggan sudah mengenalinya, pertimbangkan merapikan bentuk lama, bukan membuang semuanya.
 
 ## File yang harus kamu terima
 

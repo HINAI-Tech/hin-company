@@ -10,7 +10,7 @@ const ARTICLE_PATH =
 const ARTICLE_URL = `${SITE_URL}${ARTICLE_PATH}`;
 
 const ARTICLE_IMAGE =
-  "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&fm=jpg&q=85&w=1800";
+  "/blog-img/aplikasi-web-mobile-desktop.webp";
 
 const WHATSAPP_URL =
   "https://wa.me/6282144137914?text=Halo%20HINAI%20Tech%2C%20saya%20ingin%20konsultasi%20pengembangan%20aplikasi.";
@@ -540,7 +540,7 @@ export default function ArticlePage() {
             <div className="overflow-hidden rounded-3xl bg-slate-100 shadow-xl">
               <img
                 src={ARTICLE_IMAGE}
-                alt="Seseorang memegang smartphone yang menampilkan dashboard informasi digital"
+                alt="Ilustrasi aplikasi desktop, web, dan mobile buatan HINAI Tech"
                 width="1800"
                 height="1200"
                 fetchPriority="high"
@@ -548,26 +548,8 @@ export default function ArticlePage() {
               />
             </div>
             <figcaption className="mt-3 text-center text-xs leading-6 text-slate-500">
-              Ilustrasi aplikasi mobile dengan dashboard data digital. Foto
-              oleh{" "}
-              <a
-                href="https://unsplash.com/@balazsketyi"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-blue-700 underline"
-              >
-                Balázs Kétyi
-              </a>{" "}
-              melalui{" "}
-              <a
-                href="https://unsplash.com/photos/smartphone-displaying-environmental-data-dashboard-sScmok4Iq1o"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-blue-700 underline"
-              >
-                Unsplash
-              </a>
-              .
+              Ilustrasi aplikasi desktop, web, dan mobile.{" "}
+              <a href="/lisensi-gambar" className="underline">Sumber gambar: HINAI Tech</a>
             </figcaption>
           </figure>
 

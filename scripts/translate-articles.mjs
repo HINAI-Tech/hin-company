@@ -66,11 +66,11 @@ for (const file of files) {
 // Artikel di content/blog/*.md: pakai pengubah yang sama dengan situsnya,
 // supaya potongan teksnya persis seperti yang tampil di halaman.
 const code = ts.transpile(fs.readFileSync("lib/article-markdown.ts", "utf8"), { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 })
-const { renderArticle } = await import(`data:text/javascript;base64,${Buffer.from(code).toString("base64")}`)
+const { renderArticle, stripFrontmatter } = await import(`data:text/javascript;base64,${Buffer.from(code).toString("base64")}`)
 
 if (fs.existsSync("content/blog")) {
-  for (const name of fs.readdirSync("content/blog").filter((item) => item.endsWith(".md"))) {
-    const html = renderArticle(fs.readFileSync(path.join("content/blog", name), "utf8")).join("")
+  for (const name of fs.readdirSync("content/blog").filter((item) => item.endsWith(".md") && !item.startsWith("_"))) {
+    const html = renderArticle(stripFrontmatter(fs.readFileSync(path.join("content/blog", name), "utf8"))).join("")
     const texts = html.replace(/<code>.*?<\/code>/g, "<i>").split(/<[^>]+>/)
     for (const alt of html.matchAll(/alt="([^"]*)"/g)) texts.push(alt[1])
     for (const text of texts) {

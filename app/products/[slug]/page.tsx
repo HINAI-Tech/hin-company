@@ -3,6 +3,7 @@ import { notFound } from "next/navigation"
 
 import { ProductDetail } from "@/components/product-pages"
 import { getProduct, products } from "@/data/products"
+import { getProductGuide } from "@/lib/product-guide"
 
 type Props = { params: { slug: string } }
 
@@ -30,5 +31,5 @@ export function generateMetadata({ params }: Props): Metadata {
 export default function ProductPage({ params }: Props) {
   if (!getProduct(params.slug)) notFound()
 
-  return <ProductDetail slug={params.slug} />
+  return <ProductDetail slug={params.slug} guide={getProductGuide(params.slug)} />
 }

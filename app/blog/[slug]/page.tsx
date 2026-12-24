@@ -9,7 +9,9 @@ import { ArrowLeft } from "lucide-react"
 import { ServiceCta } from "@/components/blog/service-cta"
 import { AdUnit } from "@/components/ads/adsense"
 import { blogArticles, getBlogArticle } from "@/data/blog-articles"
-import { renderArticle } from "@/lib/article-markdown"
+import { articleImages, renderArticle, stripFrontmatter } from "@/lib/article-markdown"
+import { mainCategory } from "@/lib/blog-categories"
+import { imageCredit } from "@/lib/image-credit"
 import { SITE_URL } from "@/lib/site"
 
 type Props = { params: { slug: string } }
@@ -55,7 +57,8 @@ export default function BlogArticlePage({ params }: Props) {
   const post = getBlogArticle(params.slug)
   if (!post) notFound()
 
-  const markdown = fs.readFileSync(path.join(process.cwd(), "content/blog", `${post.slug}.md`), "utf8")
+  const main = mainCategory(post.category)
+  const markdown = stripFrontmatter(fs.readFileSync(path.join(process.cwd(), "content/blog", `${post.slug}.md`), "utf8"))
   const blocks = renderArticle(markdown)
 
   // Iklan diletakkan sebelum subjudul di sekitar tengah, tidak memotong paragraf.
@@ -69,7 +72,10 @@ export default function BlogArticlePage({ params }: Props) {
       "@type": "BlogPosting",
       headline: post.title,
       description: post.excerpt,
-      image: SITE_URL + post.image,
+      // Setiap gambar membawa keterangan pemilik dan lisensinya untuk Google Gambar.
+      image: [{ src: post.image, alt: post.imageAlt }, ...articleImages(markdown)].map(imageCredit),
+      articleSection: main.name,
+      keywords: post.keywords.join(", "),
       datePublished: post.date,
       dateModified: post.updated,
       inLanguage: "id",
@@ -83,7 +89,8 @@ export default function BlogArticlePage({ params }: Props) {
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "HINAI Tech", item: SITE_URL },
         { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
-        { "@type": "ListItem", position: 3, name: post.title, item: url },
+        { "@type": "ListItem", position: 3, name: main.name, item: `${SITE_URL}/blog/kategori/${main.slug}` },
+        { "@type": "ListItem", position: 4, name: post.title, item: url },
       ],
     },
   ]
@@ -98,9 +105,12 @@ export default function BlogArticlePage({ params }: Props) {
       </Link>
 
       <header className="mt-6">
-        <Link href={`/blog?kategori=${encodeURIComponent(post.category)}`} className="inline-flex rounded-full bg-primary/10 px-3 py-1 text-sm font-medium text-primary hover:bg-primary/20">
-          {post.category}
-        </Link>
+        <div className="flex flex-wrap items-center gap-3 text-sm">
+          <Link href={`/blog/kategori/${main.slug}`} className="inline-flex rounded-full bg-primary/10 px-3 py-1 font-medium text-primary hover:bg-primary/20">
+            {main.name}
+          </Link>
+          {post.category !== main.name && <span className="text-muted-foreground">{post.category}</span>}
+        </div>
         <h1 className="mt-4 text-balance text-3xl font-bold leading-tight text-foreground md:text-5xl md:leading-[1.15]">{post.title}</h1>
         <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{post.excerpt}</p>
         <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 border-y border-border py-4 text-sm text-muted-foreground">
@@ -112,7 +122,9 @@ export default function BlogArticlePage({ params }: Props) {
 
       <figure className="mt-8">
         <img src={post.image} alt={post.imageAlt} width={1200} height={675} fetchPriority="high" className="h-auto w-full rounded-2xl" />
-        <figcaption className="mt-3 text-center text-sm text-muted-foreground">Gambar: HINAI Tech</figcaption>
+        <figcaption className="mt-3 text-center text-sm text-muted-foreground">
+          <a href="/lisensi-gambar" className="underline-offset-4 hover:underline">Sumber gambar: HINAI Tech</a>
+        </figcaption>
       </figure>
 
       <div className="article-body mt-10" dangerouslySetInnerHTML={{ __html: blocks.slice(0, split).join("") }} />

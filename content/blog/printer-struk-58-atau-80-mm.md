@@ -1,3 +1,12 @@
+---
+title: Printer Struk 58 mm atau 80 mm? Jangan Salah Beli, Ini Bedanya
+date: 2026-12-22
+updated: 2026-12-24
+category: Kasir & Toko
+excerpt: Beda dua sentimeter ternyata berpengaruh ke isi struk, kecepatan, dan biaya kertas. Panduan memilih printer thermal untuk toko dan rumah makan.
+keywords: printer thermal 58 vs 80, printer struk kasir, kertas thermal
+imageAlt: Ilustrasi dua struk belanja selebar 58 mm dan 80 mm yang disandingkan
+---
 Printer struk termasuk barang yang dibeli sekali, lalu disesali atau disyukuri bertahun-tahun. Untungnya pilihan utamanya cuma dua: kertas 58 mm atau 80 mm.
 
 ## Bedanya bukan cuma lebar kertas
@@ -47,6 +56,36 @@ Kertas thermal tidak memakai tinta. Tulisannya muncul karena panas, jadi panas j
 Kalau struknya dipakai untuk garansi, sarankan pelanggan memotretnya. Bon yang jadi kertas putih polos dalam beberapa bulan itu bukan sulap, memang begitu sifat kertasnya.
 
 Hasil cetak bergaris putih memanjang? Matikan printer, tunggu dingin, lalu bersihkan kepala cetaknya dengan kapas dan sedikit alkohol.
+
+## Menghitung biaya kertas
+
+Harga gulungan bukan ukuran yang adil, karena panjangnya berbeda. Yang perlu dibandingkan adalah biaya per struk.
+
+Rumusnya: harga gulungan dibagi panjang gulungan, dikali panjang rata-rata strukmu.
+
+Contoh rekaan: gulungan 58 mm sepanjang 15 meter seharga Rp4.000, dan strukmu rata-rata 20 cm. Satu gulungan cukup untuk 75 struk, berarti sekitar Rp53 per struk. Kalau transaksimu 100 per hari, biayanya Rp5.300 sehari.
+
+![Contoh menghitung biaya kertas struk per transaksi](/blog-img/printer-struk-58-atau-80-mm-1.webp)
+
+Struk yang sama di kertas 80 mm biasanya lebih pendek karena isinya muat berjejer. Jadi kertas yang lebih mahal belum tentu lebih boros. Ukur strukmu sendiri sebelum memutuskan.
+
+## Memasang printer pertama kali
+
+1. Pasang kertas dengan sisi yang benar. Gores dengan kuku, sisi yang menghitam adalah sisi cetak.
+2. Lakukan cetak uji langsung dari printer, biasanya dengan menahan tombol feed saat menyalakan.
+3. Kalau cetak uji berhasil tapi aplikasi tidak mencetak, masalahnya di sambungan atau pengaturan, bukan printernya.
+4. Cocokkan ukuran kertas di aplikasi dengan yang terpasang.
+5. Cetak struk berisi nama barang terpanjang yang kamu punya, lihat apakah terpotong.
+
+## Masalah umum dan artinya
+
+**Kertas keluar tapi kosong.** Hampir selalu kertasnya terbalik.
+
+**Huruf berantakan.** Aplikasi dan printer memakai bahasa perintah yang berbeda.
+
+**Hasil cetak pudar.** Kepala cetak kotor, kertas lama, atau kepekatan terlalu rendah.
+
+**Printer Bluetooth sering terputus.** Dekatkan, matikan hemat baterai untuk aplikasinya, dan pastikan tidak sedang tersambung ke HP lain.
 
 ## Isi struk yang sebaiknya ada
 

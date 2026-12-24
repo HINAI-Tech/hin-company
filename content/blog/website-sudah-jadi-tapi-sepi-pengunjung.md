@@ -1,3 +1,12 @@
+---
+title: Website Sudah Jadi, Tapi Kok Sepi? Cek 7 Hal Ini Dulu
+date: 2026-12-05
+updated: 2026-12-24
+category: Pembuatan Website
+excerpt: Punya website tapi pengunjungnya itu-itu saja? Sebelum buru-buru pasang iklan, cek tujuh hal sederhana yang paling sering bikin website sepi.
+keywords: website sepi pengunjung, cara menaikkan pengunjung website, website bisnis
+imageAlt: Ilustrasi toko di jalan kosong sebagai perumpamaan website yang sepi pengunjung
+---
 Rasanya mirip buka toko baru. Cat masih wangi, etalase sudah ditata, lampu nyala dari pagi. Tapi sampai sore yang masuk cuma tukang parkir numpang tanya jam.
 
 Website juga begitu. Selesai dibuat bukan berarti langsung ramai. Kabar baiknya, penyebabnya sering sepele dan bisa kamu cek sendiri malam ini.
@@ -48,6 +57,36 @@ Taruh tombol chat di tempat yang kelihatan di semua halaman. Lalu coba klik send
 Cek bio Instagram, profil WhatsApp Business, kartu nama, nota, stiker di gerobak. Alamat websitenya sudah ada belum?
 
 Untuk usaha lokal, pasang juga di [Profil Bisnis Google](/blog/usaha-muncul-di-google-maps). Sering kali pengunjung pertama justru datang dari situ.
+
+## Cara mengecek ketujuh hal itu dalam satu malam
+
+Siapkan kertas, HP, dan kopi. Bagi pekerjaannya menjadi tiga bagian supaya tidak melompat-lompat.
+
+![Enam langkah mengecek website yang sepi dalam satu malam](/blog-img/website-sudah-jadi-tapi-sepi-pengunjung-1.webp)
+
+**Bagian pertama, dari luar.** Cari nama usahamu di Google, lalu cari layananmu tanpa menyebut nama. Catat apakah kamu muncul dan kalimat apa yang tampil di bawahnya.
+
+**Bagian kedua, dari dalam.** Buka setiap halaman dan tulis judulnya. Kalau ada dua halaman dengan judul sama, tandai.
+
+**Bagian ketiga, dari mata orang lain.** Minta satu teman mencari harga atau cara memesan. Jangan membantu. Hitung berapa lama dia menemukannya.
+
+## Contoh hasil dan urutan perbaikannya
+
+Misalnya kamu menemukan lima masalah: halaman layanan tidak terindeks, judul beranda cuma "Home", foto berukuran 8 MB, nomor WhatsApp lama, dan belum ada artikel.
+
+Urutannya bukan dari yang paling mudah, tapi dari yang paling banyak membuang calon pembeli:
+
+1. Nomor WhatsApp, karena orang yang sudah mau membeli gagal menghubungimu.
+2. Halaman layanan yang belum terindeks.
+3. Judul beranda.
+4. Ukuran foto.
+5. Artikel.
+
+Nomor satu bisa selesai dalam lima menit. Artikel butuh berminggu-minggu. Kalau urutannya dibalik, kamu mendatangkan orang ke pintu yang terkunci.
+
+## Beri waktu, lalu ukur lagi
+
+Setelah memperbaiki, tulis tanggalnya. Tunggu tiga sampai empat minggu sebelum menilai, karena mesin pencari perlu mengunjungi ulang halamanmu. Mengubah lagi setiap tiga hari hanya membuatmu tidak tahu perubahan mana yang berhasil. Angka yang layak dipantau ada di [panduan membaca Search Console](/blog/cara-membaca-google-search-console).
 
 ## Mulai dari mana?
 

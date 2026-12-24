@@ -8,6 +8,7 @@ import { Calendar, Clock, ArrowRight } from "lucide-react"
 import Link from "next/link"
 import { setBlogFilter, useBlogFilter, useBlogFilterFromUrl } from "@/lib/blog-filter"
 import { sortedBlogPosts } from "@/lib/blog-data"
+import { mainCategory } from "@/lib/blog-categories"
 
 const INITIAL_POSTS = 6
 
@@ -40,8 +41,9 @@ export function BlogGrid() {
     const words = query.toLowerCase().split(/\s+/).filter(Boolean)
 
     return sortedBlogPosts.filter((post) => {
-      if (category && post.category !== category) return false
-      const text = `${post.title} ${post.excerpt} ${post.category}`.toLowerCase()
+      const main = mainCategory(post.category).name
+      if (category && post.category !== category && main !== category) return false
+      const text = `${post.title} ${post.excerpt} ${post.category} ${main}`.toLowerCase()
       return words.every((word) => text.includes(word))
     })
   }, [query, category])
@@ -113,7 +115,7 @@ export function BlogGrid() {
                   <div className="flex items-center gap-3 text-xs text-muted-foreground flex-wrap">
 
                     <span className="px-2 py-1 bg-primary/10 text-primary rounded">
-                      {post.category}
+                      {mainCategory(post.category).name}
                     </span>
 
                     <div className="flex items-center gap-1">

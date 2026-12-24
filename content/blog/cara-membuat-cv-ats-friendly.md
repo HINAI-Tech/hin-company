@@ -1,3 +1,12 @@
+---
+title: Cara Membuat CV ATS Friendly Tanpa Mengorbankan Keterbacaan
+date: 2026-11-25
+updated: 2026-12-24
+category: Kampus & Karier
+excerpt: CV cantik dua kolom bisa berantakan saat dibaca sistem. Pelajari susunan yang aman, cara menulis pengalaman, dan tes gratis untuk mengeceknya.
+keywords: cara membuat CV ATS friendly, CV ATS, CV fresh graduate
+imageAlt: Ilustrasi perbandingan CV penuh hiasan dan CV sederhana yang terbaca sistem
+---
 Kamu mengirim lima puluh lamaran dengan CV yang desainnya keren. Ada foto, ikon, dan bar kemampuan "Excel 85%". Balasannya sepi.
 
 Belum tentu kamu yang kurang. Bisa jadi CV-nya yang susah dibaca.
@@ -56,6 +65,36 @@ Jangan menempelkan kata kunci dengan tulisan putih. Trik itu mudah ketahuan dan 
 3. Tempel di Notepad.
 
 Kalau urutannya kacau, ada huruf aneh, atau nomor HP hilang, kira-kira begitulah sistem melihatnya. Perbaiki susunannya, lalu ulangi.
+
+## Contoh susunan satu halaman
+
+> **SARI WULANDARI**
+> Metro, Lampung | 08xx-xxxx-xxxx | sari@email.com | linkedin.com/in/sari
+>
+> **Ringkasan**
+> Lulusan Manajemen yang terbiasa mengelola data penjualan dan media sosial. Pernah merapikan pencatatan stok untuk toko keluarga dengan 200 jenis barang.
+>
+> **Pengalaman**
+> Admin Penjualan (magang), Toko Melati, Juni sampai Agustus 2026
+> Membuat rekap penjualan mingguan dengan PivotTable
+
+Nama dan data di atas rekaan. Perhatikan urutannya: siapa, bisa apa, buktinya mana.
+
+![Perbandingan CV yang sulit dan mudah dibaca sistem ATS](/blog-img/cara-membuat-cv-ats-friendly-1.webp)
+
+## Menulis ringkasan yang tidak pasaran
+
+Hindari "pekerja keras, jujur, dan mampu bekerja di bawah tekanan". Semua orang menulisnya, jadi tidak ada artinya.
+
+Pakai pola ini: latar belakang, satu kemampuan yang relevan, satu bukti. Contoh: "Lulusan Teknik Informatika yang fokus di pengujian aplikasi. Menemukan dan mendokumentasikan 40 bug selama magang tiga bulan."
+
+## Surat lamaran, masih perlu?
+
+Kalau diminta, tulis. Kalau tidak, paragraf pendek di badan email sudah cukup. Isinya tiga hal: posisi apa yang dilamar dan dari mana tahu, satu alasan kamu cocok dengan bukti, dan kapan bisa dihubungi. Jangan mengulang seluruh isi CV.
+
+## Lacak lamaranmu
+
+Buat tabel berisi nama perusahaan, posisi, tanggal kirim, versi CV yang dipakai, dan statusnya. Setelah dua puluh lamaran, kamu bisa melihat pola: posisi mana yang membalas, versi mana yang bekerja. Melamar tanpa catatan membuat semua penolakan terasa sama, padahal datanya mungkin sedang memberi petunjuk.
 
 ## Terakhir, sebelum dikirim
 

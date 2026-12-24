@@ -1,3 +1,12 @@
+---
+title: Domain .com, .id, atau .my.id? Pilih yang Cocok, Bukan yang Keren
+date: 2026-12-07
+updated: 2026-12-24
+category: Domain & Performa
+excerpt: Bingung pilih akhiran domain? Kita bedah bedanya dengan bahasa sehari-hari, plus kesalahan kecil yang bikin repot dua tahun kemudian.
+keywords: beda domain com dan id, domain my.id, syarat domain co.id
+imageAlt: Ilustrasi papan penunjuk jalan bertuliskan pilihan domain .com, .id, .co.id, dan .my.id
+---
 Domain itu alamat rumah di internet. Orang mungkin lupa warna websitemu, tapi mereka harus ingat alamatnya.
 
 Pertanyaan klasiknya: "Bagusan .com atau .id?" Jawaban singkatnya, dua-duanya bagus. Jawaban yang lebih berguna ada di bawah.
@@ -38,6 +47,32 @@ Beberapa patokan:
 **Lupa perpanjang.** Domain itu sewa tahunan. Begitu lewat, website dan email ikut mati, dan nama itu bisa diambil orang. Nyalakan perpanjangan otomatis, lalu pasang pengingat di kalender juga.
 
 **Tergiur harga tahun pertama.** Promo belasan ribu itu menyenangkan, tapi lihat harga perpanjangannya. Itu yang akan kamu bayar terus.
+
+## Cara mengecek nama sebelum membeli
+
+Jangan langsung membayar begitu namanya tersedia. Luangkan sepuluh menit untuk memeriksa.
+
+![Enam hal yang perlu dicek sebelum membeli nama domain](/blog-img/pilih-domain-com-id-atau-my-id-1.webp)
+
+Poin keempat sering terlewat. Domain ditulis tanpa spasi, jadi dua kata yang wajar bisa berubah makna saat digabung. Baca pelan-pelan, atau minta orang lain membacanya tanpa petunjuk.
+
+Cek juga pangkalan data merek milik pemerintah kalau kamu serius membangun usaha. Mengganti nama setelah spanduk, kemasan, dan websitenya jadi jauh lebih mahal daripada mengecek di awal.
+
+## Domain, hosting, dan email itu tiga hal berbeda
+
+Banyak yang mengira ketiganya satu paket yang tidak bisa dipisah. Sebenarnya bisa.
+
+- **Domain** disewa dari tempat pendaftaran.
+- **Hosting** menyimpan isi website.
+- **Email usaha** seperti `halo@namamu.id` bisa berada di layanan lain lagi.
+
+Memahami ini berguna saat pindah. Kamu bisa mengganti hosting tanpa kehilangan domain, asalkan akses pengaturan DNS ada di tanganmu. Karena itu, simpan akun pendaftaran domain di tempat yang aman dan nyalakan verifikasi dua langkah.
+
+## Kalau nama impianmu sudah diambil orang
+
+Coba beberapa jalan: tambahkan kota atau jenis usaha, misalnya `melatibakery.com` alih-alih `melati.com`. Coba akhiran lain. Atau pakai nama panggilan yang sudah biasa disebut pelanggan.
+
+Yang sebaiknya dihindari adalah memakai ejaan aneh hanya supaya tersedia. Kamu akan menghabiskan bertahun-tahun mengejanya untuk orang lain.
 
 ## Kalau masih ragu
 

@@ -1,3 +1,12 @@
+---
+title: Cara Membaca Google Search Console untuk Pemula: Cukup Pahami 4 Angka Ini
+date: 2026-12-03
+updated: 2026-12-24
+category: SEO
+excerpt: Klik, tayangan, CTR, dan posisi. Pahami empat angka ini dan kamu tahu halaman mana yang harus dibenahi lebih dulu.
+keywords: cara membaca google search console, google search console pemula, cara cek performa website
+imageAlt: Ilustrasi panel performa pencarian dengan empat angka utama dan grafik
+---
 Google Search Console itu gratis, dan datanya langsung dari Google. Sayangnya, banyak orang memasangnya, membuka sekali, melihat grafik, lalu tidak pernah kembali.
 
 Padahal yang perlu dipahami cuma empat angka.
@@ -53,6 +62,36 @@ Orang menemukan websitemu lewat kata yang tidak pernah kamu bayangkan. Toko cat 
 **Inspeksi URL.** Tempel alamat halaman baru di sini, lalu minta pengindeksan. Berguna setelah kamu menerbitkan sesuatu, tapi tidak perlu ditekan berkali-kali.
 
 **Core Web Vitals.** Laporan kecepatan dari pengunjung sungguhan. Kalau merah, mulai dari [mengecilkan gambar](/blog/gambar-website-berat-bikin-lemot).
+
+## Contoh membaca data sungguhan
+
+Berikut contoh rekaan dari website toko cat:
+
+| Kueri | Tayangan | Klik | CTR | Posisi |
+|---|---|---|---|---|
+| cat tembok anti jamur | 1.800 | 20 | 1,1% | 9 |
+| toko cat metro | 240 | 48 | 20% | 2 |
+| cara menghitung kebutuhan cat | 3.100 | 35 | 1,1% | 12 |
+
+![Contoh jumlah tayangan tiga kueri di Google Search Console](/blog-img/cara-membaca-google-search-console-1.webp)
+
+Apa yang bisa disimpulkan?
+
+**"Toko cat metro"** sudah bagus. Jangan diutak-atik.
+
+**"Cat tembok anti jamur"** ada di halaman pertama tapi jarang diklik. Judulnya mungkin kalah menarik. Coba tulis ulang menjadi sesuatu yang menjawab, misalnya "Cat Tembok Anti Jamur: Pilihan untuk Kamar Mandi dan Dinding Lembap".
+
+**"Cara menghitung kebutuhan cat"** punya peminat paling banyak, tapi posisinya di halaman kedua. Tambahkan contoh hitungan, tabel ukuran, dan foto. Lalu beri tautan dari halaman lain di websitemu.
+
+Tiga kueri, tiga tindakan berbeda. Itulah gunanya membaca angka secara berpasangan.
+
+## Memilah pengunjung baru dan lama
+
+Kueri yang berisi nama usahamu berasal dari orang yang sudah mengenalmu. Pisahkan dengan filter: pilih Kueri, lalu "Tidak berisi", dan masukkan nama usahamu. Yang tersisa adalah orang yang menemukanmu tanpa tahu namamu. Itulah ukuran sebenarnya dari kerja SEO-mu.
+
+## Kebiasaan bulanan yang cukup
+
+Setiap awal bulan, salin empat angka utama ke lembar kerja, tulis satu halaman yang diperbaiki, dan satu halaman yang akan dikerjakan berikutnya. Dalam enam bulan kamu punya catatan yang jauh lebih berguna daripada grafik mana pun. Kalau mencari ide halaman baru, mulai dari [riset keyword gratis](/blog/cara-riset-keyword-gratis).
 
 ## Jangan dibuka tiap jam
 

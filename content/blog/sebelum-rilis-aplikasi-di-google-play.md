@@ -1,3 +1,12 @@
+---
+title: Mau Rilis Aplikasi di Google Play? Siapkan Ini Biar Tidak Kaget
+date: 2026-12-14
+updated: 2026-12-24
+category: Pembuatan Aplikasi
+excerpt: Aplikasinya jadi, tapi ternyata belum bisa langsung tayang. Ini daftar persiapan yang sering baru diketahui di hari terakhir.
+keywords: cara upload aplikasi ke play store, syarat google play, 12 penguji 14 hari
+imageAlt: Ilustrasi daftar periksa sebelum merilis aplikasi Android di Google Play
+---
 Banyak orang membayangkan alurnya begini: aplikasi selesai, unggah, besok tayang. Kenyataannya ada beberapa pos pemeriksaan di tengah jalan.
 
 Salah satu aplikasi kami, [Jadwal Pintarku](/products/jadwal-pintarku), juga tayang di sana. Berikut hal-hal yang sebaiknya kamu tahu dari awal, bukan dari pesan penolakan.
@@ -39,6 +48,36 @@ Tips soal pengujinya:
 Hari-hari pertama, pantau laporan crash dan ulasan. Balas ulasan bintang satu dengan tenang, sering kali orangnya cuma bingung mencari tombol.
 
 Rilis pembaruan kecil lebih baik daripada menunggu semuanya sempurna. Tulis catatan rilis yang jujur dan singkat. "Memperbaiki pengingat yang kadang tidak bunyi" jauh lebih enak dibaca daripada "bug fixes and improvements".
+
+## Jadwal mundur dari hari rilis
+
+Kalau akunmu terkena kewajiban uji tertutup, hitung mundur dari tanggal yang kamu inginkan.
+
+![Contoh rencana enam minggu menuju rilis aplikasi di Google Play](/blog-img/sebelum-rilis-aplikasi-di-google-play-1.webp)
+
+Sisakan ruang untuk kejutan. Peninjauan bisa meminta penjelasan tambahan, dan satu penolakan saja sudah menggeser jadwal beberapa hari.
+
+## Menulis deskripsi etalase
+
+Kalimat pertama yang lemah: "Aplikasi terbaik untuk mengatur jadwal Anda dengan fitur lengkap."
+
+Kalimat pertama yang lebih kuat: "Ingatkan kelas, tugas, dan ujian tanpa perlu membuat akun."
+
+Yang kedua menyebut apa yang dilakukan dan satu alasan memilihnya. Setelah itu tulis fitur utama dalam daftar pendek, lalu jawab keraguan umum: apakah butuh internet, apakah ada iklan, data disimpan di mana.
+
+Untuk tangkapan layar, urutkan seperti cerita. Gambar pertama menunjukkan manfaat utama, bukan layar pembuka berisi logo.
+
+## Alasan penolakan yang sering bisa dihindari
+
+- Kebijakan privasi tidak bisa dibuka atau tidak menyebut data yang sebenarnya dikumpulkan.
+- Formulir keamanan data tidak cocok dengan perilaku aplikasi.
+- Meminta izin yang tidak terlihat gunanya.
+- Peninjau tidak bisa masuk karena akun contoh tidak diberikan.
+- Nama atau ikon menyerupai aplikasi lain.
+
+Baca pesan penolakannya pelan-pelan. Biasanya disebutkan kebijakan mana yang dilanggar. Perbaiki satu hal itu, jelaskan perubahannya, lalu ajukan kembali. Membalas dengan kesal tidak mempercepat apa pun.
+
+Kalau masih di tahap ide, mulai dari [tahapan membuat aplikasi Android](/blog/tahapan-membuat-aplikasi-android).
 
 ## Ringkasan jadwal yang realistis
 

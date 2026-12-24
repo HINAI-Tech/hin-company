@@ -15,7 +15,7 @@ const SERVICE_URL =
   "https://hinaitech.com/services/ai-ml"
 
 const ARTICLE_IMAGE =
-  "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?auto=format&fit=crop&fm=jpg&q=85&w=2000"
+  "/blog-img/mengenal-ai-machine-learning.webp"
 
 export const metadata: Metadata = {
   title:
@@ -448,32 +448,14 @@ export default function Page() {
             <figure className="mb-12">
               <img
                 src={ARTICLE_IMAGE}
-                alt="Ilustrasi Artificial Intelligence berupa bentuk otak yang terhubung dengan papan sirkuit komputer"
+                alt="Ilustrasi hubungan Artificial Intelligence, Machine Learning, dan Deep Learning"
                 className="w-full aspect-[16/9] object-cover rounded-2xl shadow-md"
                 fetchPriority="high"
               />
 
               <figcaption className="text-xs text-gray-500 mt-3 text-center">
                 Ilustrasi teknologi kecerdasan buatan dan komputasi.
-                Foto oleh{" "}
-                <a
-                  href="https://unsplash.com/@steve_j"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline hover:text-blue-700"
-                >
-                  Steve A Johnson
-                </a>{" "}
-                melalui{" "}
-                <a
-                  href="https://unsplash.com/photos/a-computer-circuit-board-with-a-brain-on-it-_0iV9LmPDn0"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline hover:text-blue-700"
-                >
-                  Unsplash
-                </a>
-                .
+                <a href="/lisensi-gambar" className="underline">Sumber gambar: HINAI Tech</a>
               </figcaption>
             </figure>
 

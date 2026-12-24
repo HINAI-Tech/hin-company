@@ -1,3 +1,12 @@
+---
+title: Cara Membuat QR Code yang Gampang Dipindai dan Tidak Mati di Tengah Jalan
+date: 2026-12-01
+updated: 2026-12-24
+category: Tips Digital
+excerpt: QR code terlihat sepele sampai pelanggan mengarahkan kamera tiga kali dan gagal. Ini aturan ukuran, warna, dan cara mengujinya.
+keywords: cara membuat qr code, qr code menu, ukuran qr code
+imageAlt: Ilustrasi QR code di kartu meja kafe yang sedang dipindai ponsel
+---
 Kamu duduk di kafe, ada QR di meja, kamera diarahkan. Tidak terbaca. Miringkan sedikit. Tidak juga. Akhirnya memanggil pelayan minta menu kertas.
 
 QR code itu gampang dibuat, tapi gampang juga dibuat salah.
@@ -50,6 +59,31 @@ Tulis juga alamat pendeknya di bawah. Berguna untuk yang kameranya bermasalah, d
 5. Pastikan halaman tujuannya nyaman dibuka di HP.
 
 Langkah kelima sering terlewat. QR yang mengarah ke PDF 20 MB sama saja menyuruh orang menyerah.
+
+## Ide pemakaian QR selain menu
+
+- **Bengkel:** stiker di motor berisi tautan riwayat servis atau pengingat ganti oli.
+- **Toko:** di rak, mengarah ke cara pemakaian produk.
+- **Sekolah:** di poster kegiatan, langsung ke formulir pendaftaran.
+- **Pameran karya:** cerita di balik setiap karya, tanpa papan penjelasan yang penuh.
+- **Kemasan makanan:** resep dan cara penyimpanan.
+- **Kartu nama:** menyimpan kontak langsung ke HP.
+
+![Alur membuat QR code sampai terpasang](/blog-img/cara-membuat-qr-code-yang-gampang-dipindai-1.webp)
+
+Prinsipnya, QR harus menghemat langkah. Kalau orang bisa mendapat jawabannya dengan membaca tulisan di sebelahnya, QR tidak dibutuhkan.
+
+## Mengetahui apakah QR-mu dipakai
+
+Dengan QR statis kamu tidak mendapat hitungan otomatis. Triknya, arahkan ke alamat khusus yang hanya dipakai di QR itu, misalnya `tokokamu.com/meja`. Jumlah pengunjung halaman tersebut adalah jumlah orang yang memindai.
+
+Kalau dipasang di beberapa tempat, beri alamat berbeda: `/meja`, `/kasir`, `/brosur`. Setelah sebulan kamu tahu mana yang layak dipertahankan.
+
+## Format file untuk percetakan
+
+Minta atau simpan QR dalam bentuk SVG atau PDF, bukan tangkapan layar. Tangkapan layar yang diperbesar menjadi spanduk akan memiliki tepi kabur, dan tepi yang kabur adalah musuh kamera.
+
+Kalau hanya punya PNG, pastikan ukurannya minimal 1.000 piksel. Jangan menarik gambarnya sampai tidak lagi persegi, karena kode yang gepeng sering gagal dibaca.
 
 ## Hati-hati QR orang lain
 

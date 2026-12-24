@@ -1,3 +1,12 @@
+---
+title: Jadwal Kuliah Berantakan? Begini Cara Menatanya, Sekalian Hitung Target IPK
+date: 2026-12-15
+updated: 2026-12-24
+category: Kampus & Karier
+excerpt: Tugas menumpuk biasanya bukan karena malas, tapi karena semuanya disimpan di kepala. Ini sistem sederhana plus rumus menghitung target IPK.
+keywords: cara mengatur jadwal kuliah, cara menghitung IPK, target IPK
+imageAlt: Tampilan nilai, skripsi, dan daftar mata kuliah di aplikasi Jadwal Pintarku
+---
 Minggu ketiga semester, semuanya masih terkendali. Minggu ketujuh, kamu baru sadar ada tugas kelompok yang deadline-nya besok, dan grupnya sepi.
 
 Biasanya ini bukan soal rajin atau tidak. Otak kita memang jelek untuk menyimpan daftar. Bagusnya dipakai untuk berpikir, bukan untuk mengingat "Kamis ada kuis".
@@ -49,6 +58,34 @@ Misalnya IPK sekarang 3,20 dari 80 SKS, dan kamu ingin lulus 3,50 dengan total 1
 Berat, tapi sekarang kamu tahu angkanya. Lebih enak menyusun rencana dari angka daripada dari rasa cemas.
 
 Perhatikan juga, mata kuliah 4 SKS pengaruhnya dua kali lipat dari yang 2 SKS. Kalau tenagamu terbatas, dahulukan yang bobotnya besar.
+
+## Contoh minggu yang seimbang
+
+Misalnya kamu mengambil 20 SKS dengan kelas Senin sampai Kamis. Susunannya bisa seperti ini:
+
+| Hari | Pagi | Siang | Malam |
+|---|---|---|---|
+| Senin | Kelas | Kelas | Ulang catatan 25 menit |
+| Selasa | Kelas | Kerjakan tugas A | Kosong |
+| Rabu | Kelas | Organisasi | Tugas B 50 menit |
+| Kamis | Kelas | Kelas | Kosong |
+| Jumat | Perpustakaan | Tugas kelompok | Kosong |
+
+Perhatikan ada tiga malam kosong. Itu bukan kemalasan, tapi bantalan. Kalau hari Selasa berantakan, kamu punya tempat untuk memindahkannya.
+
+![Contoh pembagian jam belajar mandiri per minggu berdasarkan bobot SKS](/blog-img/atur-jadwal-kuliah-dan-hitung-ipk-1.webp)
+
+## Menangani mata kuliah yang tertinggal
+
+Kalau sudah ketinggalan tiga pertemuan, jangan mulai dari awal. Mulai dari materi minggu ini supaya kamu bisa mengikuti kelas berikutnya, lalu cicil yang lama mundur satu per satu.
+
+Temui dosen atau asisten dengan pertanyaan yang spesifik. "Saya tidak mengerti semuanya, Pak" sulit dijawab. "Saya bingung kenapa rumus ini memakai n dikurangi satu" bisa selesai dalam tiga menit.
+
+## Memperbaiki nilai yang telanjur rendah
+
+Sebelum mengulang mata kuliah, hitung dulu pengaruhnya. Mengulang mata kuliah 3 SKS dari C (2,0) menjadi A (4,0) menambah 6 poin. Kalau total SKS-mu 100, IPK naik 0,06.
+
+Bandingkan dengan tenaga yang sama kalau dipakai untuk mendapat nilai bagus di mata kuliah semester ini. Kadang mengulang memang perlu karena menjadi syarat, tapi jangan melakukannya hanya karena kesal melihat satu huruf di transkrip. Cek juga aturan kampusmu tentang nilai mana yang dipakai.
 
 ## Soal tugas kelompok
 

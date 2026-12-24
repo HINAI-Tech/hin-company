@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     siteName: "HINAI Tech",
     images: [
       {
-        url: "/artikel/apa-itu-website.jpg",
+        url: "/blog-img/apa-itu-website.webp",
         width: 1200,
         height: 630,
         alt: "Apa Itu Website - Panduan Website HINAI Tech",
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     title: "Apa Itu Website? Pengertian, Fungsi, Jenis & Manfaat",
     description:
       "Kenali pengertian website, fungsi, jenis, dan manfaatnya untuk mengembangkan bisnis di era digital.",
-    images: ["/artikel/apa-itu-website.jpg"],
+    images: ["/blog-img/apa-itu-website.webp"],
   },
 }
 
@@ -61,7 +61,7 @@ export default function Page() {
       "Apa Itu Website? Pengertian, Fungsi, Jenis, dan Manfaatnya untuk Bisnis",
     description:
       "Panduan lengkap memahami apa itu website, fungsi, jenis, dan manfaatnya untuk bisnis.",
-    image: "https://hinaitech.com/artikel/apa-itu-website.jpg",
+    image: "https://hinaitech.com/blog-img/apa-itu-website.webp",
     author: {
       "@type": "Organization",
       name: "HINAI Tech",
@@ -161,7 +161,7 @@ export default function Page() {
             {/* IMAGE */}
             <figure className="mb-14">
             <img
-                src="/artikel/apa-itu-website.jpg"
+                src="/blog-img/apa-itu-website.webp"
                 alt="Ilustrasi graphical user interface website profesional untuk bisnis dan transformasi digital"
                 className="w-full aspect-[16/9] object-cover rounded-2xl shadow-md"
                 fetchPriority="high"
@@ -169,17 +169,7 @@ export default function Page() {
 
             <figcaption className="text-sm text-gray-500 text-center mt-3 space-y-1">
 
-                <p className="text-xs">
-                Image source:{" "}
-                <Link
-                    href="https://unsplash.com/photos/graphical-user-interface-website-X8mwAQ03KxI"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline hover:text-gray-900 transition"
-                >
-                    Unsplash
-                </Link>
-                </p>
+                <p className="text-xs"><a href="/lisensi-gambar" className="underline">Sumber gambar: HINAI Tech</a></p>
                 <p>
                 Website menjadi salah satu fondasi penting dalam membangun
                 kehadiran digital bisnis modern.

@@ -11,9 +11,9 @@ const ARTICLE_SLUG =
   "mengapa-bisnis-butuh-website-profesional";
 const ARTICLE_URL = `${SITE_URL}/blog/${ARTICLE_SLUG}`;
 
-const ARTICLE_IMAGE = "/artikel/butuh-website.jpg";
+const ARTICLE_IMAGE = "/blog-img/mengapa-bisnis-butuh-website.webp";
 const IMAGE_SOURCE =
-  "https://unsplash.com/photos/graphical-user-interface-website-WZ8jLZDB_9s";
+  "/lisensi-gambar";
 
 const TITLE =
   "Mengapa Bisnis Membutuhkan Website Profesional di Era Digital?";
@@ -614,7 +614,7 @@ export default function WebsiteProfessionalBusinessArticle() {
                   rel="noopener noreferrer"
                   className="font-semibold text-blue-700 underline underline-offset-2 hover:text-blue-900"
                 >
-                  Unsplash
+                  HINAI Tech
                 </a>
                 .
               </figcaption>
@@ -921,17 +921,6 @@ export default function WebsiteProfessionalBusinessArticle() {
                     W3C Web Accessibility Initiative
                   </a>{" "}
                   — panduan aksesibilitas website.
-                </li>
-                <li>
-                  <a
-                    href="https://unsplash.com/license"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-semibold text-blue-700 hover:underline"
-                  >
-                    Unsplash License
-                  </a>{" "}
-                  — informasi ketentuan penggunaan gambar Unsplash.
                 </li>
               </ul>
             </section>

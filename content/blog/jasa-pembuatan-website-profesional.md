@@ -1,3 +1,13 @@
+---
+title: Jasa Pembuatan Website Profesional: Apa Saja yang Kamu Dapat dari HINAI Tech
+date: 2026-12-04
+updated: 2026-12-24
+category: Pembuatan Website
+excerpt: Sebelum memesan website, kamu berhak tahu apa yang akan diterima. Ini isi layanan kami, dari konsultasi sampai setelah website tayang.
+keywords: jasa pembuatan website, jasa website profesional, jasa pembuatan website company profile
+imageAlt: Tampilan website HINAI Tech di laptop dengan daftar hal yang diterima klien
+service: /services/web | Halo HINAI Tech, saya ingin konsultasi pembuatan website.
+---
 Pesan jasa website itu mirip pesan rumah lewat gambar. Kamu bayar sekarang, bentuknya baru kelihatan nanti. Wajar kalau ragu.
 
 Jadi mari kita buka semuanya di depan: apa yang kami kerjakan, apa yang kamu terima, dan apa yang perlu kamu siapkan.
@@ -44,6 +54,37 @@ Penjelasan lengkap cara kerja kami ada di [halaman metodologi](/methodology).
 ## Yang perlu kamu siapkan
 
 Tidak banyak: logo kalau ada, foto usaha, daftar layanan atau produk, dan nomor yang bisa dihubungi. Belum punya logo atau tulisan? Bilang saja, itu bisa sekalian.
+
+## Seperti apa hasilnya untuk jenis usaha yang berbeda?
+
+| Usaha | Yang paling penting di website | Tombol utamanya |
+|---|---|---|
+| Sekolah | Info pendaftaran, biaya, kegiatan | Daftar atau tanya panitia |
+| Kontraktor | Foto proyek dan daerah kerja | Minta survei |
+| Klinik | Jadwal dokter dan layanan | Buat janji |
+| Toko | Katalog dan cara pesan | Pesan sekarang |
+| Lembaga kursus | Jadwal kelas dan pengajar | Coba kelas |
+
+Tabel ini menjelaskan kenapa kami banyak bertanya di awal. Klinik yang memakai susunan toko online akan membuat pasien kebingungan mencari jadwal.
+
+![Enam tahap pengerjaan website di HINAI Tech](/blog-img/jasa-pembuatan-website-profesional-1.webp)
+
+## Yang membedakan website rapi dan website asal jadi
+
+Dari luar keduanya bisa terlihat mirip. Bedanya terasa setelah beberapa bulan:
+
+- **Isinya bisa diperbarui sendiri** tanpa merusak tata letak.
+- **Judul halamannya berbeda-beda**, sehingga Google bisa membedakan layananmu.
+- **Gambar baru tidak membuatnya lemot**, karena ukurannya ditangani.
+- **Akses lengkap ada di tanganmu**: domain, hosting, dan admin.
+
+Kalau kamu sedang membandingkan beberapa penyedia, tanyakan empat hal itu ke semuanya, termasuk ke kami. Jawaban yang jelas lebih berharga daripada contoh tampilan yang indah.
+
+## Setelah tayang, apa yang terjadi?
+
+Kami menunjukkan cara memperbarui isi, memastikan formulir dan tombolnya bekerja, dan membantu mendaftarkan website ke Google Search Console kalau kamu membutuhkannya. Bug yang muncul dari pekerjaan kami diperbaiki sesuai garansi yang disepakati.
+
+Ingin memahami prosesnya dulu sebelum menghubungi siapa pun? Baca [panduan membuat website usaha dari nol](/blog/cara-membuat-website-untuk-usaha). Kamu bebas mengerjakannya sendiri, dan kami tetap senang membantu di bagian yang menyulitkan.
 
 ## Pertanyaan yang sering muncul
 

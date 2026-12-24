@@ -26,7 +26,7 @@ export function BlogRelated() {
         "Apa itu website? Pengertian, Fungsi, Jenis, dan Manfaatnya untuk Bisnis",
       excerpt:
         "Website adalah platform digital penting untuk bisnis, memberikan informasi, layanan, dan meningkatkan kepercayaan pelanggan.",
-      image: "/artikel/apa-itu-website.jpg",
+      image: "/blog-img/apa-itu-website.webp",
       category: "Website Development",
       date: "2026-10-28",
       readTime: 7,
