@@ -15,9 +15,19 @@ import { Footer } from "@/components/footer"
 import { WhatsAppFloat } from "@/components/whatsapp-float"
 import PurchaseNotification from "@/components/PurchaseNotification"
 
+import { AdSenseScript } from "@/components/ads/adsense"
+import { ADSENSE_CLIENT, SITE_URL } from "@/lib/site"
+
 import "./globals.css"
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+
+  // Alamat resmi tiap halaman mengikuti rutenya sendiri.
+  alternates: { canonical: "./" },
+
+  ...(ADSENSE_CLIENT ? { other: { "google-adsense-account": ADSENSE_CLIENT } } : {}),
+
   title:
     "HINAI Tech - Web App Development, Article SEO & Design Services",
 
@@ -112,6 +122,7 @@ export default function RootLayout({
         </Suspense>
 
         <Analytics />
+        <AdSenseScript />
       </body>
     </html>
   )

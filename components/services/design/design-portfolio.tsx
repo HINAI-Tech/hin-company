@@ -12,54 +12,54 @@ export function DesignPortfolio() {
   const portfolioItems = [
     {
       title: "TechCorp Brand Identity",
-      category: language === "en" ? "Brand Identity" : "Identitas Brand",
+      category: language !== "id" ? "Brand Identity" : "Identitas Brand",
       image: "/brand-identity-design.png",
       description:
-        language === "en"
+        language !== "id"
           ? "Complete brand identity for a technology startup"
           : "Identitas brand lengkap untuk startup teknologi",
     },
     {
       title: "E-commerce Mobile App",
-      category: language === "en" ? "UI/UX Design" : "Desain UI/UX",
+      category: language !== "id" ? "UI/UX Design" : "Desain UI/UX",
       image: "/mobile-app-interface.png",
       description:
-        language === "en"
+        language !== "id"
           ? "Modern mobile app design for online shopping"
           : "Desain aplikasi mobile modern untuk belanja online",
     },
     {
       title: "Restaurant Website",
-      category: language === "en" ? "Web Design" : "Desain Web",
+      category: language !== "id" ? "Web Design" : "Desain Web",
       image: "/restaurant-website-design.png",
       description:
-        language === "en"
+        language !== "id"
           ? "Elegant website design for fine dining restaurant"
           : "Desain website elegan untuk restoran fine dining",
     },
     {
       title: "Product Packaging",
-      category: language === "en" ? "Packaging Design" : "Desain Kemasan",
+      category: language !== "id" ? "Packaging Design" : "Desain Kemasan",
       image: "/product-packaging-design.png",
       description:
-        language === "en"
+        language !== "id"
           ? "Eye-catching packaging for organic skincare products"
           : "Kemasan menarik untuk produk skincare organik",
     },
     {
       title: "Marketing Campaign",
-      category: language === "en" ? "Graphic Design" : "Desain Grafis",
+      category: language !== "id" ? "Graphic Design" : "Desain Grafis",
       image: "/placeholder-bmdbk.png",
       description:
-        language === "en"
+        language !== "id"
           ? "Creative marketing materials for fashion brand"
           : "Materi pemasaran kreatif untuk brand fashion",
     },
     {
       title: "Motion Graphics Video",
-      category: language === "en" ? "Motion Graphics" : "Motion Graphics",
+      category: language !== "id" ? "Motion Graphics" : "Motion Graphics",
       image: "/abstract-motion-graphics.png",
-      description: language === "en" ? "Engaging animated explainer video" : "Video explainer animasi yang menarik",
+      description: language !== "id" ? "Engaging animated explainer video" : "Video explainer animasi yang menarik",
     },
   ]
 
@@ -68,10 +68,10 @@ export function DesignPortfolio() {
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
           <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-4">
-            {language === "en" ? "Our Design Portfolio" : "Portfolio Desain Kami"}
+            {language !== "id" ? "Our Design Portfolio" : "Portfolio Desain Kami"}
           </h2>
           <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-            {language === "en"
+            {language !== "id"
               ? "Explore our recent design projects and see how we bring creative visions to life."
               : "Jelajahi proyek desain terbaru kami dan lihat bagaimana kami mewujudkan visi kreatif."}
           </p>
@@ -91,7 +91,7 @@ export function DesignPortfolio() {
                 <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                   <Button size="sm" variant="secondary">
                     <ExternalLink className="w-4 h-4 mr-2" />
-                    {language === "en" ? "View Project" : "Lihat Proyek"}
+                    {language !== "id" ? "View Project" : "Lihat Proyek"}
                   </Button>
                 </div>
               </div>

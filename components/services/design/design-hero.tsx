@@ -23,7 +23,7 @@ export function DesignHero() {
           </h1>
 
           <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 text-pretty max-w-3xl mx-auto">
-            {language === "en"
+            {language !== "id"
               ? "From brand identity to UI/UX design, we create visually stunning and user friendly designs that help your business stand out and connect with your audience."
               : "Dari identitas brand hingga desain UI/UX, kami menciptakan desain yang menakjubkan secara visual dan ramah pengguna yang membantu bisnis Anda menonjol dan terhubung dengan audiens."}
           </p>
@@ -38,7 +38,7 @@ export function DesignHero() {
                 href="mailto:cs.hinaitech@gmail.com?subject=Permintaan Penawaran&body=Halo,%0ASaya ingin menanyakan mengenai layanan Anda.%0ATolong informasikan lebih lanjut mengenai harga, paket, dan proses kerja.%0ATerima kasih."
               >
                 <Sparkles className="w-5 h-5 mr-2" />
-                {language === "en" ? "Get Quote" : "Dapatkan Penawaran"}
+                {language !== "id" ? "Get Quote" : "Dapatkan Penawaran"}
               </a>
             </Button>
 

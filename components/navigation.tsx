@@ -10,7 +10,12 @@ import { Button } from "@/components/ui/button"
 import {
   Menu,
   X,
-  Globe,
+  Globe2,
+  LayoutGrid,
+  CalendarDays,
+  GraduationCap,
+  ReceiptText,
+  Send,
   ChevronDown,
   Home,
   User,
@@ -26,15 +31,12 @@ import {
 
 import { FaMoneyCheck, FaTools } from "react-icons/fa"
 
-import { useLanguage } from "@/components/language-provider"
+import { useIsNestedProvider, useLanguage } from "@/components/language-provider"
+import { LanguageSwitcher } from "@/components/language-switcher"
 import { ThemeToggle } from "@/components/theme-toggle"
 
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
+import { products } from "@/data/products"
+import type { Text3 } from "@/data/portfolio-showcase"
 
 import type { LucideIcon } from "lucide-react"
 import type { IconType } from "react-icons"
@@ -45,6 +47,8 @@ type SubMenuItem = {
   href: string
   label: string
   icon?: NavigationIcon
+  // Keterangan singkat di bawah nama produk
+  note?: Text3
 }
 
 type NavItem = {
@@ -54,13 +58,36 @@ type NavItem = {
   submenu?: SubMenuItem[]
 }
 
+const PRODUCT_ICONS = {
+  pos: ReceiptText,
+  drop: Send,
+  schedule: CalendarDays,
+  globe: Globe2,
+  campus: GraduationCap,
+} as const
+
+const isExternal = (href: string) => href.startsWith("https://")
+
+const linkTarget = (href: string) =>
+  isExternal(href)
+    ? { target: "_blank", rel: "noopener noreferrer" }
+    : {}
+
+// Layout sudah menampilkan navbar; salinan dari dalam halaman tidak dirender
+// agar tidak ada dua navbar yang bertumpuk.
 export function Navigation() {
+  const isDuplicate = useIsNestedProvider()
+
+  return isDuplicate ? null : <NavigationBar />
+}
+
+function NavigationBar() {
   const [isOpen, setIsOpen] = useState(false)
   const [desktopDropdown, setDesktopDropdown] = useState<string | null>(null)
   const [mobileDropdown, setMobileDropdown] = useState<string | null>(null)
   const [isVisible, setIsVisible] = useState(true)
 
-  const { language, setLanguage, t } = useLanguage()
+  const { t, language } = useLanguage()
 
   const navRef = useRef<HTMLElement>(null)
   const lastScrollY = useRef(0)
@@ -132,9 +159,22 @@ export function Navigation() {
       icon: Wrench,
     },
     {
-      href: "https://pos.hinaitech.com",
+      href: "/products",
       label: t("nav.products"),
       icon: FaMoneyCheck,
+      submenu: [
+        {
+          href: "/products",
+          label: "Semua Produk",
+          icon: LayoutGrid,
+        },
+        ...products.map((product) => ({
+          href: `/products/${product.slug}`,
+          label: product.name,
+          note: product.kind,
+          icon: PRODUCT_ICONS[product.icon],
+        })),
+      ],
     },
     {
       href: "/blog",
@@ -234,48 +274,6 @@ export function Navigation() {
   }
 
   // =========================================
-  // LANGUAGE HANDLER
-  // =========================================
-
-  const handleLanguageChange = (selectedLanguage: "id" | "en") => {
-    setLanguage(selectedLanguage)
-  }
-
-  // =========================================
-  // LANGUAGE SELECTOR
-  // =========================================
-
-  const LanguageSelector = () => (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button
-          variant="ghost"
-          size="sm"
-          className="flex items-center space-x-2"
-          aria-label="Select language"
-        >
-          <Globe className="h-4 w-4" />
-          <span className="uppercase">{language}</span>
-        </Button>
-      </DropdownMenuTrigger>
-
-      <DropdownMenuContent align="end">
-        <DropdownMenuItem
-          onSelect={() => handleLanguageChange("en")}
-        >
-          English
-        </DropdownMenuItem>
-
-        <DropdownMenuItem
-          onSelect={() => handleLanguageChange("id")}
-        >
-          Bahasa Indonesia
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
-  )
-
-  // =========================================
   // GET STARTED BUTTON
   // =========================================
 
@@ -328,7 +326,7 @@ export function Navigation() {
 
           {/* DESKTOP NAVIGATION */}
 
-          <div className="hidden items-center gap-6 lg:flex xl:gap-8">
+          <div className="hidden items-center gap-4 whitespace-nowrap lg:flex 2xl:gap-8 max-xl:gap-3 max-xl:text-xs">
             {navItems.map((item) => {
               const Icon = item.icon
 
@@ -348,7 +346,7 @@ export function Navigation() {
                         className="flex cursor-pointer items-center gap-2 font-medium text-foreground transition-colors duration-200 hover:text-primary"
                       >
                         {Icon && (
-                          <Icon className="h-4 w-4 shrink-0" />
+                          <Icon className="h-4 w-4 shrink-0 max-xl:hidden" />
                         )}
 
                         <span>{item.label}</span>
@@ -363,7 +361,7 @@ export function Navigation() {
                       </button>
 
                       {desktopDropdown === item.label && (
-                        <div className="absolute left-0 top-full z-50 mt-2 min-w-[220px] overflow-hidden rounded-xl border border-border bg-background shadow-xl">
+                        <div className="absolute start-0 top-full z-50 mt-2 min-w-[220px] overflow-hidden rounded-xl border border-border bg-background shadow-xl">
                           {item.submenu.map((subItem) => {
                             const SubIcon = subItem.icon
 
@@ -371,16 +369,28 @@ export function Navigation() {
                               <Link
                                 key={subItem.href}
                                 href={subItem.href}
+                                {...linkTarget(subItem.href)}
                                 className="flex items-center gap-2 px-4 py-3 text-sm text-foreground transition-colors hover:bg-primary/10 first:rounded-t-lg last:rounded-b-lg"
                                 onClick={() =>
                                   setDesktopDropdown(null)
                                 }
                               >
                                 {SubIcon && (
-                                  <SubIcon className="h-4 w-4 shrink-0" />
+                                  <SubIcon
+                                    className={`shrink-0 ${subItem.note ? "h-5 w-5 text-primary" : "h-4 w-4"}`}
+                                  />
                                 )}
 
-                                {subItem.label}
+                                {subItem.note ? (
+                                  <span className="flex flex-col" data-no-translate>
+                                    <span className="font-semibold">{subItem.label}</span>
+                                    <span className="text-xs text-muted-foreground">
+                                      {subItem.note[language]}
+                                    </span>
+                                  </span>
+                                ) : (
+                                  subItem.label
+                                )}
                               </Link>
                             )
                           })}
@@ -403,7 +413,7 @@ export function Navigation() {
                       className="flex items-center space-x-2 font-medium text-foreground transition-colors duration-200 hover:text-primary"
                     >
                       {Icon && (
-                        <Icon className="h-4 w-4 shrink-0" />
+                        <Icon className="h-4 w-4 shrink-0 max-xl:hidden" />
                       )}
 
                       <span>{item.label}</span>
@@ -416,8 +426,10 @@ export function Navigation() {
 
           {/* DESKTOP CONTROLS */}
 
-          <div className="hidden shrink-0 items-center gap-3 lg:flex">
-            <LanguageSelector />
+          <div className="hidden shrink-0 items-center gap-3 lg:flex"
+            onPointerDown={() => setDesktopDropdown(null)}
+          >
+            <LanguageSwitcher />
 
             <ThemeToggle />
 
@@ -427,6 +439,8 @@ export function Navigation() {
           {/* MOBILE CONTROLS */}
 
           <div className="flex items-center space-x-2 lg:hidden">
+            <LanguageSwitcher />
+
             <ThemeToggle />
 
             <Button
@@ -499,17 +513,29 @@ export function Navigation() {
                                 <Link
                                   key={subItem.href}
                                   href={subItem.href}
-                                  className="flex items-center gap-2 px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-primary"
+                                  {...linkTarget(subItem.href)}
+                                className="flex items-center gap-2 px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-primary"
                                   onClick={() => {
                                     setMobileDropdown(null)
                                     setIsOpen(false)
                                   }}
                                 >
                                   {SubIcon && (
-                                    <SubIcon className="h-4 w-4 shrink-0" />
+                                    <SubIcon
+                                    className={`shrink-0 ${subItem.note ? "h-5 w-5 text-primary" : "h-4 w-4"}`}
+                                  />
                                   )}
 
-                                  {subItem.label}
+                                  {subItem.note ? (
+                                    <span className="flex flex-col" data-no-translate>
+                                      <span className="font-semibold">{subItem.label}</span>
+                                      <span className="text-xs text-muted-foreground">
+                                        {subItem.note[language]}
+                                      </span>
+                                    </span>
+                                  ) : (
+                                    subItem.label
+                                  )}
                                 </Link>
                               )
                             })}
@@ -549,7 +575,7 @@ export function Navigation() {
               {/* MOBILE FOOTER CONTROLS */}
 
               <div className="flex items-center justify-between px-3 py-2">
-                <LanguageSelector />
+                <LanguageSwitcher placement="top" />
 
                 <GetStartedButton />
               </div>

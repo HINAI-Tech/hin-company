@@ -4,6 +4,16 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
+import {
+  AskProjectLink,
+  ImageOverlay,
+  PortfolioPromo,
+  ProjectFeatures,
+  ProjectLink,
+} from "@/components/portfolio-showcase";
+import { featuredWork, moreWork, type OwnWork } from "@/data/portfolio-own-work";
+import { isPortrait, type FeatureKey } from "@/data/portfolio-showcase";
+
 type PortfolioItem = {
   id: number;
   title: string;
@@ -18,6 +28,10 @@ type PortfolioItem = {
   description: string;
   results: string[];
   services: string[];
+
+  // Khusus karya HINAI Tech sendiri (data/portfolio-own-work.ts)
+  features?: FeatureKey[];
+  link?: OwnWork["link"];
 };
 
 const categories = [
@@ -32,7 +46,7 @@ const categories = [
   "Social Media",
 ];
 
-const portfolioItems: PortfolioItem[] = [
+const clientWork: PortfolioItem[] = [
   {
     id: 1,
     title: "Blog Platform",
@@ -85,7 +99,7 @@ const portfolioItems: PortfolioItem[] = [
     id: 4,
     title: "Cyber Security App",
     category: "Website",
-    image: "/",
+    image: "/drcyber.jpeg",
     client: "Internal Project",
     year: "2024",
     description:
@@ -101,7 +115,7 @@ const portfolioItems: PortfolioItem[] = [
     id: 5,
     title: "SlideShow Creator Tools",
     category: "Website",
-    image: "/",
+    image: "/slidetools.jpeg",
     client: "SaaS Project",
     year: "2024",
     description:
@@ -229,7 +243,7 @@ const portfolioItems: PortfolioItem[] = [
       id: 13,
       title: "Brand Identity – Tech Startup AI Platform",
       category: "Design",
-      image: "/design-ai.jpeg",
+      image: "/portfolio-img/ilustrasi/brand-ai.webp",
       client: "NeuroTech Labs",
       year: "2024",
       description:
@@ -245,7 +259,7 @@ const portfolioItems: PortfolioItem[] = [
     id: 14,
     title: "SEO Optimization – E-Commerce Fashion",
     category: "SEO",
-    image: "/",
+    image: "/portfolio-img/ilustrasi/seo.webp",
     client: "Urban Style Co",
     year: "2024",
     description:
@@ -261,7 +275,7 @@ const portfolioItems: PortfolioItem[] = [
     id: 15,
     title: "SEO Artikel Series – Industri Properti",
     category: "Artikel",
-    image: "/",
+    image: "/portfolio-img/ilustrasi/articles.webp",
     client: "Properti Digital Indonesia",
     year: "2023",
     description:
@@ -277,7 +291,7 @@ const portfolioItems: PortfolioItem[] = [
     id: 16,
     title: "Meta Ads Campaign – Skincare Brand",
     category: "Digital Ads",
-    image: "/",
+    image: "/portfolio-img/ilustrasi/ads.webp",
     client: "GlowSkin Official",
     year: "2024",
     description:
@@ -293,7 +307,7 @@ const portfolioItems: PortfolioItem[] = [
     id: 17,
     title: "Social Media Growth – Personal Branding Tech Founder",
     category: "Social Media",
-    image: "/",
+    image: "/portfolio-img/ilustrasi/social.webp",
     client: "Tech Founder Indonesia",
     year: "2024",
     description:
@@ -357,7 +371,7 @@ const portfolioItems: PortfolioItem[] = [
     id: 21,
     title: "Landing Page SaaS Cyber Monitoring",
     category: "Landing Page",
-    image: "/lp-cyber.jpeg",
+    image: "/portfolio-img/ilustrasi/lp-cyber.webp",
     client: "SecureWatch",
     year: "2024",
     description:
@@ -390,7 +404,7 @@ const portfolioItems: PortfolioItem[] = [
     id: 23,
     title: "Slideshow Creator – Image Tool Generator",
     category: "Website",
-    image: "/",
+    image: "/slidetools.jpeg",
     client: "Internal SaaS Product",
     year: "2024",
     description:
@@ -428,7 +442,7 @@ const portfolioItems: PortfolioItem[] = [
     id: 25,
     title: "WScrapy – Web Scraping & Data Extraction Tool",
     category: "Website",
-    image: "/",
+    image: "/portfolio-img/ilustrasi/wscrapy.webp",
     client: "Internal Automation Project",
     year: "2024",
     description:
@@ -450,7 +464,7 @@ const portfolioItems: PortfolioItem[] = [
     id: 26,
     title: "Author Tools – AI Content Generator CLI",
     category: "Application",
-    image: "/author-tools.jpeg",
+    image: "/portfolio-img/ilustrasi/author-tools.webp",
     client: "Internal Automation Product",
     year: "2025",
     description:
@@ -472,7 +486,7 @@ const portfolioItems: PortfolioItem[] = [
     id: 27,
     title: "SmartLink – URL Shortener & Analytics System",
     category: "Website",
-    image: "/",
+    image: "/portfolio-img/ilustrasi/smartlink.webp",
     client: "Internal SaaS Project",
     year: "2024",
     description:
@@ -494,7 +508,7 @@ const portfolioItems: PortfolioItem[] = [
     id: 28,
     title: "LiTool – SQL Injection Security Scanner",
     category: "Application",
-    image: "/",
+    image: "/portfolio-img/ilustrasi/litool.webp",
     client: "Internal Security Research Tool",
     year: "2025",
     description:
@@ -518,8 +532,8 @@ const portfolioItems: PortfolioItem[] = [
 
     // MULTIPLE IMAGES
     images: [
-      '/All Portfolio/Affiliate Dashboard App/register.png',
-      '/All Portfolio/Affiliate Dashboard App/login.png',
+      '/portfolio-img/affiliate-dashboard-app/register.webp',
+      '/portfolio-img/affiliate-dashboard-app/login.webp',
     ],
 
     client: 'Affiliate Marketing Platform',
@@ -549,16 +563,16 @@ const portfolioItems: PortfolioItem[] = [
     category: 'Application',
     // MULTIPLE IMAGES
     images: [
-      '/All Portfolio/Alumni Connect App/admin_dashboard1.png',
-      '/All Portfolio/Alumni Connect App/admin_dashboard2.png',
-      '/All Portfolio/Alumni Connect App/features.png',
-      '/All Portfolio/Alumni Connect App/forum_portal.png',
-      '/All Portfolio/Alumni Connect App/hero.png',
-      '/All Portfolio/Alumni Connect App/jobs_portal.png',
-      '/All Portfolio/Alumni Connect App/program.png',
-      '/All Portfolio/Alumni Connect App/footer.png',
-      '/All Portfolio/Alumni Connect App/ubah_password.png',
-      '/All Portfolio/Alumni Connect App/student_dashboard1.png',
+      '/portfolio-img/alumni-connect-app/admin-dashboard1.webp',
+      '/portfolio-img/alumni-connect-app/admin-dashboard2.webp',
+      '/portfolio-img/alumni-connect-app/features.webp',
+      '/portfolio-img/alumni-connect-app/forum-portal.webp',
+      '/portfolio-img/alumni-connect-app/hero.webp',
+      '/portfolio-img/alumni-connect-app/jobs-portal.webp',
+      '/portfolio-img/alumni-connect-app/program.webp',
+      '/portfolio-img/alumni-connect-app/footer.webp',
+      '/portfolio-img/alumni-connect-app/ubah-password.webp',
+      '/portfolio-img/alumni-connect-app/student-dashboard1.webp',
 
     ],
 
@@ -593,16 +607,16 @@ const portfolioItems: PortfolioItem[] = [
     title: 'Media Pembelajaran AR Budaya Lampung',
     category: 'Application',
     images: [
-      '/All Portfolio/AR Budaya Lampung/Main Menu.png',
-      '/All Portfolio/AR Budaya Lampung/Daftar Objek.png',
-      '/All Portfolio/AR Budaya Lampung/Guide.png',
-      '/All Portfolio/AR Budaya Lampung/Menu Exit.png',
-      '/All Portfolio/AR Budaya Lampung/Rumus Siger 1.png',
-      '/All Portfolio/AR Budaya Lampung/Rumus Siger 2.png',
-      '/All Portfolio/AR Budaya Lampung/Rumus Siger 3.png',
-      '/All Portfolio/AR Budaya Lampung/Hasil Scan AR/rumahadat.png',
-      '/All Portfolio/AR Budaya Lampung/Hasil Scan AR/siger.png',
-      '/All Portfolio/AR Budaya Lampung/Hasil Scan AR/tapis.png',
+      '/portfolio-img/ar-budaya-lampung/main-menu.webp',
+      '/portfolio-img/ar-budaya-lampung/daftar-objek.webp',
+      '/portfolio-img/ar-budaya-lampung/guide.webp',
+      '/portfolio-img/ar-budaya-lampung/menu-exit.webp',
+      '/portfolio-img/ar-budaya-lampung/rumus-siger-1.webp',
+      '/portfolio-img/ar-budaya-lampung/rumus-siger-2.webp',
+      '/portfolio-img/ar-budaya-lampung/rumus-siger-3.webp',
+      '/portfolio-img/ar-budaya-lampung-hasil-scan-ar/rumahadat.webp',
+      '/portfolio-img/ar-budaya-lampung-hasil-scan-ar/siger.webp',
+      '/portfolio-img/ar-budaya-lampung-hasil-scan-ar/tapis.webp',
     ],
 
     client: 'Dinas Pendidikan dan Kebudayaan Provinsi Lampung',
@@ -637,9 +651,9 @@ const portfolioItems: PortfolioItem[] = [
     title: 'Media Pembelajaran AR Koding & Kecerdasan Artifisal (KKA)',
     category: 'Application',
     images: [
-      '/All Portfolio/AR KKA App/Opening.png',
-      '/All Portfolio/AR KKA App/MainMenu.png',
-      '/All Portfolio/AR KKA App/Material.png',
+      '/portfolio-img/ar-kka-app/opening.webp',
+      '/portfolio-img/ar-kka-app/mainmenu.webp',
+      '/portfolio-img/ar-kka-app/material.webp',
     ],
 
     client: 'High School implementing AR for learning coding and artificial intelligence',
@@ -675,13 +689,13 @@ const portfolioItems: PortfolioItem[] = [
     title: 'CBT App – Computer Based Test Application for Schools',
     category: 'Application',
     images: [
-      '/All Portfolio/CBT App/Login.png',
-      '/All Portfolio/CBT App/dashboard_admin.png',
-      '/All Portfolio/CBT App/features1.png',
-      '/All Portfolio/CBT App/features2.png',
-      '/All Portfolio/CBT App/landing1.png',
-      '/All Portfolio/CBT App/landing2.png',
-      '/All Portfolio/CBT App/paket.png',
+      '/portfolio-img/cbt-app/login.webp',
+      '/portfolio-img/cbt-app/dashboard-admin.webp',
+      '/portfolio-img/cbt-app/features1.webp',
+      '/portfolio-img/cbt-app/features2.webp',
+      '/portfolio-img/cbt-app/landing1.webp',
+      '/portfolio-img/cbt-app/landing2.webp',
+      '/portfolio-img/cbt-app/paket.webp',
     ],
 
     client: 'Educational Institution implementing computer-based testing for students',
@@ -717,12 +731,12 @@ const portfolioItems: PortfolioItem[] = [
     title: 'Class Presence Web App – Attendance System for Schools',
     category: 'Application',
     images: [
-      '/All Portfolio/Class Presence/Absence Page.png',
-      '/All Portfolio/Class Presence/Absensi Kelas.png',
-      '/All Portfolio/Class Presence/Dashboard.png',
-      '/All Portfolio/Class Presence/Dashboard2.png',
-      '/All Portfolio/Class Presence/Input Nilai.png',
-      '/All Portfolio/Class Presence/Laporan Nilai.png',
+      '/portfolio-img/class-presence/absence-page.webp',
+      '/portfolio-img/class-presence/absensi-kelas.webp',
+      '/portfolio-img/class-presence/dashboard.webp',
+      '/portfolio-img/class-presence/dashboard2.webp',
+      '/portfolio-img/class-presence/input-nilai.webp',
+      '/portfolio-img/class-presence/laporan-nilai.webp',
     ],
 
     client: 'Educational Institution implementing an attendance and grading system for students',
@@ -759,10 +773,10 @@ const portfolioItems: PortfolioItem[] = [
     title: 'Cyber Detection App – Web Application for Detecting Cyber Threats',
     category: 'Application',
     images: [
-      '/All Portfolio/Cyber Detection App/dashboard.png',
-      '/All Portfolio/Cyber Detection App/admin_panel.png',
-      '/All Portfolio/Cyber Detection App/landing1.png',
-      '/All Portfolio/Cyber Detection App/landing2.png',
+      '/portfolio-img/cyber-detection-app/dashboard.webp',
+      '/portfolio-img/cyber-detection-app/admin-panel.webp',
+      '/portfolio-img/cyber-detection-app/landing1.webp',
+      '/portfolio-img/cyber-detection-app/landing2.webp',
     ],
 
     client: 'Cyber Security Company providing threat detection solutions for businesses',
@@ -798,8 +812,8 @@ const portfolioItems: PortfolioItem[] = [
     title: 'King and Queen Web App – Interactive Storytelling Platform for Children',
     category: 'Website',
     images: [
-      '/All Portfolio/King_Queen/Landing.png',
-      '/All Portfolio/King_Queen/result.png',
+      '/portfolio-img/king-queen/landing.webp',
+      '/portfolio-img/king-queen/result.webp',
     ],
 
     client: 'Educational Entertainment Company creating interactive storytelling experiences for children',
@@ -832,10 +846,10 @@ const portfolioItems: PortfolioItem[] = [
     title: 'Outcome Based Education Web App – Platform for Outcome Based Learning in Schools',
     category: 'Application',
     images: [
-      '/All Portfolio/OBE System/admin_dashboard.png',
-      '/All Portfolio/OBE System/dosen_dashboard.png',
-      '/All Portfolio/OBE System/superadmin_dashboard.png',
-      '/All Portfolio/OBE System/landing1.png',
+      '/portfolio-img/obe-system/admin-dashboard.webp',
+      '/portfolio-img/obe-system/dosen-dashboard.webp',
+      '/portfolio-img/obe-system/superadmin-dashboard.webp',
+      '/portfolio-img/obe-system/landing1.webp',
     ],
 
     client: 'New System (OBE)',
@@ -867,9 +881,9 @@ const portfolioItems: PortfolioItem[] = [
     title: 'Presensa App – Attendance and Grading System for Schools',
     category: 'Application',
     images: [
-      '/All Portfolio/Presensa App/landing1.png',
-      '/All Portfolio/Presensa App/landing2.png',
-      '/All Portfolio/Presensa App/signup.png',
+      '/portfolio-img/presensa-app/landing1.webp',
+      '/portfolio-img/presensa-app/landing2.webp',
+      '/portfolio-img/presensa-app/signup.webp',
     ],
 
     client: 'New System (Presensa)',
@@ -904,10 +918,10 @@ const portfolioItems: PortfolioItem[] = [
   title: 'NÉVORA – Premium Specialty Coffee Brand Website',
   category: 'Landing Page',
   images: [
-    '/All Portfolio/Nevora/landing.png',
-    '/All Portfolio/Nevora/menu.png',
-    '/All Portfolio/Nevora/story.png',
-    '/All Portfolio/Nevora/journal.png',
+    '/portfolio-img/nevora/landing.webp',
+    '/portfolio-img/nevora/menu.webp',
+    '/portfolio-img/nevora/story.webp',
+    '/portfolio-img/nevora/journal.webp',
   ],
 
   client: 'NÉVORA Coffee Roastery',
@@ -944,10 +958,10 @@ const portfolioItems: PortfolioItem[] = [
   title: 'WULING – Modern Automotive Brand Website',
   category: 'Website',
   images: [
-    '/All Portfolio/Wuling/home.png',
-    '/All Portfolio/Wuling/models.png',
-    '/All Portfolio/Wuling/detail.png',
-    '/All Portfolio/Wuling/configator.png',
+    '/portfolio-img/wuling/home.webp',
+    '/portfolio-img/wuling/models.webp',
+    '/portfolio-img/wuling/detail.webp',
+    '/portfolio-img/wuling/configator.webp',
   ],
 
   client: 'Wuling Motors',
@@ -985,9 +999,22 @@ const portfolioItems: PortfolioItem[] = [
 },
 ];
 
+// Produk yang bisa dicoba tampil lebih dulu, lalu proyek klien dan karya lainnya.
+const portfolioItems: PortfolioItem[] = [
+  ...featuredWork,
+  ...clientWork,
+  ...moreWork,
+];
+
+const PAGE_SIZE = 12;
+
+const imagesOf = (item: PortfolioItem) =>
+  item.images ?? (item.image ? [item.image] : []);
+
 export default function PortfolioPage() {
   const [activeId, setActiveId] = useState<number | null>(null);
   const [activeCategory, setActiveCategory] = useState("All");
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [imageIndexes, setImageIndexes] = useState<Record<number, number>>({});
 
   useEffect(() => {
@@ -1073,6 +1100,8 @@ export default function PortfolioPage() {
       {/* ================= CATEGORY FILTER ================= */}
       <section className="px-6 pb-16">
         <div className="max-w-6xl mx-auto text-center space-y-8">
+          <PortfolioPromo />
+
           <h2 className="text-3xl font-bold">
             Jelajahi Berdasarkan Layanan
           </h2>
@@ -1082,7 +1111,10 @@ export default function PortfolioPage() {
               {categories.map((cat) => (
                 <button
                   key={cat}
-                  onClick={() => setActiveCategory(cat)}
+                  onClick={() => {
+                    setActiveCategory(cat);
+                    setVisibleCount(PAGE_SIZE);
+                  }}
                   className={`px-6 py-3 rounded-full whitespace-nowrap transition-all ${
                     activeCategory === cat
                       ? "bg-black text-white dark:bg-white dark:text-black"
@@ -1100,12 +1132,12 @@ export default function PortfolioPage() {
       {/* ================= PORTFOLIO GRID 3D ================= */}
       <section className="px-6 pb-24">
         <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12">
-          {filteredItems.map((item) => (
+          {filteredItems.slice(0, visibleCount).map((item) => (
             <div
               key={item.id}
               className="group relative rounded-3xl overflow-hidden shadow-xl transform transition duration-500 hover:scale-105 hover:-rotate-1 bg-white dark:bg-gray-900"
             >
-             <div className="relative h-72 overflow-hidden">
+             <div className="relative h-72 overflow-hidden bg-gradient-to-br from-emerald-50 to-cyan-100 dark:from-emerald-950 dark:to-slate-900">
 
               {/* IMAGE SLIDER */}
               {item.images ? (
@@ -1116,7 +1148,9 @@ export default function PortfolioPage() {
                       src={img}
                       alt={item.title}
                       fill
-                      className={`object-cover transition-all duration-700 ${
+                      className={`${
+                        isPortrait(img) ? "object-contain" : "object-cover"
+                      } transition-all duration-700 ${
                         (imageIndexes[item.id] ?? 0) === index
                           ? 'opacity-100 scale-100'
                           : 'opacity-0 scale-110'
@@ -1124,6 +1158,8 @@ export default function PortfolioPage() {
                     />
                   ))}
 
+                  {item.images.length > 1 && (
+                  <>
                   {/* LEFT BUTTON */}
                   <button
                     onClick={(e) => {
@@ -1179,6 +1215,8 @@ export default function PortfolioPage() {
                       />
                     ))}
                   </div>
+                  </>
+                  )}
                 </>
               ) : (
                 <Image
@@ -1188,6 +1226,15 @@ export default function PortfolioPage() {
                   className="object-cover"
                 />
               )}
+
+              <ImageOverlay
+                images={imagesOf(item)}
+                index={imageIndexes[item.id] ?? 0}
+                title={item.title}
+                onSelect={(index) =>
+                  setImageIndexes((prev) => ({ ...prev, [item.id]: index }))
+                }
+              />
 
               {/* OVERLAY */}
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
@@ -1201,6 +1248,9 @@ export default function PortfolioPage() {
                   {item.description}
                 </p>
 
+                <ProjectFeatures id={item.id} features={item.features} />
+
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
                 <button
                   onClick={() =>
                     setActiveId(activeId === item.id ? null : item.id)
@@ -1211,6 +1261,13 @@ export default function PortfolioPage() {
                     ? "Tutup Detail"
                     : "Lihat Hasil & Impact"}
                 </button>
+
+                {item.link ? (
+                  <ProjectLink link={item.link} title={item.title} />
+                ) : (
+                  <AskProjectLink title={item.title} />
+                )}
+                </div>
 
                 {activeId === item.id && (
                   <div className="pt-4 space-y-4">
@@ -1236,6 +1293,17 @@ export default function PortfolioPage() {
             </div>
           ))}
         </div>
+
+        {visibleCount < filteredItems.length && (
+          <div className="mt-12 text-center">
+            <button
+              onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}
+              className="rounded-full bg-black px-8 py-3 font-semibold text-white transition hover:scale-105 dark:bg-white dark:text-black"
+            >
+              Tampilkan Lebih Banyak
+            </button>
+          </div>
+        )}
       </section>
 
 {/* ================= STRATEGY COPYWRITING ================= */}

@@ -8,7 +8,7 @@ export function ContactInfo() {
     {
       icon: Mail,
       title: "Email Us",
-      details: ["cs.hinaitech@gmail.com"],
+      details: ["info@hinaitech.com", "cs.hinaitech@gmail.com"],
     },
     {
       icon: Phone,

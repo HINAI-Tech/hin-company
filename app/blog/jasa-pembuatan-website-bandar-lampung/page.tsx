@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     "PT Heroic Inovasi Nusantara",
   ],
   alternates: {
-    canonical: "https://hinaitech.com/layanan",
+    canonical: "https://hinaitech.com/blog/jasa-pembuatan-website-bandar-lampung",
   },
   openGraph: {
     title: "Layanan Digital Profesional HINAI Tech",

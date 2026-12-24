@@ -9,7 +9,7 @@ export default function PurchaseNotification() {
   if (!purchase) return null
 
   return (
-    <div className={`purchase-container ${visible ? "show" : ""}`}>
+    <div className={`purchase-container ${visible ? "show" : ""}`} data-no-translate dir="ltr">
       <div className="purchase-card">
 
         <img

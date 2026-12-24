@@ -20,9 +20,12 @@ import {
   FolderOpen,
 } from "lucide-react"
 
+import { setBlogFilter, useBlogFilter } from "@/lib/blog-filter"
 import { sortedBlogPosts } from "@/lib/blog-data"
 
 export function BlogSidebar() {
+  const { query, category: activeCategory } = useBlogFilter()
+
   const categories = Array.from(
     new Set(sortedBlogPosts.map((post) => post.category))
   ).map((name) => ({
@@ -45,6 +48,13 @@ export function BlogSidebar() {
     "Website Bisnis",
   ]
 
+  // Kata yang benar-benar dipakai di judul dan ringkasan artikel.
+  const tagQuery: Record<string, string> = {
+    "Google Ranking": "google",
+    "Cyber Security": "keamanan",
+    "Digital Marketing": "iklan",
+  }
+
   const recentPosts = sortedBlogPosts.slice(0, 6)
 
   return (
@@ -64,8 +74,12 @@ export function BlogSidebar() {
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
 
             <Input
-              type="text"
+              type="search"
               placeholder="Cari artikel..."
+              aria-label="Cari artikel..."
+              value={query}
+              onChange={(event) => setBlogFilter({ query: event.target.value })}
+              onKeyDown={(event) => event.key === "Enter" && setBlogFilter({ category: "" }, true)}
               className="pl-10"
             />
           </div>
@@ -85,26 +99,29 @@ export function BlogSidebar() {
           <div className="space-y-2">
 
             <Button
-              asChild
               variant="ghost"
               className="w-full justify-between"
+              onClick={() => setBlogFilter({ query: "", category: "" }, true)}
             >
-              <Link href="/blog">
-                <span>Semua Artikel</span>
-                <span>{sortedBlogPosts.length}</span>
-              </Link>
+              <span>Semua Artikel</span>
+              <span>{sortedBlogPosts.length}</span>
             </Button>
 
             {categories.map((category) => (
-              <div
+              <button
                 key={category.name}
-                className="flex items-center justify-between px-4 py-2 text-sm"
+                type="button"
+                aria-pressed={activeCategory === category.name}
+                onClick={() => setBlogFilter({ query: "", category: category.name }, true)}
+                className={`flex w-full items-center justify-between gap-3 rounded-md px-4 py-2 text-start text-sm transition-colors hover:bg-primary/10 hover:text-primary ${
+                  activeCategory === category.name ? "bg-primary/10 font-medium text-primary" : ""
+                }`}
               >
                 <span>{category.name}</span>
                 <span className="text-muted-foreground">
                   {category.count}
                 </span>
-              </div>
+              </button>
             ))}
 
           </div>
@@ -160,6 +177,7 @@ export function BlogSidebar() {
             {tags.map((tag) => (
               <Button
                 key={tag}
+                onClick={() => setBlogFilter({ query: tagQuery[tag] ?? tag, category: "" }, true)}
                 variant="outline"
                 size="sm"
                 className="bg-transparent text-xs hover:bg-primary hover:text-primary-foreground"

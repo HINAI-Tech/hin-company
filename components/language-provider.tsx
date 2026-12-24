@@ -3,8 +3,11 @@
 import type React from "react"
 import { createContext, useContext, useState, useEffect } from "react"
 import Image from "next/image"
+import { usePathname } from "next/navigation"
 
-type Language = "en" | "id"
+import { useAutoTranslate } from "@/components/auto-translate"
+
+type Language = "en" | "id" | "ar"
 
 interface LanguageContextType {
   language: Language
@@ -14,8 +17,12 @@ interface LanguageContextType {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined)
 
+// true bila komponen berada di dalam LanguageProvider kedua (dipasang oleh halaman).
+const NestedProviderContext = createContext(false)
+
 // --- Dictionary Lengkap ---
-const translations: Record<Language, Record<string, string>> = {
+// Bahasa Arab memakai teks "en" di bawah, lalu diterjemahkan lewat public/i18n/ar.json.
+const translations: Record<"en" | "id", Record<string, string>> = {
   en: {
     // Navigation
     "nav.home": "Home",
@@ -52,6 +59,11 @@ const translations: Record<Language, Record<string, string>> = {
 
     "common.getStarted": "Consult Now",
     "common.getStarted.link": "https://wa.me/6282144137914?text=Hello%2C%20I%27m%20interested%20in%20your%20services",
+
+    "common.viewResults": "View Results",
+    "common.contactUs": "Contact Us",
+    "view_portfolio": "View Portfolio",
+    "get_quote": "Get Quote",
 
     "common.readMore": "Read More",
     "common.readMore.link": "/blog",
@@ -139,6 +151,8 @@ const translations: Record<Language, Record<string, string>> = {
     "nav.home": "Beranda",
     "nav.about": "Tentang",
     "nav.services": "Layanan",
+    "nav.whyChooseUs": "Mengapa Kami",
+    "nav.methodology": "Metodologi",
     "nav.products": "Produk",
     "nav.blog": "Blog",
     "nav.career": "Karir",
@@ -169,6 +183,11 @@ const translations: Record<Language, Record<string, string>> = {
     "common.getStarted": "Mulai Sekarang",
     "common.getStarted.link":
       "https://wa.me/6282144137914?text=Hello%2C%20Saya%20tertarik%20dengan%20layanan%20Anda",
+
+    "common.viewResults": "Lihat Hasil",
+    "common.contactUs": "Hubungi Kami",
+    "view_portfolio": "Lihat Portofolio",
+    "get_quote": "Dapatkan Penawaran",
 
     "common.readMore": "Baca Selengkapnya",
     "common.readMore.link": "/blog",
@@ -255,29 +274,92 @@ const translations: Record<Language, Record<string, string>> = {
 }
 
 // --- Provider ---
+// Layout sudah memasang provider, tetapi banyak halaman memasangnya lagi.
+// Provider kedua hanya meneruskan bahasa dari layout, sehingga satu tombol
+// mengubah navbar, isi halaman, dan footer sekaligus.
 export function LanguageProvider({
   children,
 }: {
   children: React.ReactNode
 }) {
+  const parent = useContext(LanguageContext)
+
+  if (parent) {
+    return (
+      <NestedProviderContext.Provider value={true}>
+        {children}
+      </NestedProviderContext.Provider>
+    )
+  }
+
+  return <RootLanguageProvider>{children}</RootLanguageProvider>
+}
+
+export function useIsNestedProvider() {
+  return useContext(NestedProviderContext)
+}
+
+const isLanguage = (value: unknown): value is Language =>
+  value === "en" || value === "id" || value === "ar"
+
+const readSavedLanguage = () => {
+  try {
+    return localStorage.getItem("language")
+  } catch {
+    return null
+  }
+}
+
+function RootLanguageProvider({
+  children,
+}: {
+  children: React.ReactNode
+}) {
+  const pathname = usePathname() ?? "/"
   const [language, setLanguage] = useState<Language>("en")
+  const [ready, setReady] = useState(false)
 
   useEffect(() => {
-    const saved = localStorage.getItem("language") as Language
+    const saved = readSavedLanguage()
 
-    if (saved === "en" || saved === "id") {
+    if (isLanguage(saved)) {
       setLanguage(saved)
+      setReady(true)
+      return
     }
+
+    // Mesin pencari tetap membaca teks asli halaman (menjaga SEO).
+    if (/bot|crawl|spider|slurp/i.test(navigator.userAgent)) return
+
+    // Kunjungan pertama: ikuti bahasa browser pengunjung.
+    const preferred = navigator.language.slice(0, 2).toLowerCase()
+    if (isLanguage(preferred)) setLanguage(preferred)
+    setReady(true)
   }, [])
+
+  useEffect(() => {
+    if (!ready) return
+    document.documentElement.lang = language
+    document.documentElement.dir = language === "ar" ? "rtl" : "ltr"
+  }, [language, ready])
+
+  useAutoTranslate(language, ready, pathname)
 
   const changeLanguage = (lang: Language) => {
     setLanguage(lang)
-    localStorage.setItem("language", lang)
+    setReady(true)
+    try {
+      localStorage.setItem("language", lang)
+    } catch {
+      // Penyimpanan diblokir: bahasa tetap berubah untuk sesi ini.
+    }
   }
 
   const t = (key: string): string => {
     return (
-      translations[language][key as keyof typeof translations["en"]] || key
+      translations[language === "id" ? "id" : "en"][key] ||
+      translations.en[key] ||
+      key
     )
   }
 

@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { SceneBoundary } from "./scene-boundary";
 
 const ThreeScene = dynamic(() => import("./ThreeScene"), {
   ssr: false,
@@ -15,7 +16,9 @@ export default function Cinematic3DBackground() {
         z-0
       "
     >
-      <ThreeScene />
+      <SceneBoundary>
+        <ThreeScene />
+      </SceneBoundary>
     </div>
   );
 }

@@ -1,4 +1,6 @@
 
+import { blogArticles } from "@/data/blog-articles"
+
 export type BlogPost = {
   title: string
   excerpt: string
@@ -108,7 +110,7 @@ export const blogPosts: BlogPost[] = [
     category: "Marketing",
     date: "2026-06-15",
     readTime: 5,
-    slug: "apa-itu-landing-page-dan-mengapa-bisnis-anda-membutuhkannya",
+    slug: "apa-itu-landing-page",
   },
   {
     title: "Cara Website Muncul di Halaman Pertama Google",
@@ -143,7 +145,7 @@ export const blogPosts: BlogPost[] = [
 ]
 
 // Urutkan artikel dari tanggal terbaru
-export const sortedBlogPosts = [...blogPosts].sort(
+export const sortedBlogPosts: BlogPost[] = [...blogArticles, ...blogPosts].sort(
   (a, b) =>
     new Date(b.date).getTime() - new Date(a.date).getTime()
 )

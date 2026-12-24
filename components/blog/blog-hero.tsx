@@ -2,10 +2,12 @@
 
 import { Input } from "@/components/ui/input"
 import { Search } from "lucide-react"
+import { setBlogFilter, useBlogFilter } from "@/lib/blog-filter"
 import { useLanguage } from "@/components/language-provider"
 
 export function BlogHero() {
   const { t } = useLanguage()
+  const { query } = useBlogFilter()
 
   return (
     <section className="relative pt-32 pb-20 overflow-hidden">
@@ -18,14 +20,24 @@ export function BlogHero() {
             {t("blog.subtitle")}
           </p>
 
-          <div className="max-w-md mx-auto relative">
+          <form
+            role="search"
+            className="max-w-md mx-auto relative"
+            onSubmit={(event) => {
+              event.preventDefault()
+              setBlogFilter({ category: "" }, true)
+            }}
+          >
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
             <Input
-              type="text"
+              type="search"
+              value={query}
+              onChange={(event) => setBlogFilter({ query: event.target.value })}
+              aria-label={t("blog.search")}
               placeholder={t("blog.search")}
               className="pl-10 pr-4 py-3 text-base bg-background border-border"
             />
-          </div>
+          </form>
         </div>
       </div>
     </section>

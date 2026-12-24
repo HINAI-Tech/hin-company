@@ -42,12 +42,19 @@ export function Footer() {
             <div className="mt-6 space-y-3 text-sm text-muted-foreground">
               <div className="flex items-center gap-3">
                 <Mail className="h-4 w-4 shrink-0" />
-                <span>hi@hinaitech.com</span>
+                <span className="flex flex-col gap-1">
+                  <a href="mailto:info@hinaitech.com" className="transition-colors hover:text-primary">
+                    info@hinaitech.com
+                  </a>
+                  <a href="mailto:cs.hinaitech@gmail.com" className="transition-colors hover:text-primary">
+                    cs.hinaitech@gmail.com
+                  </a>
+                </span>
               </div>
 
               <div className="flex items-center gap-3">
                 <Phone className="h-4 w-4 shrink-0" />
-                <span>+62 821 4413 7914</span>
+                <span dir="ltr">+62 821 4413 7914</span>
               </div>
 
               <div className="flex items-center gap-3">
@@ -216,6 +223,13 @@ export function Footer() {
                 className="text-muted-foreground transition-colors hover:text-primary"
               >
                 Disclaimer
+              </Link>
+
+              <Link
+                href="/sitemap"
+                className="text-muted-foreground transition-colors hover:text-primary"
+              >
+                Sitemap
               </Link>
             </div>
 

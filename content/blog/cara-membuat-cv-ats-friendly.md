@@ -1,0 +1,67 @@
+Kamu mengirim lima puluh lamaran dengan CV yang desainnya keren. Ada foto, ikon, dan bar kemampuan "Excel 85%". Balasannya sepi.
+
+Belum tentu kamu yang kurang. Bisa jadi CV-nya yang susah dibaca.
+
+## ATS itu apa?
+
+Applicant Tracking System adalah aplikasi yang dipakai perusahaan untuk menampung dan mencari lamaran. Sistem ini mengambil teks dari CV-mu, lalu menyusunnya ke dalam kolom-kolom.
+
+Ada mitos bahwa robot langsung menolak sebagian besar pelamar. Yang lebih masuk akal: kalau teksmu tidak terbaca dengan benar, perekrut tidak menemukanmu waktu mencari. Akhirnya tetap manusia yang memutuskan, jadi CV-nya harus enak dibaca keduanya.
+
+## Susunan yang aman
+
+1. Nama, kota, nomor HP, email, tautan LinkedIn atau portofolio
+2. Ringkasan dua sampai tiga kalimat
+3. Pengalaman, dari yang terbaru
+4. Pendidikan
+5. Kemampuan
+6. Sertifikat atau organisasi yang relevan
+
+Pakai satu kolom, huruf standar, dan judul bagian yang umum. "Pengalaman Kerja" lebih aman daripada "Jejak Petualanganku".
+
+## Yang sebaiknya dihindari
+
+- Tabel dan kotak teks untuk menata isi
+- Informasi penting di header atau footer dokumen
+- Ikon sebagai pengganti kata, misalnya gambar telepon tanpa tulisan
+- Bar persentase kemampuan. 85% dari apa?
+- CV berupa gambar
+
+## Bagian terpenting: cara menulis pengalaman
+
+Rumusnya: kata kerja, apa yang dikerjakan, hasilnya.
+
+| Biasa | Lebih kuat |
+|---|---|
+| Bertanggung jawab atas media sosial | Mengelola Instagram organisasi, 12 konten per bulan |
+| Membantu acara kampus | Mengatur pendaftaran 200 peserta seminar memakai Google Form |
+| Bisa Excel | Membuat rekap kas bulanan dengan PivotTable |
+
+Tidak punya angka hasil? Pakai angka ukuran: berapa orang, berapa lama, berapa sering. Yang penting benar, karena akan ditanya waktu wawancara.
+
+## Belum punya pengalaman kerja?
+
+Pakai kepanitiaan, organisasi, tugas besar, magang, lomba, atau usaha kecil-kecilan. Jualan pulsa sejak SMA itu pengalaman melayani pelanggan dan mengatur modal. Tulis dengan serius.
+
+## Sesuaikan dengan lowongannya
+
+Baca iklannya, tandai kemampuan yang diminta, lalu pastikan kemampuan yang **memang kamu punya** ditulis dengan istilah yang sama. Kalau lowongannya menulis "Microsoft Excel", jangan cuma menulis "aplikasi perkantoran".
+
+Jangan menempelkan kata kunci dengan tulisan putih. Trik itu mudah ketahuan dan bikin malu.
+
+## Tes gratis dua menit
+
+1. Buka CV-mu dalam bentuk PDF.
+2. Tekan `Ctrl + A`, salin.
+3. Tempel di Notepad.
+
+Kalau urutannya kacau, ada huruf aneh, atau nomor HP hilang, kira-kira begitulah sistem melihatnya. Perbaiki susunannya, lalu ulangi.
+
+## Terakhir, sebelum dikirim
+
+- Nama file yang jelas: `CV_Nama_Posisi.pdf`
+- Satu halaman untuk lulusan baru
+- Email yang pantas, bukan yang dibuat waktu SMP
+- Minta satu orang lain membaca. Matamu sudah kebal dengan salah ketiknya sendiri
+
+Kalau butuh dibantu menyusunnya, layanan CV ATS dan surat lamaran ada di [Ruang Digital](/products/ruang-digital). Kalau mau mengerjakan sendiri, daftar di atas sudah cukup untuk mulai malam ini.

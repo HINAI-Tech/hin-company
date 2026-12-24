@@ -8,7 +8,7 @@ import { LanguageProvider } from "@/components/language-provider";
 
 const SITE_URL = "https://hinaitech.com";
 const ARTICLE_SLUG =
-  "mengapa-bisnis-membutuhkan-website-profesional-di-era-digital";
+  "mengapa-bisnis-butuh-website-profesional";
 const ARTICLE_URL = `${SITE_URL}/blog/${ARTICLE_SLUG}`;
 
 const ARTICLE_IMAGE = "/artikel/butuh-website.jpg";

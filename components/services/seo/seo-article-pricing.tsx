@@ -13,11 +13,11 @@ export function SEOArticlePricing() {
   // ==================== DATA ====================
   const paketSatuan = [
     {
-      name: language === "en" ? "Single A" : "Satuan A",
+      name: language !== "id" ? "Single A" : "Satuan A",
       price: "Rp5K",
-      period: language === "en" ? "/article" : "/artikel",
+      period: language !== "id" ? "/article" : "/artikel",
       description:
-        language === "en"
+        language !== "id"
           ? "Best for short, one-time articles up to 1200 words."
           : "Cocok untuk kebutuhan artikel pendek hingga 1200 kata. Pas untuk blog, website kecil, atau konten cepat.",
       icon: FileText,
@@ -40,11 +40,11 @@ export function SEOArticlePricing() {
       ],
     },
     {
-      name: language === "en" ? "Single B" : "Satuan B",
+      name: language !== "id" ? "Single B" : "Satuan B",
       price: "Rp45K",
-      period: language === "en" ? "/article" : "/artikel",
+      period: language !== "id" ? "/article" : "/artikel",
       description:
-        language === "en"
+        language !== "id"
           ? "Best for medium-length articles (1300–3000 words)."
           : "Cocok untuk artikel menengah, lebih detail dan komprehensif, antara 1300 hingga 3000 kata.",
       icon: FileText,
@@ -62,11 +62,11 @@ export function SEOArticlePricing() {
       ],
     },
     {
-      name: language === "en" ? "Single C" : "Satuan C",
+      name: language !== "id" ? "Single C" : "Satuan C",
       price: "Rp150K",
-      period: language === "en" ? "/article" : "/artikel",
+      period: language !== "id" ? "/article" : "/artikel",
       description:
-        language === "en"
+        language !== "id"
           ? "Best for long, detailed articles (3500–6000 words)."
           : "Cocok untuk artikel panjang, mendalam, dan detail, antara 3500 hingga 6000 kata.",
       icon: FileText,
@@ -83,11 +83,11 @@ export function SEOArticlePricing() {
 
   const paketLainnya = [
     {
-      name: language === "en" ? "Economy" : "Hemat",
+      name: language !== "id" ? "Economy" : "Hemat",
       price: "Rp60K – Rp390K",
-      period: language === "en" ? "/10 articles" : "/10 artikel",
+      period: language !== "id" ? "/10 articles" : "/10 artikel",
       description:
-        language === "en"
+        language !== "id"
           ? "Affordable bundles of 10 articles in Indonesian or English with flexible word counts."
           : "Paket hemat 10 artikel dengan pilihan jumlah kata dan bahasa Indonesia atau Inggris.",
       icon: Package,
@@ -105,11 +105,11 @@ export function SEOArticlePricing() {
       popular: true,
     },
     {
-      name: language === "en" ? "Bulk" : "Borongan",
+      name: language !== "id" ? "Bulk" : "Borongan",
       price: "Rp120K – Rp710K",
-      period: language === "en" ? "/14–30 days" : "/14–30 hari",
+      period: language !== "id" ? "/14–30 days" : "/14–30 hari",
       description:
-        language === "en"
+        language !== "id"
           ? "Perfect for agencies & long-term SEO projects. More articles in a fixed schedule."
           : "Cocok untuk kebutuhan skala besar seperti perusahaan, portal berita, atau proyek SEO jangka panjang.",
       icon: ShoppingBag,
@@ -131,10 +131,10 @@ export function SEOArticlePricing() {
         {/* Header */}
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-            {language === "en" ? "Article Pricing Packages" : "Paket Harga Artikel"}
+            {language !== "id" ? "Article Pricing Packages" : "Paket Harga Artikel"}
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            {language === "en"
+            {language !== "id"
               ? "Choose the perfect plan for your SEO content needs"
               : "Pilih paket yang sempurna untuk kebutuhan konten SEO Anda"}
           </p>
@@ -142,7 +142,7 @@ export function SEOArticlePricing() {
 
         {/* Paket Satuan */}
         <h3 className="text-2xl font-bold text-center mb-8">
-          {language === "en" ? "Single Packages" : "Paket Artikel Satuan"}
+          {language !== "id" ? "Single Packages" : "Paket Artikel Satuan"}
         </h3>
         <div className="grid md:grid-cols-3 gap-8 mb-16">
           {paketSatuan.map((plan, i) => (
@@ -158,7 +158,7 @@ export function SEOArticlePricing() {
 
         {/* Paket Hemat & Borongan */}
         <h3 className="text-2xl font-bold text-center mb-8">
-          {language === "en" ? "Bundles" : "Paket Hemat & Borongan"}
+          {language !== "id" ? "Bundles" : "Paket Hemat & Borongan"}
         </h3>
         <div className="grid md:grid-cols-2 gap-8">
           {paketLainnya.map((plan, i) => (
@@ -176,10 +176,10 @@ export function SEOArticlePricing() {
         <div className="mt-16 text-center">
           <div className="bg-primary/5 rounded-2xl p-8 max-w-4xl mx-auto">
             <h3 className="text-2xl font-bold text-foreground mb-4">
-              {language === "en" ? "Need a Custom Package?" : "Butuh Paket Kustom?"}
+              {language !== "id" ? "Need a Custom Package?" : "Butuh Paket Kustom?"}
             </h3>
             <p className="text-muted-foreground text-lg mb-6">
-              {language === "en"
+              {language !== "id"
                 ? "We offer flexible pricing for bulk orders and long-term content partnerships. Contact us for a personalized quote."
                 : "Kami menawarkan harga fleksibel untuk pesanan dalam jumlah besar dan kemitraan konten jangka panjang. Hubungi kami untuk penawaran personal."}
             </p>
@@ -193,7 +193,7 @@ export function SEOArticlePricing() {
                 )
               }
             >
-              {language === "en"
+              {language !== "id"
                 ? "Contact for Custom Quote"
                 : "Hubungi untuk Penawaran Kustom"}
             </Button>
@@ -240,7 +240,7 @@ function PricingCard({
     >
       {plan.popular && (
         <div className="absolute top-0 left-0 right-0 bg-primary text-primary-foreground text-center py-2 text-sm font-medium">
-          {language === "en" ? "Most Popular" : "Paling Populer"}
+          {language !== "id" ? "Most Popular" : "Paling Populer"}
         </div>
       )}
 
@@ -262,7 +262,7 @@ function PricingCard({
             <thead className="bg-muted/50">
               <tr>
                 <th className="px-4 py-2 border">
-                  {language === "en" ? "Description" : "Keterangan"}
+                  {language !== "id" ? "Description" : "Keterangan"}
                 </th>
                 <th className="px-4 py-2 border">Bahasa Indonesia</th>
                 <th className="px-4 py-2 border">English</th>
@@ -294,7 +294,7 @@ function PricingCard({
             )
           }
         >
-          {language === "en" ? "Choose Plan" : "Pilih Paket"}
+          {language !== "id" ? "Choose Plan" : "Pilih Paket"}
         </Button>
       </CardContent>
     </Card>

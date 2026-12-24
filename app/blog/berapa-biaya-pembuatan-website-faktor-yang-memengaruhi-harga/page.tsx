@@ -1352,7 +1352,7 @@ export default function WebsiteCostArticle() {
                   category="Strategi Bisnis"
                   title="Mengapa Bisnis Membutuhkan Website Profesional di Era Digital?"
                   description="Pelajari manfaat website untuk membangun kepercayaan dan memperluas jangkauan bisnis."
-                  href="/blog/mengapa-bisnis-membutuhkan-website-profesional-di-era-digital"
+                  href="/blog/mengapa-bisnis-butuh-website-profesional"
                 />
               </div>
             </section>

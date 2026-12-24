@@ -11,36 +11,36 @@ export function DesignProcess() {
     {
       icon: Search,
       step: "01",
-      title: language === "en" ? "Brief & Planning" : "Brief & Planning",
+      title: language !== "id" ? "Brief & Planning" : "Brief & Planning",
       description:
-        language === "en"
+        language !== "id"
           ? "We analyze your brand, target audience, and competitors to understand your unique positioning."
           : "Kami menganalisis brand, target audiens, dan kompetitor Anda untuk memahami positioning unik Anda.",
     },
     {
       icon: Lightbulb,
       step: "02",
-      title: language === "en" ? "Concept Development" : "Pengembangan Konsep",
+      title: language !== "id" ? "Concept Development" : "Pengembangan Konsep",
       description:
-        language === "en"
+        language !== "id"
           ? "Based on research insights, we develop creative concepts and design strategies."
           : "Berdasarkan wawasan riset, kami mengembangkan konsep kreatif dan strategi desain.",
     },
     {
       icon: Palette,
       step: "03",
-      title: language === "en" ? "Execution Design" : "Eksekusi Desain",
+      title: language !== "id" ? "Execution Design" : "Eksekusi Desain",
       description:
-        language === "en"
+        language !== "id"
           ? "Our designers create stunning visuals that align with your brand and objectives."
           : "Desainer kami menciptakan visual yang menakjubkan yang selaras dengan brand dan tujuan Anda.",
     },
     {
       icon: Rocket,
       step: "04",
-      title: language === "en" ? "Finalization & Delivery" : "Penyempurnaan & Pengiriman",
+      title: language !== "id" ? "Finalization & Delivery" : "Penyempurnaan & Pengiriman",
       description:
-        language === "en"
+        language !== "id"
           ? "We refine the designs based on feedback and deliver final files ready for implementation."
           : "Kami menyempurnakan desain berdasarkan feedback dan mengirimkan file final siap implementasi.",
     },
@@ -51,10 +51,10 @@ export function DesignProcess() {
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
           <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-4">
-            {language === "en" ? "Our Design Process" : "Design Process"}
+            {language !== "id" ? "Our Design Process" : "Design Process"}
           </h2>
           <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-            {language === "en"
+            {language !== "id"
               ? "A systematic approach to creating designs that deliver results and exceed expectations."
               : "Pendekatan sistematis untuk menciptakan desain yang memberikan hasil dan melampaui ekspektasi."}
           </p>

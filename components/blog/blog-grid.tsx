@@ -6,9 +6,10 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Calendar, Clock, ArrowRight } from "lucide-react"
 import Link from "next/link"
+import { setBlogFilter, useBlogFilter, useBlogFilterFromUrl } from "@/lib/blog-filter"
 import { sortedBlogPosts } from "@/lib/blog-data"
 
-const INITIAL_POSTS = 5
+const INITIAL_POSTS = 6
 
 function formatDate(date: string) {
   // Format ISO: 2026-11-15
@@ -30,16 +31,27 @@ function formatDate(date: string) {
 export function BlogGrid() {
   const [showAll, setShowAll] = useState(false)
 
-  const posts = useMemo(() => {
-    return [...sortedBlogPosts]
-  }, [])
+  const { query, category } = useBlogFilter()
+  useBlogFilterFromUrl()
 
-  const visiblePosts = showAll
+  const isFiltered = query.trim() !== "" || category !== ""
+
+  const posts = useMemo(() => {
+    const words = query.toLowerCase().split(/\s+/).filter(Boolean)
+
+    return sortedBlogPosts.filter((post) => {
+      if (category && post.category !== category) return false
+      const text = `${post.title} ${post.excerpt} ${post.category}`.toLowerCase()
+      return words.every((word) => text.includes(word))
+    })
+  }, [query, category])
+
+  const visiblePosts = showAll || isFiltered
     ? posts
     : posts.slice(0, INITIAL_POSTS)
 
   return (
-    <section className="w-full">
+    <section id="daftar-artikel" className="w-full scroll-mt-28">
 
       {/* HEADER */}
       <div className="flex flex-col gap-2 mb-10">
@@ -52,8 +64,23 @@ export function BlogGrid() {
         </p>
 
         <p className="text-xs text-muted-foreground">
-          Menampilkan {visiblePosts.length} dari {posts.length} artikel
+          {`Menampilkan ${visiblePosts.length} dari ${sortedBlogPosts.length} artikel`}
         </p>
+
+        {isFiltered && (
+          <div className="mt-2 flex flex-wrap items-center gap-3 text-sm">
+            <span className="rounded-full bg-primary/10 px-3 py-1 font-medium text-primary">
+              {category || query}
+            </span>
+            <button
+              type="button"
+              onClick={() => setBlogFilter({ query: "", category: "" })}
+              className="font-medium text-muted-foreground underline underline-offset-4 hover:text-primary"
+            >
+              Hapus filter
+            </button>
+          </div>
+        )}
       </div>
 
       {/* ARTICLE GRID */}
@@ -96,7 +123,7 @@ export function BlogGrid() {
 
                     <div className="flex items-center gap-1">
                       <Clock className="h-3 w-3" />
-                      <span>{post.readTime}</span>
+                      <span>{`${post.readTime} menit`}</span>
                     </div>
 
                   </div>
@@ -127,12 +154,12 @@ export function BlogGrid() {
         </div>
       ) : (
         <div className="py-16 text-center text-muted-foreground">
-          Belum ada artikel yang tersedia.
+          Tidak ada artikel yang cocok. Coba kata lain atau hapus filter.
         </div>
       )}
 
       {/* SHOW ALL / SHOW LESS */}
-      {posts.length > INITIAL_POSTS && (
+      {!isFiltered && posts.length > INITIAL_POSTS && (
         <div className="flex justify-center mt-14">
           <Button
             variant="outline"

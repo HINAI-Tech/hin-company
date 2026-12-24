@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     title: "Cara Website Muncul di Halaman Pertama Google",
     description:
       "Panduan SEO lengkap untuk meningkatkan ranking website di Google.",
-    images: ["/artikel/seo-google-first-page.jpg"],
+    images: ["/artikel/seo-ebook.png"],
   },
 }
 
@@ -55,7 +55,7 @@ export default function Page() {
 
             {/* IMAGE */}
             <img
-              src="/artikel/seo-ebook.png "
+              src="/artikel/seo-ebook.png"
               alt="SEO Google HINAI Tech"
               className="w-full rounded-2xl shadow-md mb-14"
             />
