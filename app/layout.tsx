@@ -13,7 +13,6 @@ import { LanguageProvider } from "@/components/language-provider"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { WhatsAppFloat } from "@/components/whatsapp-float"
-import PurchaseNotification from "@/components/PurchaseNotification"
 
 import { AdSenseScript } from "@/components/ads/adsense"
 import { ADSENSE_CLIENT, SITE_URL } from "@/lib/site"
@@ -103,8 +102,6 @@ export default function RootLayout({
               <Footer />
 
               <WhatsAppFloat />
-
-              <PurchaseNotification />
 
               <Toaster
                 position="top-right"
