@@ -2,7 +2,7 @@ import type { Text3 } from "@/data/portfolio-showcase"
 
 /**
  * Produk HINAI Tech untuk /products dan /products/[slug].
- * Fakta diambil dari situs resmi tiap produk (24-25 Desember 2026).
+ * Fakta diambil dari situs resmi tiap produk (24-28 Desember 2026).
  * Ubah harga atau versi di sini bila situs produknya berubah.
  */
 
@@ -24,6 +24,8 @@ export type Product = {
   forWhom: Text3
   points: { title: Text3; body: Text3 }[]
   images: string[]
+  /** true: tidak masuk menu navbar, tampil di blok sebelum footer */
+  beforeFooter?: boolean
 }
 
 const IMG = "/portfolio-img/produk/"
@@ -80,18 +82,18 @@ export const products: Product[] = [
     images: [IMG + "hindrop-beranda.webp", IMG + "hindrop-aplikasi.webp", IMG + "hindrop-kirim.webp", IMG + "hindrop-pesanan.webp"],
   },
   {
-    slug: "hincrm",
-    name: "HINCRM",
+    slug: "hinos",
+    name: "HINOS",
     url: "https://crm.hinaitech.com/",
     host: "crm.hinaitech.com",
     icon: "crm",
     tone: "from-[#0b1b38] to-[#163a78]",
-    kind: t("Aplikasi CRM", "CRM app", "تطبيق إدارة علاقات العملاء"),
-    headline: t("Pelanggan, prospek, dan follow-up dalam satu aplikasi.", "Customers, leads, and follow-ups in one app.", "العملاء والفرص والمتابعة في تطبيق واحد."),
+    kind: t("Aplikasi operasional bisnis dan CRM", "Business operations and CRM app", "تطبيق لإدارة الأعمال والعملاء"),
+    headline: t("Pelanggan, penjualan, stok, dan keuangan dalam satu aplikasi.", "Customers, sales, stock, and finance in one app.", "العملاء والمبيعات والمخزون والمالية في تطبيق واحد."),
     summary: t(
-      "HINCRM mencatat pelanggan, transaksi, dan tugas follow-up supaya tidak ada yang terlewat. Data tersimpan di perangkat Anda dan tetap bisa dibuka tanpa internet.",
-      "HINCRM keeps track of customers, deals, and follow-up tasks so nothing slips through. Data stays on your device and opens without internet.",
-      "يسجل HINCRM العملاء والصفقات ومهام المتابعة حتى لا يفوتك شيء. تبقى البيانات على جهازك وتُفتح دون إنترنت."
+      "HINOS menyatukan pekerjaan usaha Anda, dari mencatat calon pembeli sampai mengurus pesanan dan keuangan. Data tersimpan di perangkat Anda, kecuali Anda menyalakan cloud atau sinkronisasi.",
+      "HINOS brings your business work together, from tracking leads to handling orders and finance. Data stays on your device unless you turn on cloud or sync.",
+      "يجمع HINOS أعمالك في مكان واحد، من تسجيل العملاء المحتملين إلى الطلبات والمالية. تبقى البيانات على جهازك ما لم تفعّل السحابة أو المزامنة."
     ),
     price: t("Gratis. Paket berbayar mulai Rp39.000 per bulan", "Free. Paid plans from Rp39,000 per month", "مجاني. الباقات المدفوعة من Rp39.000 شهريًا"),
     platforms: t("Windows 10 dan 11, Android, serta browser di Mac, Linux, iPhone, dan iPad.", "Windows 10 and 11, Android, and browsers on Mac, Linux, iPhone, and iPad.", "Windows 10 و11 وAndroid، والمتصفح على Mac وLinux وiPhone وiPad."),
@@ -99,10 +101,10 @@ export const products: Product[] = [
     points: [
       { title: t("Posisi transaksi terlihat", "See where every deal stands", "موقع كل صفقة أمامك"), body: t("Geser kartu dari kontak pertama sampai menang. Penjualannya langsung masuk laporan.", "Drag a card from first contact to won. The sale goes straight into your reports.", "اسحب البطاقة من أول تواصل حتى إتمام الصفقة، وتدخل المبيعات في التقارير مباشرة.") },
       { title: t("Follow-up tidak terlupa", "Follow-ups get done", "متابعة لا تُنسى"), body: t("Buat tugas otomatis saat prospek baru masuk, lalu hubungi lewat WhatsApp atau email.", "Create tasks automatically when a lead comes in, then reach out by WhatsApp or email.", "أنشئ المهام تلقائيًا عند وصول عميل محتمل، ثم تواصل عبر واتساب أو البريد.") },
-      { title: t("Tahu sebab penjualan berubah", "Know why sales change", "اعرف سبب تغيّر المبيعات"), body: t("Bandingkan penjualan antarperiode dan lihat siapa yang perlu dihubungi lagi.", "Compare sales between periods and see who to contact again.", "قارن المبيعات بين الفترات واعرف من يجب التواصل معه مجددًا.") },
+      { title: t("Buka modul yang dibutuhkan", "Turn on the modules you need", "فعّل الوحدات التي تحتاجها"), body: t("Pesanan, kasir, stok, proyek, dan absensi tersedia sesuai paket yang dipilih.", "Orders, POS, stock, projects, and attendance are available depending on your plan.", "الطلبات والكاشير والمخزون والمشاريع والحضور متاحة حسب الباقة.") },
       { title: t("Data tetap milik Anda", "Your data stays yours", "بياناتك تبقى ملكك"), body: t("Impor dari Excel, lalu backup dan ekspor kapan saja di semua paket.", "Import from Excel, then back up and export anytime on every plan.", "استورد من Excel، ثم انسخ احتياطيًا وصدّر في أي وقت ضمن كل الباقات.") },
     ],
-    images: [IMG + "hincrm-dasbor.webp", IMG + "hincrm-pipeline.webp", IMG + "hincrm-pelanggan.webp"],
+    images: [IMG + "hinos-dasbor.webp", IMG + "hinos-pipeline.webp", IMG + "hinos-pelanggan.webp"],
   },
   {
     slug: "jadwal-pintarku",
@@ -131,6 +133,7 @@ export const products: Product[] = [
   },
   {
     slug: "hinai-tech",
+    beforeFooter: true,
     name: "HINAI Tech",
     url: "https://www.hinaitech.com",
     host: "www.hinaitech.com",
@@ -156,6 +159,7 @@ export const products: Product[] = [
   },
   {
     slug: "ruang-digital",
+    beforeFooter: true,
     name: "Ruang Digital",
     url: "https://digital.hinaitech.com",
     host: "digital.hinaitech.com",

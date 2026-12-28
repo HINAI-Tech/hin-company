@@ -15,6 +15,10 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  // HINCRM berganti nama menjadi HINOS: alamat lama tetap sampai ke halaman baru.
+  async redirects() {
+    return [{ source: "/products/hincrm/:path*", destination: "/products/hinos/:path*", permanent: true }]
+  },
 }
 
 export default nextConfig

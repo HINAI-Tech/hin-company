@@ -12,6 +12,7 @@ import { ThemeProvider } from "@/components/theme-provider"
 import { LanguageProvider } from "@/components/language-provider"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
+import { MoreProducts } from "@/components/more-products"
 import { WhatsAppFloat } from "@/components/whatsapp-float"
 
 import { AdSenseScript } from "@/components/ads/adsense"
@@ -98,6 +99,8 @@ export default function RootLayout({
               <Navigation />
 
               <main>{children}</main>
+
+              <MoreProducts />
 
               <Footer />
 

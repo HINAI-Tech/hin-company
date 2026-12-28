@@ -232,7 +232,7 @@ export function ProductDetail({ slug, guide }: { slug: string; guide?: ProductGu
         <h2 className="mt-20 text-2xl font-bold">{UI.others[language]}</h2>
         <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {products
-            .filter((item) => item.slug !== product.slug)
+            .filter((item) => item.slug !== product.slug && !item.beforeFooter)
             .map((item) => (
               <li key={item.slug}>
                 <Link

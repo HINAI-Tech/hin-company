@@ -170,7 +170,7 @@ function NavigationBar() {
           label: "Semua Produk",
           icon: LayoutGrid,
         },
-        ...products.map((product) => ({
+        ...products.filter((product) => !product.beforeFooter).map((product) => ({
           href: `/products/${product.slug}`,
           label: product.name,
           note: product.kind,
@@ -348,7 +348,7 @@ function NavigationBar() {
                         className="flex cursor-pointer items-center gap-2 font-medium text-foreground transition-colors duration-200 hover:text-primary"
                       >
                         {Icon && (
-                          <Icon className="h-4 w-4 shrink-0 max-xl:hidden" />
+                          <Icon className="h-4 w-4 shrink-0 max-[1439px]:hidden" />
                         )}
 
                         <span>{item.label}</span>
@@ -415,7 +415,7 @@ function NavigationBar() {
                       className="flex items-center space-x-2 font-medium text-foreground transition-colors duration-200 hover:text-primary"
                     >
                       {Icon && (
-                        <Icon className="h-4 w-4 shrink-0 max-xl:hidden" />
+                        <Icon className="h-4 w-4 shrink-0 max-[1439px]:hidden" />
                       )}
 
                       <span>{item.label}</span>

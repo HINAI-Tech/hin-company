@@ -148,7 +148,7 @@ Daftar fitur yang panjang sering membuat bingung. Untuk usaha kecil, enam pertan
 
 **Apa yang terjadi kalau berhenti berlangganan?** Apakah data masih bisa dibuka? Pertanyaan ini jarang diajukan, padahal jawabannya bisa mengubah keputusan.
 
-Coba dengan data asli, bukan data contoh. Masukkan dua puluh pelangganmu, pakai seminggu, lalu nilai apakah pekerjaan terasa lebih ringan. HINAI Tech juga membuat [aplikasi CRM](/products/hincrm) dengan paket gratis, jadi bisa kamu masukkan ke daftar yang dibandingkan.
+Coba dengan data asli, bukan data contoh. Masukkan dua puluh pelangganmu, pakai seminggu, lalu nilai apakah pekerjaan terasa lebih ringan. HINAI Tech juga membuat [HINOS, aplikasi CRM dan operasional bisnis](/products/hinos), dengan paket gratis, jadi bisa kamu masukkan ke daftar yang dibandingkan.
 
 ## Kesalahan yang membuat CRM gagal
 
