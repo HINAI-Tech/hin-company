@@ -27,8 +27,8 @@ export const blogCategories: BlogCategory[] = [
   {
     slug: "bisnis-toko",
     name: "Bisnis & Toko",
-    description: "Kasir, stok, harga jual, dan jualan online untuk usaha kecil.",
-    subs: ["Kasir & Toko"],
+    description: "Kasir, stok, penjualan, dan keuangan sederhana untuk usaha kecil.",
+    subs: ["Kasir & Toko", "Penjualan & Keuangan"],
   },
   {
     slug: "keamanan-digital",

@@ -21,6 +21,189 @@ export type BlogArticle = {
 
 export const blogArticles: BlogArticle[] = [
   {
+    "title": "Cara Belajar dengan AI Tanpa Menyontek: Panduan untuk Siswa, Mahasiswa, dan Orang Tua",
+    "excerpt": "AI bisa menjadi guru les yang sabar atau joki yang membuatmu makin bingung. Ini batasnya, 8 cara memakainya, dan contoh prompt-nya.",
+    "image": "/blog-img/belajar-dengan-ai-tanpa-menyontek.webp",
+    "imageAlt": "Ilustrasi pelajar berdiskusi dengan asisten AI yang memberi petunjuk, bukan jawaban",
+    "category": "AI & Data",
+    "date": "2026-12-28",
+    "updated": "2026-12-28",
+    "readTime": 10,
+    "slug": "belajar-dengan-ai-tanpa-menyontek",
+    "keywords": [
+      "cara belajar dengan ai",
+      "belajar pakai chatgpt",
+      "ai untuk pelajar",
+      "etika menggunakan ai untuk tugas",
+      "prompt ai untuk belajar",
+      "ai untuk mahasiswa"
+    ]
+  },
+  {
+    "title": "Cara Membuat Invoice yang Benar, Contoh Isinya, dan Cara Menagih dengan Sopan",
+    "excerpt": "Pekerjaan selesai, bayaran tak kunjung datang? Pelajari isi invoice, contoh tagihan dengan uang muka, dan kalimat menagih yang tetap sopan.",
+    "image": "/blog-img/cara-membuat-invoice-dan-menagih.webp",
+    "imageAlt": "Ilustrasi lembar invoice dengan rincian pekerjaan, tanggal jatuh tempo, dan cap lunas",
+    "category": "Penjualan & Keuangan",
+    "date": "2026-12-28",
+    "updated": "2026-12-28",
+    "readTime": 10,
+    "slug": "cara-membuat-invoice-dan-menagih",
+    "keywords": [
+      "cara membuat invoice",
+      "contoh invoice",
+      "isi invoice",
+      "cara menagih pembayaran dengan sopan",
+      "invoice usaha kecil",
+      "contoh kata menagih invoice"
+    ]
+  },
+  {
+    "title": "Cara Menulis Artikel SEO yang Enak Dibaca: Dari Ide sampai Siap Terbit",
+    "excerpt": "Artikel SEO tidak harus kaku. Ikuti 9 langkah menulisnya, dari membaca niat pencari, membuat kerangka, sampai menyunting, dengan contoh nyata.",
+    "image": "/blog-img/cara-menulis-artikel-seo.webp",
+    "imageAlt": "Ilustrasi meja kerja penulis dengan kerangka artikel, kata kunci, dan hasil pencarian",
+    "category": "SEO",
+    "date": "2026-12-28",
+    "updated": "2026-12-28",
+    "readTime": 10,
+    "slug": "cara-menulis-artikel-seo",
+    "keywords": [
+      "cara menulis artikel seo",
+      "artikel seo adalah",
+      "contoh kerangka artikel seo",
+      "teknik menulis artikel",
+      "struktur artikel seo friendly"
+    ]
+  },
+  {
+    "title": "Belajar Coding untuk Pemula: Mulai dari Mana, Bahasa Apa, dan Rencana 90 Hari",
+    "excerpt": "Bingung memilih bahasa pemrograman? Tentukan dari hal yang ingin kamu buat, lalu ikuti rencana 90 hari yang realistis dan gratis.",
+    "image": "/blog-img/belajar-coding-untuk-pemula.webp",
+    "imageAlt": "Ilustrasi layar editor kode dengan tiga jalur belajar: website, data, dan aplikasi",
+    "category": "Pembuatan Aplikasi",
+    "date": "2026-12-27",
+    "updated": "2026-12-28",
+    "readTime": 10,
+    "slug": "belajar-coding-untuk-pemula",
+    "keywords": [
+      "belajar coding untuk pemula",
+      "cara belajar coding",
+      "bahasa pemrograman untuk pemula",
+      "belajar pemrograman dari nol",
+      "belajar coding gratis"
+    ]
+  },
+  {
+    "title": "Cara Membuat Laporan Keuangan Sederhana untuk UMKM, Lengkap dengan Contoh Angkanya",
+    "excerpt": "Laba ada, uangnya ke mana? Ikuti contoh satu usaha dari catatan harian sampai jadi laporan laba rugi, arus kas, dan neraca.",
+    "image": "/blog-img/laporan-keuangan-sederhana-umkm.webp",
+    "imageAlt": "Ilustrasi buku catatan, kalkulator, dan tiga lembar laporan keuangan usaha",
+    "category": "Penjualan & Keuangan",
+    "date": "2026-12-27",
+    "updated": "2026-12-28",
+    "readTime": 10,
+    "slug": "laporan-keuangan-sederhana-umkm",
+    "keywords": [
+      "laporan keuangan sederhana umkm",
+      "contoh laporan keuangan usaha kecil",
+      "cara membuat laporan laba rugi",
+      "laporan arus kas sederhana",
+      "pembukuan umkm"
+    ]
+  },
+  {
+    "title": "Cara Mengecek Website Penipu Sebelum Belanja, Login, atau Transfer",
+    "excerpt": "Gembok hijau bukan jaminan. Kenali ciri website penipu lewat 9 pemeriksaan sederhana, dan langkah cepat kalau uang terlanjur ditransfer.",
+    "image": "/blog-img/cara-cek-website-penipu.webp",
+    "imageAlt": "Ilustrasi kaca pembesar memeriksa alamat website palsu di layar laptop",
+    "category": "Keamanan Digital",
+    "date": "2026-12-26",
+    "updated": "2026-12-28",
+    "readTime": 10,
+    "slug": "cara-cek-website-penipu",
+    "keywords": [
+      "cara cek website penipu",
+      "ciri ciri website penipuan",
+      "cara mengetahui website palsu",
+      "cek toko online penipu",
+      "lapor penipuan online"
+    ]
+  },
+  {
+    "title": "Cara Follow Up Pelanggan Lewat WhatsApp Tanpa Terkesan Memaksa, Plus Contoh Pesannya",
+    "excerpt": "Calon pembeli bilang \"nanti dikabari\" lalu menghilang? Ini waktu yang tepat, 10 contoh pesan follow up, dan kapan harus berhenti.",
+    "image": "/blog-img/cara-follow-up-pelanggan-whatsapp.webp",
+    "imageAlt": "Ilustrasi percakapan WhatsApp dengan pengingat jadwal menghubungi pelanggan",
+    "category": "Penjualan & Keuangan",
+    "date": "2026-12-26",
+    "updated": "2026-12-28",
+    "readTime": 10,
+    "slug": "cara-follow-up-pelanggan-whatsapp",
+    "keywords": [
+      "cara follow up pelanggan",
+      "contoh pesan follow up whatsapp",
+      "follow up customer",
+      "kata kata follow up pelanggan",
+      "jarak waktu follow up"
+    ]
+  },
+  {
+    "title": "SEO On-Page: Panduan Lengkap Optimasi Halaman Website Beserta Checklist",
+    "excerpt": "Judul, struktur, link, gambar, dan kecepatan. Pelajari cara optimasi SEO on-page langkah demi langkah dengan contoh sebelum dan sesudah.",
+    "image": "/blog-img/cara-optimasi-seo-on-page.webp",
+    "imageAlt": "Ilustrasi halaman website dengan bagian judul, subjudul, gambar, dan link yang diberi tanda centang",
+    "category": "SEO",
+    "date": "2026-12-26",
+    "updated": "2026-12-28",
+    "readTime": 10,
+    "slug": "cara-optimasi-seo-on-page",
+    "keywords": [
+      "seo on page",
+      "cara optimasi seo on page",
+      "checklist seo on page",
+      "on page seo adalah",
+      "cara membuat meta description"
+    ]
+  },
+  {
+    "title": "Apa Itu CRM? Pengertian, Manfaat, dan Cara Kerjanya untuk Usaha Kecil",
+    "excerpt": "Banyak yang bertanya, sedikit yang jadi membeli. Pahami apa itu CRM, contoh cara kerjanya, dan cara memulainya dari tabel sederhana.",
+    "image": "/blog-img/apa-itu-crm-untuk-usaha-kecil.webp",
+    "imageAlt": "Ilustrasi papan tahapan pelanggan dari bertanya sampai membeli lagi",
+    "category": "Penjualan & Keuangan",
+    "date": "2026-12-25",
+    "updated": "2026-12-28",
+    "readTime": 10,
+    "slug": "apa-itu-crm-untuk-usaha-kecil",
+    "keywords": [
+      "apa itu crm",
+      "pengertian crm",
+      "manfaat crm",
+      "contoh crm untuk umkm",
+      "aplikasi crm usaha kecil"
+    ]
+  },
+  {
+    "title": "15 Rumus Excel yang Paling Sering Dipakai di Kantor, Lengkap dengan Contoh",
+    "excerpt": "SUM, IF, VLOOKUP, SUMIFS, sampai XLOOKUP dijelaskan memakai satu tabel penjualan yang sama, supaya kamu paham kapan memakainya.",
+    "image": "/blog-img/rumus-excel-yang-sering-dipakai.webp",
+    "imageAlt": "Ilustrasi lembar kerja berisi tabel penjualan dan rumus SUM, IF, dan VLOOKUP",
+    "category": "Tips Digital",
+    "date": "2026-12-25",
+    "updated": "2026-12-28",
+    "readTime": 10,
+    "slug": "rumus-excel-yang-sering-dipakai",
+    "keywords": [
+      "rumus excel",
+      "rumus excel yang sering dipakai",
+      "rumus excel untuk pemula",
+      "contoh vlookup",
+      "rumus if excel",
+      "sumif excel"
+    ]
+  },
+  {
     "title": "Bikin Website Tiga Bahasa, dan Kejutan dari Bahasa Arab",
     "excerpt": "Menerjemahkan website bukan sekadar mengganti kata. Ini yang kami temui waktu menambahkan bahasa Inggris dan Arab di website sendiri.",
     "image": "/blog-img/website-tiga-bahasa-termasuk-arab.webp",
