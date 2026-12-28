@@ -57,21 +57,21 @@ export const products: Product[] = [
     images: [IMG + "hinpos-beranda.webp", IMG + "hinpos-kasir.webp", IMG + "hinpos-dasbor.webp"],
   },
   {
-    slug: "hindrop",
-    name: "HINDROP",
-    url: "https://hindrop.hinaitech.com/",
-    host: "hindrop.hinaitech.com",
+    slug: "sharehin",
+    name: "SHAREHIN",
+    url: "https://share.hinaitech.com/",
+    host: "share.hinaitech.com",
     icon: "drop",
     tone: "from-[#0a1a4a] to-[#5b21b6]",
     kind: t("Aplikasi kirim file", "File transfer app", "تطبيق نقل الملفات"),
     headline: t("Kirim file sebesar apa pun, langsung ke perangkat tujuan.", "Send files of any size, straight to the other device.", "أرسل ملفات بأي حجم مباشرة إلى الجهاز الآخر."),
     summary: t(
-      "HINDROP mengirim file dan folder antar komputer dan ponsel. Terenkripsi, tanpa unggah ke cloud, dan tetap jalan tanpa internet di satu jaringan.",
-      "HINDROP moves files and folders between computers and phones. Encrypted, with no cloud upload, and it works offline on the same network.",
-      "ينقل HINDROP الملفات والمجلدات بين الحواسيب والهواتف، مشفرًا ودون رفع إلى السحابة، ويعمل دون إنترنت على الشبكة نفسها."
+      "SHAREHIN mengirim file dan folder antar komputer dan ponsel. Terenkripsi, tanpa unggah ke cloud, dan tetap jalan tanpa internet di satu jaringan.",
+      "SHAREHIN moves files and folders between computers and phones. Encrypted, with no cloud upload, and it works offline on the same network.",
+      "ينقل SHAREHIN الملفات والمجلدات بين الحواسيب والهواتف، مشفرًا ودون رفع إلى السحابة، ويعمل دون إنترنت على الشبكة نفسها."
     ),
     price: t("Gratis. Pro mulai Rp20.000 per bulan", "Free. Pro from Rp20,000 per month", "مجاني. النسخة Pro من Rp20.000 شهريًا"),
-    platforms: t("Windows, Mac, Linux, dan browser di ponsel.", "Windows, Mac, Linux, and phone browsers.", "Windows وMac وLinux ومتصفح الهاتف."),
+    platforms: t("Aplikasi untuk Windows, Android, dan Linux. Di perangkat lain, buka lewat browser.", "Apps for Windows, Android, and Linux. On other devices, open it in the browser.", "تطبيقات لأنظمة Windows وAndroid وLinux. وعلى الأجهزة الأخرى افتحه في المتصفح."),
     forWhom: t("Percetakan, fotografer, sekolah, kantor, dan pemakaian pribadi.", "Print shops, photographers, schools, offices, and personal use.", "المطابع والمصورون والمدارس والمكاتب والاستخدام الشخصي."),
     points: [
       { title: t("Tanpa batas ukuran", "No size limit", "دون حد للحجم"), body: t("Video besar dan folder proyek bisa dikirim tanpa dipecah.", "Send large videos and project folders without splitting them.", "أرسل الفيديوهات الكبيرة ومجلدات المشاريع دون تقسيم.") },
@@ -79,7 +79,7 @@ export const products: Product[] = [
       { title: t("Pelanggan tinggal pindai QR", "Customers just scan a QR", "يكفي أن يمسح العميل QR"), body: t("File pesanan cetak masuk rapi ke folder tiap pelanggan.", "Print orders arrive neatly in a folder per customer.", "تصل ملفات الطباعة مرتبة في مجلد لكل عميل.") },
       { title: t("Lanjut dari yang terakhir", "Resumes where it stopped", "يستأنف من حيث توقف"), body: t("Kalau koneksi putus, transfer tidak mengulang dari awal.", "If the connection drops, the transfer does not restart.", "إذا انقطع الاتصال لا يبدأ النقل من جديد.") },
     ],
-    images: [IMG + "hindrop-beranda.webp", IMG + "hindrop-aplikasi.webp", IMG + "hindrop-kirim.webp", IMG + "hindrop-pesanan.webp"],
+    images: [IMG + "sharehin-beranda.webp", IMG + "sharehin-aplikasi.webp", IMG + "sharehin-kirim.webp", IMG + "sharehin-pesanan.webp"],
   },
   {
     slug: "hinos",
@@ -142,9 +142,9 @@ export const products: Product[] = [
     kind: t("Jasa pembuatan digital", "Digital development services", "خدمات التطوير الرقمي"),
     headline: t("Website, aplikasi, dan konten yang dibuat sesuai usaha Anda.", "Websites, apps, and content built around your business.", "مواقع وتطبيقات ومحتوى مصمم وفق عملك."),
     summary: t(
-      "Tim yang membuat HINPOS, HINDROP, dan Jadwal Pintarku juga bisa mengerjakan proyek Anda, dari landing page sampai aplikasi AR.",
-      "The team behind HINPOS, HINDROP, and Jadwal Pintarku can also build your project, from landing pages to AR apps.",
-      "الفريق الذي بنى HINPOS وHINDROP وJadwal Pintarku يمكنه أيضًا تنفيذ مشروعك، من صفحات الهبوط إلى تطبيقات AR."
+      "Tim yang membuat HINPOS, SHAREHIN, dan Jadwal Pintarku juga bisa mengerjakan proyek Anda, dari landing page sampai aplikasi AR.",
+      "The team behind HINPOS, SHAREHIN, and Jadwal Pintarku can also build your project, from landing pages to AR apps.",
+      "الفريق الذي بنى HINPOS وSHAREHIN وJadwal Pintarku يمكنه أيضًا تنفيذ مشروعك، من صفحات الهبوط إلى تطبيقات AR."
     ),
     price: t("Landing page mulai Rp500.000", "Landing pages from Rp500,000", "صفحات هبوط من Rp500.000"),
     platforms: t("Web, Android, iOS, dan desktop.", "Web, Android, iOS, and desktop.", "الويب وAndroid وiOS وسطح المكتب."),

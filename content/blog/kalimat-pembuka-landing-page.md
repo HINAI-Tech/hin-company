@@ -92,6 +92,6 @@ Terbaik, terpercaya, berkualitas, inovatif, solusi, terdepan, premium. Kata-kata
 
 Bacakan kalimatmu ke orang di sebelah, seolah kamu sedang menjawab "kamu jualan apa sih?" Kalau terdengar aneh diucapkan, ditulis pun aneh.
 
-Contoh yang kami tulis sendiri: di halaman HINPOS kalimat pembukanya "Satu aplikasi kasir untuk semua jenis usaha", dan di HINDROP "Taruh di sini, muncul di sana." Dua gaya berbeda, tapi dua-duanya menjawab ini apa dan gunanya apa.
+Contoh yang kami tulis sendiri: di halaman HINPOS kalimat pembukanya "Satu aplikasi kasir untuk semua jenis usaha", dan di SHAREHIN "Taruh di sini, muncul di sana." Dua gaya berbeda, tapi dua-duanya menjawab ini apa dan gunanya apa.
 
 Kalau halamannya belum ada, lihat dulu [jasa landing page](/services/landing-page) kami. Kalau sudah ada dan mau diiklankan, hitung dulu budgetnya di [iklan 50 ribu sehari](/blog/iklan-50-ribu-sehari).

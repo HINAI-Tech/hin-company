@@ -5,7 +5,7 @@ updated: 2026-12-24
 category: Pembuatan Aplikasi
 excerpt: Android, iOS, web, atau desktop. Kapan kamu butuh aplikasi custom, apa yang kami kerjakan, dan produk nyata yang bisa kamu coba sendiri.
 keywords: jasa pembuatan aplikasi, jasa pembuatan aplikasi android, jasa aplikasi custom
-imageAlt: Aplikasi HINDROP di laptop dan Jadwal Pintarku di ponsel buatan HINAI Tech
+imageAlt: Aplikasi SHAREHIN di laptop dan Jadwal Pintarku di ponsel buatan HINAI Tech
 service: /services/applications | Halo HINAI Tech, saya ingin konsultasi pembuatan aplikasi.
 ---
 Kami mulai dengan saran yang mungkin aneh keluar dari pembuat aplikasi: kalau aplikasi yang sudah ada cukup, pakai itu saja.
@@ -26,10 +26,10 @@ Kalau ada yang kena, lanjut baca.
 Portofolio berupa gambar gampang dibuat. Yang susah adalah aplikasi yang benar-benar dipakai orang. Jadi ini yang bisa kamu periksa sendiri:
 
 - [**HINPOS**](/products/hinpos), aplikasi kasir di Windows yang tetap jalan tanpa internet.
-- [**HINDROP**](/products/hindrop), pengirim file antar perangkat untuk Windows, Mac, Linux, dan browser HP.
+- [**SHAREHIN**](/products/sharehin), pengirim file antar perangkat untuk Windows, Android, Linux, dan browser.
 - [**Jadwal Pintarku**](/products/jadwal-pintarku), aplikasi Android untuk pelajar yang tayang di Google Play.
 
-![Aplikasi HINDROP saat memilih file dan perangkat tujuan](/portfolio-img/produk/hindrop-kirim.webp)
+![Aplikasi SHAREHIN saat memilih file dan perangkat tujuan](/portfolio-img/produk/sharehin-kirim.webp)
 
 Tiga aplikasi itu menghadapi masalah yang berbeda: data lokal, sinkronisasi, printer, pengingat, sampai aturan toko aplikasi. Pengalaman itulah yang ikut masuk ke proyekmu.
 

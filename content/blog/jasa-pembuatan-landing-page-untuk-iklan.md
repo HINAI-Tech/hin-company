@@ -36,7 +36,7 @@ Karena itu isinya harus menjawab pertanyaan pengunjung secara berurutan, sampai 
 
 ![Halaman depan HINPOS buatan HINAI Tech](/portfolio-img/produk/hinpos-beranda.webp)
 
-Halaman [HINPOS](https://pos.hinaitech.com/) dan [HINDROP](https://hindrop.hinaitech.com/) kami rancang dan bangun sendiri. Coba buka dari HP. Perhatikan apa yang kamu lihat dalam lima detik pertama, lalu bayangkan produkmu ada di sana.
+Halaman [HINPOS](https://pos.hinaitech.com/) dan [SHAREHIN](https://share.hinaitech.com/) kami rancang dan bangun sendiri. Coba buka dari HP. Perhatikan apa yang kamu lihat dalam lima detik pertama, lalu bayangkan produkmu ada di sana.
 
 ## Cocok untuk siapa?
 

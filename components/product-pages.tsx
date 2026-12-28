@@ -184,7 +184,7 @@ export function ProductDetail({ slug, guide }: { slug: string; guide?: ProductGu
               </div>
               <figcaption className="mt-3 text-sm text-white/85">{caption(image)}</figcaption>
               {product.images.length > 1 && (
-                <div className="mt-3 flex gap-3">
+                <div className="mt-3 flex flex-wrap gap-3">
                   {product.images.map((src, index) => (
                     <button
                       key={src}

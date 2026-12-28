@@ -33,7 +33,7 @@ Butuh bantuan memasang Google Search Console, Google Analytics, atau Profil Bisn
 
 **Badan usahanya jelas.** HINAI Tech berada di bawah PT Heroic Inovasi Nusantara. Nomor AHU-nya kami tampilkan di beranda, silakan dicek.
 
-**Kami juga memakai buatan sendiri.** HINPOS, HINDROP, dan Jadwal Pintarku adalah produk kami. Kami tahu rasanya merawat aplikasi setelah diluncurkan, bukan cuma membuat lalu pergi.
+**Kami juga memakai buatan sendiri.** HINPOS, SHAREHIN, dan Jadwal Pintarku adalah produk kami. Kami tahu rasanya merawat aplikasi setelah diluncurkan, bukan cuma membuat lalu pergi.
 
 **Semua keahlian ada di satu tempat.** Website, tulisan, desain, sampai aplikasi. Kamu tidak perlu jadi kurir pesan antara desainer dan programmer.
 

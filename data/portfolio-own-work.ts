@@ -66,21 +66,21 @@ export const featuredWork: OwnWork[] = [
   },
   {
     id: 102,
-    title: "HINDROP – Kirim File Antar Perangkat",
+    title: "SHAREHIN – Kirim File Antar Perangkat",
     category: "Application",
-    images: [P + "hindrop-aplikasi.webp", P + "hindrop-kirim.webp", P + "hindrop-pesanan.webp"],
+    images: [P + "sharehin-aplikasi.webp", P + "sharehin-kirim.webp", P + "sharehin-pesanan.webp"],
     client: HINAI,
     year: "2026",
     description:
       "Aplikasi untuk mengirim file dan folder langsung ke komputer atau ponsel lain, terenkripsi dan tanpa batas ukuran.",
     results: [
-      "Tersedia untuk Windows, Mac, Linux, dan browser",
+      "Tersedia untuk Windows, Android, Linux, dan browser",
       "Tetap jalan tanpa internet di satu jaringan",
       "Setiap file dicek dengan SHA-256 saat tiba",
     ],
     services: ["UI/UX Design", "Pengembangan Aplikasi Desktop", "Web Application"],
     features: ["transfer", "encrypted", "qr", "offline"],
-    link: { href: "/products/hindrop", kind: "product" },
+    link: { href: "/products/sharehin", kind: "product" },
   },
   {
     id: 103,
@@ -144,9 +144,9 @@ export const featuredWork: OwnWork[] = [
   },
   {
     id: 107,
-    title: "Landing Page HINDROP",
+    title: "Landing Page SHAREHIN",
     category: "Landing Page",
-    images: [P + "hindrop-beranda.webp"],
+    images: [P + "sharehin-beranda.webp"],
     client: HINAI,
     year: "2026",
     description:
@@ -154,7 +154,7 @@ export const featuredWork: OwnWork[] = [
     results: ["Tombol unduh menyesuaikan sistem operasi pengunjung", "Harga dan langkah pembelian ada di satu halaman"],
     services: ["Landing Page Development", "Copywriting", "UI/UX Design"],
     features: ["leadform", "responsive", "darklight"],
-    link: { href: "https://hindrop.hinaitech.com/", kind: "site" },
+    link: { href: "https://share.hinaitech.com/", kind: "site" },
   },
   {
     id: 108,
