@@ -21,6 +21,44 @@ export type BlogArticle = {
 
 export const blogArticles: BlogArticle[] = [
   {
+    "title": "Cara Evaluasi Usaha Akhir Tahun dan Menyusun Target 2027 yang Masuk Akal",
+    "excerpt": "Jangan cuma menulis \"omzet naik dua kali lipat\". Ikuti cara mengevaluasi usaha setahun, memilih yang dihentikan, dan memecah target jadi angka harian.",
+    "image": "/blog-img/evaluasi-usaha-akhir-tahun.webp",
+    "imageAlt": "Ilustrasi papan evaluasi usaha dengan kalender 2026 dan 2027 serta target harian",
+    "category": "Penjualan & Keuangan",
+    "date": "2026-12-30",
+    "updated": "2026-12-30",
+    "readTime": 10,
+    "slug": "evaluasi-usaha-akhir-tahun",
+    "keywords": [
+      "evaluasi usaha akhir tahun",
+      "cara evaluasi bisnis",
+      "target usaha 2027",
+      "rencana bisnis umkm",
+      "resolusi usaha",
+      "cara menentukan target penjualan"
+    ]
+  },
+  {
+    "title": "Cara Membuat Presentasi yang Menarik dan Tidak Membuat Orang Mengantuk",
+    "excerpt": "Slide penuh tulisan membuat audiens berhenti mendengar. Pelajari cara menyusun isi, merapikan slide, dan latihan bicara dengan contoh nyata.",
+    "image": "/blog-img/cara-membuat-presentasi-yang-menarik.webp",
+    "imageAlt": "Ilustrasi seorang mahasiswi presentasi di depan layar dengan satu pesan besar dan satu grafik",
+    "category": "Kampus & Karier",
+    "date": "2026-12-29",
+    "updated": "2026-12-30",
+    "readTime": 10,
+    "slug": "cara-membuat-presentasi-yang-menarik",
+    "keywords": [
+      "cara membuat presentasi yang menarik",
+      "tips presentasi",
+      "contoh ppt yang menarik",
+      "cara presentasi yang baik",
+      "susunan presentasi",
+      "slide presentasi"
+    ]
+  },
+  {
     "title": "Cara Belajar dengan AI Tanpa Menyontek: Panduan untuk Siswa, Mahasiswa, dan Orang Tua",
     "excerpt": "AI bisa menjadi guru les yang sabar atau joki yang membuatmu makin bingung. Ini batasnya, 8 cara memakainya, dan contoh prompt-nya.",
     "image": "/blog-img/belajar-dengan-ai-tanpa-menyontek.webp",
@@ -37,6 +75,25 @@ export const blogArticles: BlogArticle[] = [
       "etika menggunakan ai untuk tugas",
       "prompt ai untuk belajar",
       "ai untuk mahasiswa"
+    ]
+  },
+  {
+    "title": "Cara Daftar QRIS untuk Usaha: Syarat, Biaya Terbaru, dan Cara Pakainya",
+    "excerpt": "Mau terima pembayaran QRIS di warung atau toko? Ini syaratnya, tarif MDR terbaru sejak Oktober 2026, dan cara menghindari bukti transfer palsu.",
+    "image": "/blog-img/cara-daftar-qris-untuk-usaha.webp",
+    "imageAlt": "Ilustrasi pembeli memindai kode QR di meja kasir toko kecil",
+    "category": "Kasir & Toko",
+    "date": "2026-12-28",
+    "updated": "2026-12-30",
+    "readTime": 10,
+    "slug": "cara-daftar-qris-untuk-usaha",
+    "keywords": [
+      "cara daftar qris",
+      "cara membuat qris untuk usaha",
+      "syarat daftar qris",
+      "biaya mdr qris 2026",
+      "qris umkm",
+      "qris statis dan dinamis"
     ]
   },
   {
