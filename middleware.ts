@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server"
 
 import { blogDates } from "@/data/blog-dates"
-import { webTemplates } from "@/data/web-templates"
+import { TEMPLATE_SLUGS } from "@/data/template-slugs"
 import { isPublished } from "@/lib/blog-schedule"
 
 /**
@@ -85,7 +85,7 @@ export async function middleware(request: NextRequest) {
 
   if (first === "template" && second) {
     const rows = /^[a-z0-9-]+$/.test(second) ? await read<{ active: boolean }>(`web_templates?select=active&slug=eq.${second}`) : null
-    const shown = rows?.length ? rows[0].active : webTemplates.some((item) => item.slug === second)
+    const shown = rows?.length ? rows[0].active : TEMPLATE_SLUGS.has(second)
     return shown ? NextResponse.next() : notFound(request)
   }
   return first === "blog" && second ? blog(request, second, third) : NextResponse.next()

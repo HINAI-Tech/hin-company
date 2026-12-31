@@ -162,3 +162,14 @@ export const removeFile = (bucket: Bucket, path: string): Promise<unknown> => as
 export type Backup = { name: string; size: number; created_at: string }
 export const listBackups = (): Promise<Backup[]> => ask("/backup", {})
 export const makeBackup = (): Promise<Backup> => ask("/backup", { method: "POST" }, 55)
+
+// ---------- Website klien ----------
+export type SiteFiles = { files: { path: string; text?: string; base64?: string }[]; assets: { path: string; url: string }[] }
+export const sitesBase = (process.env.HIN_SITUS_URL || base?.replace("//data.", "//situs.") || "").replace(/\/+$/, "")
+const json = { "content-type": "application/json" }
+export const putSite = (slug: string, body: SiteFiles): Promise<unknown> => ask(`/situs/${slug}`, { method: "PUT", body: JSON.stringify(body), headers: json }, 55)
+export const removeSite = (slug: string): Promise<unknown> => ask(`/situs/${slug}`, { method: "DELETE" })
+export async function zipSite(slug: string, body: SiteFiles) {
+  const { name } = await ask("/unduh", { method: "POST", body: JSON.stringify({ slug, ...body }), headers: json }, 55)
+  return signed(`/unduh/${name}`, 1800)
+}

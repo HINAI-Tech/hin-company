@@ -4,6 +4,7 @@ import Link from "next/link"
 import { Compare } from "@/components/website/compare"
 import { TwoWays } from "@/components/website/two-ways"
 import { SITE_URL } from "@/lib/site"
+import { cover } from "@/lib/site/cover"
 import { whatsappLink } from "@/lib/website-request"
 
 import "@/components/website/website.css"
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   title: "Buat Website: Custom atau Pilih Template | HINAI Tech",
   description: "Dua cara membuat website bersama HINAI Tech: desain khusus untuk brand Anda, atau pilih sendiri dari katalog template yang bisa dicoba langsung.",
   keywords: ["buat website", "jasa pembuatan website", "template website", "custom website", "website umkm"],
-  openGraph: { title: "Wujudkan Website Sesuai Keinginan Anda", description: "Pilih desain custom atau tentukan sendiri dari katalog template.", url: `${SITE_URL}/buat-website`, type: "website", images: ["/templates/gambar/huni-properti-desktop.webp"] },
+  openGraph: { title: "Wujudkan Website Sesuai Keinginan Anda", description: "Pilih desain custom atau tentukan sendiri dari katalog template.", url: `${SITE_URL}/buat-website`, type: "website", images: [cover("huni-properti")] },
 }
 
 const ROWS = [

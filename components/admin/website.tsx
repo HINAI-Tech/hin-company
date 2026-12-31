@@ -17,14 +17,14 @@ export function TemplatesPage({ canWrite }: { canWrite: boolean }) {
   return (
     <>
       <Head title="Template website" sub="Dilihat dan dipilih dihitung dari kunjungan dan permintaan yang benar-benar masuk.">
-        {canWrite && <button className="adm-btn" onClick={() => act(() => api("template/bawaan", "POST"), "Template bawaan dimuat.").then(load)}>Muat template bawaan</button>}
+        {canWrite && <button className="adm-btn" onClick={() => act(() => api("template/bawaan", "POST"), "200 template bawaan sudah yang terbaru.").then(load)}>Perbarui template bawaan</button>}
         {canWrite && <Link className="adm-btn go" href="/admin/template/baru">Tambah template</Link>}
       </Head>
       <label className="adm-row" style={{ marginBottom: 14 }}><span>Urutkan</span><select style={{ width: 200 }} value={order} onChange={(event) => setOrder(event.target.value as typeof order)}><option value="sort">Urutan tampil</option><option value="views">Paling banyak dilihat</option><option value="picks">Paling banyak dipilih</option></select></label>
       <State error={error} loading={!data} empty={data?.length === 0 && <>Tabel template masih kosong. Situs menampilkan template bawaan sampai kamu memuatnya ke sini.</>}>
         <div className="adm-scroll"><table className="adm-table"><thead><tr><th /><th>Template</th><th>Kategori</th><th>Harga</th><th>Status</th><th className="num">Dilihat</th><th className="num">Dipilih</th><th /></tr></thead>
-          <tbody>{list?.map((item) => <tr key={item.id}><td style={{ width: 110 }}>{item.thumbnail && <img src={item.thumbnail} alt="" width={96} style={{ borderRadius: 6 }} />}</td><td><b>{item.name}</b><br /><span className="adm-sub" style={{ fontSize: 13 }}>/template/{item.slug}</span></td><td>{item.category}</td><td style={{ whiteSpace: "nowrap" }}>{item.price == null ? item.price_label : `Rp${item.price.toLocaleString("id-ID")}`}</td><td><Pill value={item.active ? "on" : ""} label={item.active ? "Aktif" : "Nonaktif"} /></td><td className="num">{item.views}</td><td className="num">{item.picks}</td>
-            <td><div className="adm-row" style={{ flexWrap: "nowrap", justifyContent: "flex-end" }}>{canWrite && <Link className="adm-btn sm" href={`/admin/template/${item.id}`}>Ubah</Link>}{canWrite && <button className="adm-btn sm bad" onClick={async () => { if (window.confirm(`Hapus template "${item.name}"?`) && (await act(() => api(`template/${item.id}?nama=${encodeURIComponent(item.name)}`, "DELETE"), "Template dihapus."))) await load() }}>Hapus</button>}</div></td></tr>)}</tbody></table></div>
+          <tbody>{list?.map((item) => <tr key={item.id}><td style={{ width: 110 }}>{item.thumbnail && <img loading="lazy" src={item.thumbnail} alt="" width={96} style={{ borderRadius: 6 }} />}</td><td><b>{item.name}</b><br /><span className="adm-sub" style={{ fontSize: 13 }}>/template/{item.slug}</span></td><td>{item.category}</td><td style={{ whiteSpace: "nowrap" }}>{item.price == null ? item.price_label : `Rp${item.price.toLocaleString("id-ID")}`}</td><td><Pill value={item.active ? "on" : ""} label={item.active ? "Aktif" : "Nonaktif"} /></td><td className="num">{item.views}</td><td className="num">{item.picks}</td>
+            <td><div className="adm-row" style={{ flexWrap: "nowrap", justifyContent: "flex-end" }}>{canWrite && <Link className="adm-btn sm go" href={`/admin/situs?baru&template=${item.slug}`}>Buat website</Link>}{canWrite && <Link className="adm-btn sm" href={`/admin/template/${item.id}`}>Ubah</Link>}{canWrite && <button className="adm-btn sm bad" onClick={async () => { if (window.confirm(`Hapus template "${item.name}"?`) && (await act(() => api(`template/${item.id}?nama=${encodeURIComponent(item.name)}`, "DELETE"), "Template dihapus."))) await load() }}>Hapus</button>}</div></td></tr>)}</tbody></table></div>
       </State>
     </>
   )
@@ -110,7 +110,7 @@ export function RequestsPage() {
       </State>
       {open && (
         <Modal title={`${open.code}: ${open.business || open.name}`} onClose={() => setOpen(null)}>
-          <div className="adm-row"><a className="adm-btn go" href={wa(open)} target="_blank" rel="noopener">WhatsApp {open.whatsapp}</a>{open.email && <a className="adm-btn" href={`mailto:${open.email}`}>{open.email}</a>}</div>
+          <div className="adm-row"><a className="adm-btn go" href={wa(open)} target="_blank" rel="noopener">WhatsApp {open.whatsapp}</a>{open.email && <a className="adm-btn" href={`mailto:${open.email}`}>{open.email}</a>}<Link className="adm-btn gold" href={`/admin/situs?baru&permintaan=${open.id}&nama=${encodeURIComponent(open.business || open.name)}&template=${open.template_slug}`}>Buat website dari permintaan ini</Link></div>
           <table className="adm-table"><tbody>
             <tr><td style={{ width: 170 }}>Nama</td><td>{open.name}</td></tr>
             {Object.entries(LABELS).map(([key, label]) => { const value = open.data[key]; const text = Array.isArray(value) ? value.join(", ") : String(value ?? ""); return text && <tr key={key}><td>{label}</td><td style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{text}</td></tr> })}

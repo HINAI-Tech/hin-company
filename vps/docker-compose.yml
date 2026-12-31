@@ -40,6 +40,7 @@ services:
       PGUSER: postgres
       PGPASSWORD: ${DB_PASSWORD}
       PGDATABASE: hinaitech
+      SITUS_DOMAIN: ${SITUS_DOMAIN:-}
       SIMPAN_BACKUP: ${SIMPAN_BACKUP:-14}
     volumes:
       - ./data:/data

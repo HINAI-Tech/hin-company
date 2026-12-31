@@ -20,7 +20,7 @@ const nextConfig = {
     outputFileTracingIncludes: {
       "/blog/[slug]": ["./content/blog/*.md"],
       "/sitemap": ["./content/blog/*.md"],
-      "/api/admin/**": ["./content/blog/*.md"],
+      "/api/admin/**": ["./content/blog/*.md", "./public/templates/fonts/*.woff2"],
       "/*sitemap.xml": ["./content/blog/*.md"],
     },
   },

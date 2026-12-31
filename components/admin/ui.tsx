@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react"
 import { toast } from "sonner"
 
-export type Me = { id: string; email: string; name: string; role: "admin" | "editor" | "author" }
+export type Me = { id: string; email: string; name: string; role: "admin" | "editor" | "author" | "klien" }
 
 export async function api<T = unknown>(path: string, method = "GET", body?: unknown): Promise<T> {
   const isForm = body instanceof FormData
@@ -23,7 +23,13 @@ export function useApi<T>(path: string) {
   const [data, setData] = useState<T | null>(null)
   const [error, setError] = useState("")
   const load = useCallback(() => api<T>(path).then((value) => { setData(value); setError("") }).catch((problem: Error) => setError(problem.message)), [path])
-  useEffect(() => { void load() }, [load])
+  useEffect(() => {
+    void load()
+    // Ada notifikasi baru: daftar yang sedang dilihat ikut diperbarui. Editor tidak, supaya ketikan aman.
+    if (/^situs\/[^/]+$|^pengaturan$/.test(path)) return
+    window.addEventListener("hin:baru", load)
+    return () => window.removeEventListener("hin:baru", load)
+  }, [load, path])
   return { data, error, load, setData }
 }
 

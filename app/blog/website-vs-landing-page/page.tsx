@@ -1737,7 +1737,7 @@ export default function WebsiteVsLandingPageArticle() {
               >
                 ← Kembali ke semua artikel
               </Link>
-              <span className="text-xs text-slate-400">
+              <span suppressHydrationWarning className="text-xs text-slate-400">
                 © {new Date().getFullYear()} HINAI Tech
               </span>
             </div>

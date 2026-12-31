@@ -5,12 +5,14 @@ import { z } from "zod"
 
 import { blogArticles } from "@/data/blog-articles"
 import { webTemplates } from "@/data/web-templates"
-import { audit, currentAdmin, sameOrigin, type Me } from "@/lib/cms/auth"
+import { allow, audit, currentAdmin, sameOrigin, type Me } from "@/lib/cms/auth"
 import { autosave, changeStatus, createArticle, deleteArticle, Fail, findDuplicates, getArticle, importFiles, saveArticle, type StatusAction } from "@/lib/cms/articles"
 import { db, fileUrl, listBackups, makeBackup, putFile, removeFile, signedBackup, signedFile } from "@/lib/cms/db"
-import { hashPassword } from "@/lib/cms/password"
+import { checkPassword, hashPassword } from "@/lib/cms/password"
+import { notify } from "@/lib/cms/notify"
 import { refreshPublic } from "@/lib/cms/public"
 import { RESOURCES } from "@/lib/cms/resources"
+import { notesApi, sitesApi } from "@/lib/cms/sites"
 import { readImageType } from "@/lib/cms/upload"
 import { sitemapFiles } from "@/lib/sitemap"
 
@@ -55,7 +57,7 @@ async function overview() {
   }
 }
 
-async function uploadMedia(me: Me, request: Request) {
+async function uploadMedia(me: Me, request: Request, folder = "") {
   const form = await request.formData()
   const file = form.get("file")
   if (!(file instanceof File) || !file.size) throw new Fail("Pilih berkas dulu.")
@@ -66,7 +68,7 @@ async function uploadMedia(me: Me, request: Request) {
   if (!type) throw new Fail("Format yang didukung: WebP, AVIF, PNG, JPG, GIF, dan PDF.")
   const name = String(form.get("name") || file.name).replace(/\.[^.]+$/, "").slice(0, 120) || "gambar"
   const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "berkas"
-  const path = `${new Date().toISOString().slice(0, 7).replace("-", "/")}/${slug}-${randomUUID().slice(0, 8)}.${type.ext}`
+  const path = `${folder ? `${folder}/` : ""}${new Date().toISOString().slice(0, 7).replace("-", "/")}/${slug}-${randomUUID().slice(0, 8)}.${type.ext}`
   await putFile("cms-media", path, bytes, type.mime)
   const size = (key: string) => Math.min(20000, Math.max(0, Number(form.get(key)) || 0)) || null
   const row = await take(
@@ -85,6 +87,21 @@ async function handle(request: Request, path: string[], me: Me): Promise<unknown
     if (!parsed.success) throw new Fail(parsed.error.issues[0]?.message ?? "Data belum lengkap.")
     return parsed.data
   }
+
+  if (area === "notifikasi") return notesApi(me, method)
+  if (area === "situs") return sitesApi(me, { method, id, sub, query, body, upload: (folder) => uploadMedia(me, request, folder) })
+  if (area === "akun" && method === "PUT") {
+    const data = await body(z.object({ lama: z.string().max(200), baru: z.string().min(10, "Kata sandi minimal 10 karakter").max(72) }))
+    if (!(await allow("ganti-sandi", 8, 900, me.id))) throw new Fail("Terlalu banyak percobaan. Coba lagi 15 menit lagi.", 429)
+    const row = await take<{ password_hash: string }>(db().from("cms_admins").select("password_hash").eq("user_id", me.id).single())
+    if (!(await checkPassword(data.lama, row.password_hash))) throw new Fail("Kata sandi lama salah.", 400)
+    await take(db().from("cms_admins").update({ password_hash: await hashPassword(data.baru) }).eq("user_id", me.id))
+    await db().from("cms_sessions").delete().eq("user_id", me.id)
+    await audit(me, "mengganti", "kata sandi")
+    return { ok: true }
+  }
+  // Klien hanya bisa membuka websitenya sendiri; sisanya milik tim.
+  if (me.role === "klien") throw new Fail("Halaman ini hanya untuk tim HINAI Tech.", 403)
 
   if (area === "ringkasan" && method === "GET") return overview()
 
@@ -117,6 +134,11 @@ async function handle(request: Request, path: string[], me: Me): Promise<unknown
     if (sub === "status" && method === "POST") {
       const data = await body(z.object({ action: z.enum(["publish", "schedule", "draft", "pending", "archive"]), publishAt: z.string().optional() }))
       const result = await changeStatus(me, id, data.action as StatusAction, data.publishAt)
+      const told: Partial<Record<StatusAction, string>> = { publish: "Artikel terbit", pending: "Artikel menunggu review", schedule: "Artikel dijadwalkan" }
+      if (told[data.action as StatusAction]) {
+        const row = await take<{ title: string } | null>(db().from("cms_articles").select("title").eq("id", id).maybeSingle())
+        await notify({ kind: "artikel", title: told[data.action as StatusAction]!, body: `${row?.title ?? ""}, oleh ${me.name || me.email}`, link: `/admin/blog/artikel/${id}` })
+      }
       refreshPublic()
       return result
     }
@@ -189,7 +211,7 @@ async function handle(request: Request, path: string[], me: Me): Promise<unknown
   if (area === "pengguna") {
     need(me, "admin")
     if (method === "GET") return take(db().from("cms_admins").select("user_id,email,name,role,active,created_at").order("created_at"))
-    const role = z.enum(["admin", "editor", "author"])
+    const role = z.enum(["admin", "editor", "author", "klien"])
     if (method === "POST") {
       const data = await body(z.object({ email: z.string().trim().toLowerCase().email("Email belum benar"), name: z.string().trim().min(1, "Nama belum diisi").max(120), role, password: z.string().min(10, "Kata sandi minimal 10 karakter").max(72) }))
       const made = await take<{ user_id: string }>(db().from("cms_admins").insert({ email: data.email, name: data.name, role: data.role, password_hash: await hashPassword(data.password) }).select("user_id").single())
@@ -210,10 +232,24 @@ async function handle(request: Request, path: string[], me: Me): Promise<unknown
 
   if (area === "template" && id === "bawaan" && method === "POST") {
     need(me, "admin", "editor")
-    await take(db().from("web_templates").upsert(webTemplates, { onConflict: "slug", ignoreDuplicates: true }))
-    await audit(me, "memuat", "template bawaan")
+    // Harga, status aktif, dan jumlah kunjungan yang sudah ada tidak ikut tertimpa.
+    const rows = webTemplates.map(({ slug, name, category, description, style, features, pages, thumbnail, shot_desktop, shot_mobile, preview_url, sort }) => ({ slug, name, category, description, style, features, pages, thumbnail, shot_desktop, shot_mobile, preview_url, sort, updated_at: new Date().toISOString() }))
+    for (let i = 0; i < rows.length; i += 50) await take(db().from("web_templates").upsert(rows.slice(i, i + 50), { onConflict: "slug" }))
+    await audit(me, "memperbarui", "template bawaan", undefined, `${rows.length} template`)
     refreshPublic()
-    return { ok: true }
+    return { count: rows.length }
+  }
+  if (area === "template" && method === "DELETE") {
+    need(me, "admin", "editor")
+    uuid(id)
+    const row = await take<{ slug: string } | null>(db().from("web_templates").select("slug").eq("id", id).maybeSingle())
+    // Template bawaan disembunyikan, bukan dihapus, supaya tidak muncul lagi dari kode.
+    if (row && webTemplates.some((item) => item.slug === row.slug)) {
+      await take(db().from("web_templates").update({ active: false }).eq("id", id))
+      await audit(me, "menyembunyikan", "template", id, row.slug)
+      refreshPublic()
+      return { ok: true }
+    }
   }
 
   if ((area === "permintaan" || area === "brief") && id && sub === "berkas" && method === "GET") {

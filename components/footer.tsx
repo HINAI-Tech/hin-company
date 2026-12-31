@@ -233,7 +233,7 @@ export function Footer() {
               </Link>
             </div>
 
-            <p className="text-sm text-muted-foreground">
+            <p suppressHydrationWarning className="text-sm text-muted-foreground">
               © {year} PT. Heroic Inovasi Nusantara. All Rights Reserved.
             </p>
           </div>

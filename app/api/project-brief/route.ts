@@ -4,6 +4,7 @@ import { NextResponse } from "next/server"
 
 import { allow } from "@/lib/cms/auth"
 import { db, putFile } from "@/lib/cms/db"
+import { notify } from "@/lib/cms/notify"
 
 export const runtime = "nodejs"
 export const dynamic = "force-dynamic"
@@ -223,6 +224,8 @@ export async function POST(request: Request) {
         { status: 500 }
       )
     }
+
+    await notify({ kind: "brief", title: "Brief proyek baru", body: `${payload.companyName || payload.picName || ""}, ${payload.serviceType || ""}`, link: "/admin/brief", email: true })
 
     return NextResponse.json(
       {

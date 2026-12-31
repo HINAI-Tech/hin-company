@@ -15,7 +15,7 @@ export function LoginForm() {
       const response = await fetch("/api/admin/session", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email: form.get("email"), password: form.get("password") }) })
       const data = await response.json()
       if (!response.ok) throw new Error(data.error)
-      window.location.assign("/admin/blog")
+      window.location.assign("/admin")
     } catch (problem) {
       setError((problem as Error).message || "Tidak bisa terhubung ke server.")
       setBusy(false)

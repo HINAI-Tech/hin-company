@@ -6,7 +6,7 @@ import { cookies, headers } from "next/headers"
 import { db } from "@/lib/cms/db"
 import { checkPassword } from "@/lib/cms/password"
 
-export type Role = "admin" | "editor" | "author"
+export type Role = "admin" | "editor" | "author" | "klien"
 export type Me = { id: string; email: string; name: string; role: Role }
 
 export const SESSION_COOKIE = "hin_admin"

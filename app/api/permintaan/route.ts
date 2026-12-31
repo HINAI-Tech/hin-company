@@ -1,20 +1,18 @@
 import { randomBytes, randomUUID } from "node:crypto"
 
 import { NextResponse } from "next/server"
-import { Resend } from "resend"
 import { z } from "zod"
 
 import { allow, sameOrigin } from "@/lib/cms/auth"
 import { cmsReady, db, putFile } from "@/lib/cms/db"
+import { notify } from "@/lib/cms/notify"
 import { readImageType } from "@/lib/cms/upload"
 import { requestSchema, requestMessage } from "@/lib/website-request"
 
 export const dynamic = "force-dynamic"
 export const maxDuration = 30
 
-const ADMIN_EMAIL = process.env.REQUEST_NOTIFY_EMAIL || "almufid.business@gmail.com"
 const fail = (error: string, status: number) => NextResponse.json({ error }, { status })
-const escape = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
 
 export async function POST(request: Request) {
   if (!sameOrigin(request)) return fail("Permintaan ditolak.", 403)
@@ -55,19 +53,11 @@ export async function POST(request: Request) {
     if (error) throw new Error(error.message)
 
     // Data sudah aman tersimpan; kegagalan di bawah ini tidak membatalkan permintaan.
-    const summary = requestMessage(data, code)
-    await Promise.allSettled([
-      data.kind === "template" ? db().rpc("cms_bump", { p_kind: "pick", p_slug: data.template }) : null,
-      process.env.RESEND_API_KEY
-        ? new Resend(process.env.RESEND_API_KEY).emails.send({
-            from: "HINAI Tech Website <onboarding@resend.dev>",
-            to: ADMIN_EMAIL,
-            ...(z.string().email().safeParse(data.email).success ? { replyTo: data.email } : {}),
-            subject: `Permintaan website baru ${code}`,
-            html: `<pre style="font:15px/1.6 sans-serif;white-space:pre-wrap">${escape(summary)}</pre><p><a href="https://hinaitech.com/admin/permintaan">Buka di dashboard</a></p>`,
-          })
-        : null,
-    ]).then((results) => results.forEach((item) => item.status === "rejected" && console.error("[permintaan] notifikasi:", item.reason)))
+    if (data.kind === "template") await db().rpc("cms_bump", { p_kind: "pick", p_slug: data.template })
+    await notify({
+      kind: "permintaan", title: `Permintaan website baru ${code}`, body: `${data.business || data.name}, ${data.kind === "template" ? `template ${data.template}` : "custom website"}`, detail: requestMessage(data, code),
+      link: "/admin/permintaan", email: true, ...(z.string().email().safeParse(data.email).success ? { replyTo: data.email } : {}),
+    })
 
     return NextResponse.json({ code }, { status: 201 })
   } catch (error) {

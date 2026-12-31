@@ -228,9 +228,13 @@ create or replace function public.cms_publish_due()
 returns int language plpgsql set search_path = public as $$
 declare n int;
 begin
-  update cms_articles set status = 'published', published_at = coalesce(published_at, publish_at)
-  where status = 'scheduled' and publish_at <= now();
-  get diagnostics n = row_count;
+  with due as (
+    update cms_articles set status = 'published', published_at = coalesce(published_at, publish_at)
+    where status = 'scheduled' and publish_at <= now() returning title, slug
+  ), told as (
+    insert into notifications (kind, title, body, link) select 'artikel', 'Artikel terjadwal sudah terbit', title, '/blog/' || slug from due
+  )
+  select count(*) into n from due;
   return n;
 end $$;
 
@@ -244,6 +248,77 @@ create table if not exists public.project_briefs (
   primary_color        text, tagline text, assets jsonb not null default '[]', service_details jsonb not null default '{}',
   additional_notes     text, agreements jsonb not null default '[]',
   created_at           timestamptz not null default now()
+);
+
+-- ---------- Website klien ----------
+create table if not exists public.sites (
+  id            uuid primary key default gen_random_uuid(),
+  slug          text not null unique check (slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'),
+  name          text not null,
+  template_slug text not null default '',
+  request_id    uuid references public.web_requests(id) on delete set null,
+  design        jsonb not null,
+  rev           int not null default 1,
+  status        text not null default 'draft' check (status in ('draft','online','nonaktif')),
+  published_at  timestamptz,
+  published_rev int,
+  created_by    text not null default '',
+  created_at    timestamptz not null default now(),
+  updated_at    timestamptz not null default now()
+);
+create table if not exists public.site_versions (
+  id         bigint generated always as identity primary key,
+  site_id    uuid not null references public.sites(id) on delete cascade,
+  design     jsonb not null,
+  actor      text not null default '',
+  created_at timestamptz not null default now()
+);
+create index if not exists site_versions_site on public.site_versions(site_id, id desc);
+create table if not exists public.site_members (
+  site_id uuid not null references public.sites(id) on delete cascade,
+  user_id uuid not null references public.cms_admins(user_id) on delete cascade,
+  primary key (site_id, user_id)
+);
+-- Alamat sendiri. Diproses oleh domain.sh di VPS: memeriksa DNS, memasang HTTPS, lalu mengisi status.
+create table if not exists public.site_domains (
+  domain     text primary key check (domain ~ '^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$'),
+  site_id    uuid not null references public.sites(id) on delete cascade,
+  status     text not null default 'menunggu' check (status in ('menunggu','aktif','gagal')),
+  message    text not null default '',
+  tries      int not null default 0,
+  checked_at timestamptz,
+  created_at timestamptz not null default now()
+);
+create table if not exists public.site_leads (
+  id         uuid primary key default gen_random_uuid(),
+  site_id    uuid not null references public.sites(id) on delete cascade,
+  kind       text not null default 'formulir',
+  data       jsonb not null default '{}',
+  message    text not null default '',
+  page       text not null default '',
+  status     text not null default 'baru' check (status in ('baru','dibalas','selesai')),
+  created_at timestamptz not null default now()
+);
+create index if not exists site_leads_site on public.site_leads(site_id, created_at desc);
+
+alter table public.cms_admins drop constraint if exists cms_admins_role_check;
+alter table public.cms_admins add constraint cms_admins_role_check check (role in ('admin','editor','author','klien'));
+
+-- ---------- Notifikasi ----------
+-- site_id kosong: untuk tim. Terisi: juga terlihat oleh pemilik situs itu.
+create table if not exists public.notifications (
+  id         bigint generated always as identity primary key,
+  kind       text not null,
+  title      text not null,
+  body       text not null default '',
+  link       text not null default '',
+  site_id    uuid references public.sites(id) on delete cascade,
+  created_at timestamptz not null default now()
+);
+create index if not exists notifications_site on public.notifications(site_id, id desc);
+create table if not exists public.notification_reads (
+  user_id uuid primary key references public.cms_admins(user_id) on delete cascade,
+  last_id bigint not null default 0
 );
 
 -- ---------- Hak akses ----------

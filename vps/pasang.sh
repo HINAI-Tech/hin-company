@@ -22,9 +22,10 @@ SIMPAN_BACKUP=14
 ENV
   umask 022
 fi
+grep -q ^SITUS_DOMAIN= .env || echo "SITUS_DOMAIN=situs.${DOMAIN:-$(sed -n s/^DOMAIN=//p .env)}" | sed "s/situs\.data\./situs./" >> .env
 set -a; . ./.env; set +a
 
-mkdir -p data/files data/backup
+mkdir -p data/files data/backup data/situs data/aset data/unduh
 chown -R 70:70 data   # pengguna "postgres" di dalam image
 chmod 700 data
 
@@ -84,13 +85,58 @@ else
   echo "Arahkan $DOMAIN dari web server itu ke 127.0.0.1:$PORT (kirim keluaran ini bila butuh bantuan)."
 fi
 
+if systemctl is-active --quiet nginx 2>/dev/null; then
+  echo "== Menyiapkan alamat website klien: $SITUS_DOMAIN"
+  CONF=/etc/nginx/conf.d/hinaitech-situs.conf
+  if [ ! -f $CONF ]; then
+    cat > $CONF <<NGINX
+server {
+    listen 80;
+    server_name $SITUS_DOMAIN;
+    client_max_body_size 1m;
+    gzip on;
+    gzip_proxied any;
+    gzip_types text/css application/javascript application/json image/svg+xml;
+    location / {
+        proxy_pass http://127.0.0.1:$PORT;
+        proxy_set_header Host \$host;
+    }
+}
+NGINX
+    if nginx -t; then systemctl reload nginx; else rm -f $CONF; echo "Pengaturan $SITUS_DOMAIN ditolak, dibatalkan."; fi
+  fi
+  if [ -f $CONF ] && ! grep -q ssl_certificate $CONF; then
+    if getent ahostsv4 "$SITUS_DOMAIN" >/dev/null; then certbot --nginx -d "$SITUS_DOMAIN" || true
+    else echo "DNS $SITUS_DOMAIN belum ada. Buat record A ke VPS ini, lalu jalankan ulang pasang.sh"; fi
+  fi
+  cat > /etc/systemd/system/hinaitech-domain.service <<UNIT
+[Unit]
+Description=Domain website klien HINAI Tech
+After=docker.service
+[Service]
+Type=oneshot
+ExecStart=/bin/bash $PWD/domain.sh
+UNIT
+  cat > /etc/systemd/system/hinaitech-domain.timer <<UNIT
+[Unit]
+Description=Periksa domain website klien setiap menit
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=1min
+[Install]
+WantedBy=timers.target
+UNIT
+  systemctl daemon-reload && systemctl enable --now hinaitech-domain.timer >/dev/null 2>&1
+fi
+
 for _ in $(seq 20); do curl -fs "https://$DOMAIN/sehat" >/dev/null 2>&1 && { echo "https://$DOMAIN sudah bisa dibuka."; break; }; sleep 2; done
 
 cat <<INFO
 
-== Isi dua baris ini di Vercel > Settings > Environment Variables
+== Isi tiga baris ini di Vercel > Settings > Environment Variables
 HIN_DATA_URL=https://$DOMAIN
 HIN_DATA_KEY=$HIN_DATA_KEY
+HIN_SITUS_URL=https://$SITUS_DOMAIN
 
-Kunci itu membuka seluruh database. Jangan dikirim ke siapa pun.
+HIN_DATA_KEY membuka seluruh database. Jangan dikirim ke siapa pun.
 INFO

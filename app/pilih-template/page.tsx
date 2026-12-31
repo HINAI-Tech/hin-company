@@ -2,6 +2,8 @@ import type { Metadata } from "next"
 
 import { Catalog } from "@/components/website/catalog"
 import { SITE_URL } from "@/lib/site"
+import { builtIn } from "@/lib/site/catalog"
+import { cover } from "@/lib/site/cover"
 import { priceText, templateCategories, templateList } from "@/lib/templates"
 
 import "@/components/website/website.css"
@@ -10,14 +12,14 @@ export const revalidate = 300
 
 export const metadata: Metadata = {
   title: "Pilih Template Website | HINAI Tech",
-  description: "Katalog template website untuk toko, restoran, sekolah, klinik, properti, portofolio, dan lainnya. Coba langsung sebelum memesan.",
+  description: "200 template website untuk 20 bidang: toko, restoran, sekolah, klinik, properti, bengkel, hotel, dan lainnya. Coba langsung sebelum memesan.",
   keywords: ["template website", "contoh desain website", "template toko online", "template company profile", "pilih desain website"],
-  openGraph: { title: "Pilih Template Website", description: "Coba langsung setiap desain sebelum memesan.", url: `${SITE_URL}/pilih-template`, type: "website", images: ["/templates/gambar/pasar-rumah-desktop.webp"] },
+  openGraph: { title: "Pilih Template Website", description: "Coba langsung setiap desain sebelum memesan.", url: `${SITE_URL}/pilih-template`, type: "website", images: [cover("pasar-rumah")] },
 }
 
 export default async function PilihTemplatePage() {
   const [templates, categories] = await Promise.all([templateList(), templateCategories()])
-  const items = templates.map((item) => ({ slug: item.slug, name: item.name, category: item.category, description: item.description, style: item.style, features: item.features, shot_desktop: item.thumbnail || item.shot_desktop, shot_mobile: item.shot_mobile, price: item.price, priceText: priceText(item), sort: item.sort, created: (item as { created_at?: string }).created_at ?? "", popular: item.picks * 5 + item.views }))
+  const items = templates.map((item) => ({ slug: item.slug, name: item.name, category: item.category, description: item.description, usaha: builtIn(item.slug)?.usaha ?? "", style: item.style, features: item.features, url: item.preview_url, image: item.thumbnail || item.shot_desktop, price: item.price, priceText: priceText(item), sort: item.sort, created: (item as { created_at?: string }).created_at ?? "", popular: item.picks * 5 + item.views }))
   const names = Array.from(new Set([...categories.map((item) => item.name), ...items.map((item) => item.category)])).filter(Boolean)
   const schema = { "@context": "https://schema.org", "@type": "ItemList", name: "Template website HINAI Tech", itemListElement: items.map((item, i) => ({ "@type": "ListItem", position: i + 1, name: item.name, url: `${SITE_URL}/template/${item.slug}` })) }
 

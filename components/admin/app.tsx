@@ -8,6 +8,7 @@ import { toast } from "sonner"
 
 import { MediaPage } from "@/components/admin/media"
 import { BackupPage, BriefPage } from "@/components/admin/system"
+import { AccountPage, Bell, SitePage, SitesPage } from "@/components/admin/sites"
 import { RequestsPage, TemplateEditor, TemplatesPage } from "@/components/admin/website"
 import { act, api, Crud, Head, Input, Pill, State, useApi, when, type Field, type Me } from "@/components/admin/ui"
 import { analyzeSeo } from "@/lib/seo-analyzer"
@@ -27,9 +28,10 @@ type Overview = {
 
 const MENU: { title: string; items: [string, string, Me["role"][]?, string?][] }[] = [
   { title: "Blog", items: [["blog", "Overview"], ["blog/artikel", "Semua artikel"], ["blog/artikel?status=draft", "Draft", undefined, "draft"], ["blog/artikel?status=pending", "Menunggu review", undefined, "pending"], ["blog/artikel?status=scheduled", "Terjadwal", undefined, "scheduled"], ["blog/artikel?status=published", "Terbit", undefined, "published"], ["blog/artikel?status=archived", "Arsip", undefined, "archived"], ["blog/kategori", "Kategori"], ["blog/tag", "Tag"], ["blog/media", "Media Library"], ["blog/seo", "SEO"], ["blog/penulis", "Penulis"], ["blog/redirect", "Redirect", ["admin"]], ["blog/sitemap", "Sitemap"], ["blog/pengaturan", "Pengaturan blog", ["admin"]]] },
-  { title: "Pembuatan website", items: [["permintaan", "Permintaan klien", ["admin", "editor"]], ["brief", "Brief proyek", ["admin", "editor"]], ["template", "Template"], ["template/kategori", "Kategori template"]] },
-  { title: "Sistem", items: [["pengguna", "Pengguna dan peran", ["admin"]], ["cadangan", "Database dan backup", ["admin"]], ["aktivitas", "Log aktivitas", ["admin"]]] },
+  { title: "Pembuatan website", items: [["situs", "Website klien", ["admin", "editor"]], ["permintaan", "Permintaan klien", ["admin", "editor"]], ["brief", "Brief proyek", ["admin", "editor"]], ["template", "Template"], ["template/kategori", "Kategori template"]] },
+  { title: "Sistem", items: [["pengguna", "Pengguna dan peran", ["admin"]], ["cadangan", "Database dan backup", ["admin"]], ["aktivitas", "Log aktivitas", ["admin"]], ["akun", "Akun saya"]] },
 ]
+const CLIENT_MENU: typeof MENU = [{ title: "Website", items: [["situs", "Website saya"], ["akun", "Akun saya"]] }]
 
 export function AdminApp({ me, path }: { me: Me; path: string[] }) {
   const router = useRouter()
@@ -39,7 +41,7 @@ export function AdminApp({ me, path }: { me: Me; path: string[] }) {
   const here = path.join("/")
 
   useEffect(() => { setQuery(window.location.search); setOpen(false); document.querySelector(".adm")?.classList.remove("adm-focus") }, [here])
-  useEffect(() => { api<Overview>("ringkasan").then((data) => setCounts({ ...data.counts, permintaan: data.waiting })).catch(() => {}) }, [here])
+  useEffect(() => { if (me.role !== "klien") api<Overview>("ringkasan").then((data) => setCounts({ ...data.counts, permintaan: data.waiting })).catch(() => {}) }, [here, me.role])
 
   const write = async () => {
     try {
@@ -55,13 +57,14 @@ export function AdminApp({ me, path }: { me: Me; path: string[] }) {
       <div className="adm-top"><b>HINAI Tech</b><button onClick={() => setOpen(true)} aria-expanded={open}>Menu</button></div>
       <nav className={`adm-side ${open ? "open" : ""}`} aria-label="Menu dashboard">
         <div className="adm-row" style={{ justifyContent: "space-between", padding: "0 10px 14px" }}><b style={{ fontSize: 18 }}>HINAI Tech</b>{open && <button style={{ width: "auto" }} onClick={() => setOpen(false)}>Tutup</button>}</div>
-        <button className="adm-btn gold" style={{ justifyContent: "center", color: "var(--navy)" }} onClick={write}>Tulis artikel baru</button>
-        {MENU.map((group) => (
+        {me.role !== "klien" && <button className="adm-btn gold" style={{ justifyContent: "center", color: "var(--navy)" }} onClick={write}>Tulis artikel baru</button>}
+        <Bell />
+        {(me.role === "klien" ? CLIENT_MENU : MENU).map((group) => (
           <div key={group.title}>
             <h2>{group.title}</h2>
             {group.items.filter(([, , roles]) => !roles || roles.includes(me.role)).map(([href, label, , status]) => {
               const [base, search = ""] = href.split("?")
-              const active = here === base && (query ? `?${search}` === query : !search)
+              const active = (here === base || (base === "situs" && here.startsWith("situs/"))) && (query ? `?${search}` === query : !search)
               const n = status ? counts[status] : href === "permintaan" ? counts.permintaan : undefined
               return <Link key={href} href={`/admin/${href}`} aria-current={active ? "page" : undefined} onClick={() => { setQuery(search ? `?${search}` : ""); setOpen(false) }}>{label}{n ? <span className="n">{n}</span> : null}</Link>
             })}
@@ -79,6 +82,9 @@ export function AdminApp({ me, path }: { me: Me; path: string[] }) {
 function Screen({ me, path, query, write }: { me: Me; path: string[]; query: string; write: () => void }) {
   const [area, page, id] = path
   const editor = me.role !== "author"
+  if (area === "situs") return page ? <SitePage key={page} id={page} me={me} query={query} /> : <SitesPage me={me} query={query} />
+  if (area === "akun") return <AccountPage me={me} />
+  if (me.role === "klien") return <SitesPage me={me} query="" />
   if (area === "blog") {
     if (!page) return <OverviewPage me={me} write={write} />
     if (page === "artikel") return id ? <ArticleEditor key={id} id={id} me={me} /> : <ArticlesPage status={new URLSearchParams(query).get("status") ?? ""} write={write} />
@@ -219,7 +225,7 @@ function SettingsPage() {
   )
 }
 
-const ROLES: [string, string][] = [["admin", "Admin: semua akses"], ["editor", "Editor: artikel, template, permintaan"], ["author", "Penulis: menulis dan meminta review"]]
+const ROLES: [string, string][] = [["admin", "Admin: semua akses"], ["editor", "Editor: artikel, template, permintaan"], ["author", "Penulis: menulis dan meminta review"], ["klien", "Klien: hanya website miliknya"]]
 const UsersPage = () => (
   <Crud path="pengguna" idKey="user_id" title="Pengguna dan peran" noun="Pengguna" canDelete={false} blank={{ email: "", name: "", role: "author", password: "" }}
     fields={[{ key: "email", label: "Email", type: "email", onlyNew: true }, { key: "name", label: "Nama" }, { key: "role", label: "Peran", type: "select", options: ROLES }, { key: "password", label: "Kata sandi awal", type: "password", onlyNew: true, help: "Minimal 10 karakter. Berikan langsung ke orangnya." }, { key: "password", label: "Ganti kata sandi", type: "password", onlyOld: true, help: "Kosongkan bila tidak diganti. Orangnya perlu masuk ulang." }, { key: "active", label: "Akun aktif", type: "check", onlyOld: true }]}

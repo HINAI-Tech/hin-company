@@ -1,6 +1,8 @@
 import Link from "next/link"
 import { ArrowRight, Check } from "lucide-react"
 
+import { LiveShot } from "@/components/website/live-shot"
+
 import "./website.css"
 
 const CUSTOM = ["Desain sesuai identitas brand.", "Warna dan tipografi disesuaikan.", "Layout dan struktur khusus.", "Konsultasi kebutuhan website.", "Pengembangan oleh tim HINAI Tech."]
@@ -43,9 +45,7 @@ export function TwoWays() {
       </article>
       <article className="pick b">
         <div className="art fan" aria-hidden>
-          <img src="/templates/gambar/kirana-lookbook-desktop.webp" alt="" loading="lazy" width={1440} height={900} />
-          <img src="/templates/gambar/pasar-rumah-desktop.webp" alt="" loading="lazy" width={1440} height={900} />
-          <img src="/templates/gambar/rute-nusantara-desktop.webp" alt="" loading="lazy" width={1440} height={900} />
+          <LiveShot url="/contoh/villa-ubud" name="" /><LiveShot url="/contoh/pizza-tungku" name="" /><LiveShot url="/contoh/rute-nusantara" name="" />
         </div>
         <div className="txt">
           <h3>Pilih Desain Website Sendiri.</h3>

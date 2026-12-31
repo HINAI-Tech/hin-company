@@ -18,7 +18,14 @@ export const templateList = cache(async (): Promise<TemplateRow[]> => {
   const { data, error } = await cached.from("web_templates").select("*").order("sort").order("name")
   if (error) console.error("[template] memakai daftar bawaan:", error.message)
   if (error || !data?.length) return fallback()
-  return (data as (TemplateRow & { active: boolean })[]).filter((item) => item.active)
+  // Yang belum dimuat ke dashboard tetap tampil dari kode; harga dan status mengikuti dashboard.
+  const rows = data as (TemplateRow & { active: boolean })[]
+  const code = new Map(webTemplates.map((item) => [item.slug, item]))
+  const known = new Set(rows.map((item) => item.slug))
+  return [
+    ...rows.filter((item) => item.active).map((item) => { const own = code.get(item.slug); return own && !item.preview_url.startsWith("/contoh/") ? { ...item, ...own, price: item.price, price_label: item.price_label } : item }),
+    ...fallback().filter((item) => !known.has(item.slug)),
+  ].sort((a, b) => a.sort - b.sort)
 })
 
 export const templateBySlug = async (slug: string) => (await templateList()).find((item) => item.slug === slug)
