@@ -2,101 +2,129 @@ import fs from "node:fs"
 import path from "node:path"
 
 import type { Metadata } from "next"
-import Link from "next/link"
 import { notFound } from "next/navigation"
-import { ArrowLeft } from "lucide-react"
 
-import { ServiceCta } from "@/components/blog/service-cta"
-import { AdUnit } from "@/components/ads/adsense"
+import { ArticleView, type ArticleViewData } from "@/components/blog/article-view"
+import { TrackView } from "@/components/track-view"
 import { blogArticles, getBlogArticle } from "@/data/blog-articles"
 import { articleImages, renderArticle, stripFrontmatter } from "@/lib/article-markdown"
 import { mainCategory } from "@/lib/blog-categories"
 import { isPublished } from "@/lib/blog-schedule"
+import { htmlImages, prepareHtml } from "@/lib/cms/html"
+import { blogSettings, cmsArticle, cmsLinksTo, publishedPosts, wibDate, type Author } from "@/lib/cms/public"
+import type { ArticleSeo } from "@/lib/cms/types"
 import { imageCredit } from "@/lib/image-credit"
 import { SITE_URL } from "@/lib/site"
 
 type Props = { params: { slug: string } }
 
-// Artikel terjadwal belum dibuat saat build; halamannya jadi saat dibuka setelah tanggalnya tiba.
+// Artikel dari dashboard dan artikel terjadwal dibuat saat pertama kali dibuka.
 export const dynamicParams = true
-export const revalidate = 1800
+export const revalidate = 300
 
-const getPublished = (slug: string) => {
+const AUTHOR: Author = { name: "Rodhi Faisal Mufid", slug: "rodhi-faisal-mufid", title: "", bio: "", avatar: "", url: "/about" }
+
+type Loaded = ArticleViewData & { keywords: string[]; seo: ArticleSeo; images: { src: string; alt: string }[]; links: string[]; publishedIso: string; modifiedIso: string; fromCms: boolean }
+
+async function load(slug: string): Promise<Loaded | null> {
+  const row = await cmsArticle(slug)
+  if (row === false) return null
+
+  const live = new Map((await publishedPosts()).map((post) => [post.slug, post]))
+  const pointing = new Set([...(await cmsLinksTo(slug)), ...blogArticles.filter((item) => item.links.includes(slug)).map((item) => item.slug)])
+  // Artikel lain yang menyebut artikel ini, terbaru lebih dulu.
+  const mentionsOf = (links: string[]) =>
+    Array.from(live.values())
+      .filter((item) => pointing.has(item.slug) && item.slug !== slug && !links.includes(item.slug))
+      .slice(0, 4)
+      .map((item) => ({ slug: item.slug, title: item.title }))
+
+  if (row) {
+    const { links } = row
+    const publishedIso = row.published_at ?? row.publish_at ?? new Date().toISOString()
+    const modifiedIso = row.modified_at && row.modified_at > publishedIso ? row.modified_at : publishedIso
+    return {
+      slug, title: row.title, subtitle: row.subtitle, excerpt: row.excerpt,
+      image: row.image || "/HINAI_Tech_Logo.png", imageAlt: row.image_alt || row.title, imageCaption: row.image_caption,
+      category: row.category?.name ?? "Lainnya", date: wibDate(publishedIso), updated: wibDate(modifiedIso), readTime: row.read_time,
+      author: row.author ?? AUTHOR, tags: row.tags.map(({ tag }) => tag), blocks: prepareHtml(row.content), service: row.service,
+      mentions: mentionsOf(links), links, keywords: [row.focus_keyword, ...row.secondary_keywords].filter(Boolean), seo: row.seo ?? {},
+      images: htmlImages(row.content), publishedIso, modifiedIso, fromCms: true,
+    }
+  }
+
   const post = getBlogArticle(slug)
-  return post && isPublished(post) ? post : undefined
-}
-
-/** Tautan ke artikel terjadwal baru aktif setelah artikelnya terbit. */
-const linkable = (url: string) => {
-  const target = getBlogArticle(url.match(/^\/blog\/([a-z0-9-]+)/)?.[1] ?? "")
-  return !target || isPublished(target)
+  if (!post || !isPublished(post)) return null
+  const markdown = stripFrontmatter(fs.readFileSync(path.join(process.cwd(), "content/blog", `${slug}.md`), "utf8"))
+  // Tautan ke artikel yang belum terbit baru aktif setelah artikelnya terbit.
+  const linkable = (url: string) => {
+    const target = url.match(/^\/blog\/([a-z0-9-]+)$/)?.[1]
+    return !target || live.has(target)
+  }
+  return {
+    slug, title: post.title, excerpt: post.excerpt, image: post.image, imageAlt: post.imageAlt, category: post.category,
+    date: post.date, updated: post.updated, readTime: post.readTime, author: AUTHOR, tags: [], blocks: renderArticle(markdown, linkable),
+    service: post.service, mentions: mentionsOf(post.links), links: post.links, keywords: post.keywords, seo: {},
+    images: articleImages(markdown), publishedIso: post.date, modifiedIso: post.updated, fromCms: false,
+  }
 }
 
 export const generateStaticParams = () => blogArticles.filter(isPublished).map(({ slug }) => ({ slug }))
 
-const AUTHOR = "Rodhi Faisal Mufid"
-
-const longDate = (date: string) =>
-  new Date(`${date}T00:00:00Z`).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
-
-export function generateMetadata({ params }: Props): Metadata {
-  const post = getPublished(params.slug)
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const post = await load(params.slug)
   if (!post) return {}
 
-  const url = `${SITE_URL}/blog/${post.slug}`
-  const image = { url: post.image, width: 1200, height: 675, alt: post.imageAlt }
+  const { seo } = post
+  const url = seo.canonical || `${SITE_URL}/blog/${post.slug}`
+  const social = seo.ogImage || post.image
+  const image = { url: social, width: 1200, height: 675, alt: post.imageAlt }
+  const title = seo.ogTitle || seo.title || post.title
+  const description = seo.ogDescription || seo.description || post.excerpt
 
   return {
-    title: `${post.title} | HINAI Tech`,
-    description: post.excerpt,
+    title: seo.title || `${post.title} | HINAI Tech`,
+    description: seo.description || post.excerpt,
     keywords: post.keywords,
-    authors: [{ name: AUTHOR }],
+    authors: [{ name: post.author.name }],
     alternates: { canonical: url },
+    ...(seo.robots ? { robots: seo.robots } : {}),
     openGraph: {
       type: "article",
-      title: post.title,
-      description: post.excerpt,
+      title,
+      description,
       url,
       siteName: "HINAI Tech",
       locale: "id_ID",
-      publishedTime: post.date,
-      modifiedTime: post.updated,
+      publishedTime: post.publishedIso,
+      modifiedTime: post.modifiedIso,
       images: [image],
     },
-    twitter: { card: "summary_large_image", title: post.title, description: post.excerpt, images: [post.image] },
+    twitter: { card: seo.twitterCard || "summary_large_image", title, description, images: [social] },
   }
 }
 
-export default function BlogArticlePage({ params }: Props) {
-  const post = getPublished(params.slug)
+export default async function BlogArticlePage({ params }: Props) {
+  const [post, settings] = await Promise.all([load(params.slug), blogSettings()])
   if (!post) notFound()
 
   const main = mainCategory(post.category)
-  const markdown = stripFrontmatter(fs.readFileSync(path.join(process.cwd(), "content/blog", `${post.slug}.md`), "utf8"))
-  const blocks = renderArticle(markdown, linkable)
-
-  // Artikel lain yang menyebut artikel ini, terbaru lebih dulu. Bertambah sendiri saat ada artikel baru.
-  const mentions = blogArticles.filter((item) => isPublished(item) && item.links.includes(post.slug) && !post.links.includes(item.slug)).slice(0, 4)
-
-  // Iklan diletakkan sebelum subjudul di sekitar tengah, tidak memotong paragraf.
-  const middle = blocks.findIndex((block, index) => index >= blocks.length / 2 && block.startsWith("<h2"))
-  const split = middle === -1 ? blocks.length : middle
-
   const url = `${SITE_URL}/blog/${post.slug}`
+  // Keterangan pemilik gambar hanya untuk gambar milik HINAI Tech, bukan gambar unggahan.
+  const own = [{ src: post.image, alt: post.imageAlt }, ...post.images].filter((item) => item.src.startsWith("/"))
   const schema = [
     {
       "@context": "https://schema.org",
-      "@type": "BlogPosting",
+      "@type": post.seo.schema || "BlogPosting",
       headline: post.title,
-      description: post.excerpt,
-      // Setiap gambar membawa keterangan pemilik dan lisensinya untuk Google Gambar.
-      image: [{ src: post.image, alt: post.imageAlt }, ...articleImages(markdown)].map(imageCredit),
+      description: post.seo.description || post.excerpt,
+      image: own.length ? own.map(imageCredit) : [post.image],
       articleSection: main.name,
       keywords: post.keywords.join(", "),
-      datePublished: post.date,
-      dateModified: post.updated,
+      datePublished: post.publishedIso,
+      dateModified: post.modifiedIso,
       inLanguage: "id",
-      author: { "@type": "Person", name: AUTHOR, url: `${SITE_URL}/about` },
+      author: { "@type": "Person", name: post.author.name, ...(post.author.url ? { url: new URL(post.author.url, SITE_URL).href } : {}) },
       publisher: { "@type": "Organization", name: "HINAI Tech", url: SITE_URL, logo: { "@type": "ImageObject", url: `${SITE_URL}/HINAI_Tech_Logo.png` } },
       mainEntityOfPage: url,
     },
@@ -113,56 +141,10 @@ export default function BlogArticlePage({ params }: Props) {
   ]
 
   return (
-    <article className="mx-auto max-w-3xl px-5 pb-16 pt-28 sm:px-6 sm:pt-32">
+    <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
-
-      <Link href="/blog" className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-primary">
-        <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden />
-        <span>Semua artikel</span>
-      </Link>
-
-      <header className="mt-6">
-        <div className="flex flex-wrap items-center gap-3 text-sm">
-          <Link href={`/blog/kategori/${main.slug}`} className="inline-flex rounded-full bg-primary/10 px-3 py-1 font-medium text-primary hover:bg-primary/20">
-            {main.name}
-          </Link>
-          {post.category !== main.name && <span className="text-muted-foreground">{post.category}</span>}
-        </div>
-        <h1 className="mt-4 text-balance text-3xl font-bold leading-tight text-foreground md:text-5xl md:leading-[1.15]">{post.title}</h1>
-        <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{post.excerpt}</p>
-        <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 border-y border-border py-4 text-sm text-muted-foreground">
-          <span data-no-translate className="font-medium text-foreground">{AUTHOR}</span>
-          <time dateTime={post.date}>{longDate(post.date)}</time>
-          <span>{`${post.readTime} menit`}</span>
-        </div>
-      </header>
-
-      <figure className="mt-8">
-        <img src={post.image} alt={post.imageAlt} width={1200} height={675} fetchPriority="high" className="h-auto w-full rounded-2xl" />
-        <figcaption className="mt-3 text-center text-sm text-muted-foreground">
-          <a href="/lisensi-gambar" className="underline-offset-4 hover:underline">Sumber gambar: HINAI Tech</a>
-        </figcaption>
-      </figure>
-
-      <div className="article-body mt-10" dangerouslySetInnerHTML={{ __html: blocks.slice(0, split).join("") }} />
-      {/* Artikel layanan berisi ajakan sendiri, jadi tanpa iklan di tengahnya. */}
-      {!post.service && <AdUnit className="my-10" />}
-      <div className="article-body mt-11" dangerouslySetInnerHTML={{ __html: blocks.slice(split).join("") }} />
-
-      {mentions.length > 0 && (
-        <nav aria-labelledby="artikel-terkait" className="mt-12 rounded-2xl border border-border p-6">
-          <h2 id="artikel-terkait" className="text-lg font-semibold text-foreground">Artikel terkait</h2>
-          <ul className="mt-4 space-y-3">
-            {mentions.map((item) => (
-              <li key={item.slug}>
-                <Link href={`/blog/${item.slug}`} className="font-medium text-primary underline-offset-4 hover:underline">{item.title}</Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )}
-
-      {post.service && <ServiceCta {...post.service} />}
-    </article>
+      <ArticleView post={post} settings={settings} />
+      {post.fromCms && <TrackView kind="article" slug={post.slug} />}
+    </>
   )
 }

@@ -1,6 +1,7 @@
 import { Hero } from "@/components/hero"
 import { Services } from "@/components/services"
 import { About } from "@/components/about"
+import { WebsiteChoice } from "@/components/website/two-ways"
 import { ClientLogos } from "@/components/client-logos"
 import { Portfolio } from "@/components/portfolio"
 import { Testimonials } from "@/components/testimonials"
@@ -28,6 +29,7 @@ export default function HomePage() {
         <main className="relative z-20">
           <Hero />
           <Services />
+          <WebsiteChoice />
           <BirdsAndClouds />
           <About />
         

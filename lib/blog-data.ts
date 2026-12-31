@@ -1,7 +1,3 @@
-
-import { blogArticles } from "@/data/blog-articles"
-import { isPublished } from "@/lib/blog-schedule"
-
 export type BlogPost = {
   title: string
   excerpt: string
@@ -10,6 +6,11 @@ export type BlogPost = {
   date: string
   readTime: number
   slug: string
+  /** Hanya ada pada artikel dari CMS. */
+  tags?: { name: string; slug: string }[]
+  author?: string
+  featured?: boolean
+  views?: number
 }
 
 export const blogPosts: BlogPost[] = [
@@ -144,9 +145,4 @@ export const blogPosts: BlogPost[] = [
   },
 ]
 
-// Semua artikel yang sudah waktunya terbit, dari tanggal terbaru.
-export const publishedPosts = (): BlogPost[] =>
-  [...blogArticles, ...blogPosts]
-    .filter(isPublished)
-    .map(({ title, excerpt, image, category, date, readTime, slug }) => ({ title, excerpt, image, category, date, readTime, slug }))
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+// Daftar gabungan (CMS dan berkas) disusun oleh publishedPosts() di lib/cms/public.ts

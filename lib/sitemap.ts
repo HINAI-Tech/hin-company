@@ -5,7 +5,9 @@ import { blogArticles } from "@/data/blog-articles"
 import { products } from "@/data/products"
 import { articleImages, stripFrontmatter } from "@/lib/article-markdown"
 import { groupByCategory } from "@/lib/blog-categories"
-import { blogPosts, publishedPosts } from "@/lib/blog-data"
+import { blogPosts } from "@/lib/blog-data"
+import { cmsSitemapRows, hiddenSlugs, publishedPosts } from "@/lib/cms/public"
+import { templateList } from "@/lib/templates"
 import { isPublished } from "@/lib/blog-schedule"
 import { SITE_URL } from "@/lib/site"
 import { mainPages, servicePages } from "@/lib/site-pages"
@@ -23,13 +25,15 @@ const bodyImages = (slug: string) => {
   return fs.existsSync(file) ? articleImages(stripFrontmatter(fs.readFileSync(file, "utf8"))).map(({ src }) => src) : []
 }
 
-function postEntries(): Entry[] {
+async function postEntries(): Promise<Entry[]> {
+  const [database, hidden] = await Promise.all([cmsSitemapRows(), hiddenSlugs()])
   const listed = [
-    ...blogArticles.filter(isPublished).map((item) => ({ path: `/blog/${item.slug}`, lastmod: item.updated, images: [item.image, ...bodyImages(item.slug)] })),
-    ...blogPosts.map((item) => ({ path: `/blog/${item.slug}`, lastmod: item.date, images: [item.image] })),
+    ...database.map((item) => ({ path: `/blog/${item.slug}`, lastmod: item.updated, images: item.image ? [item.image] : [] })),
+    ...blogArticles.filter((item) => isPublished(item) && !hidden.has(item.slug)).map((item) => ({ path: `/blog/${item.slug}`, lastmod: item.updated, images: [item.image, ...bodyImages(item.slug)] })),
+    ...blogPosts.filter((item) => !hidden.has(item.slug)).map((item) => ({ path: `/blog/${item.slug}`, lastmod: item.date, images: [item.image] })),
   ]
 
-  const known = new Set(listed.map((item) => item.path))
+  const known = new Set([...listed.map((item) => item.path), ...Array.from(hidden, (slug) => `/blog/${slug}`)])
   const folder = path.join(process.cwd(), "app/blog")
   const unlisted = fs.existsSync(folder)
     ? fs
@@ -45,14 +49,14 @@ function postEntries(): Entry[] {
 const updatedOf = (slug: string, date: string) => blogArticles.find((item) => item.slug === slug)?.updated ?? date
 const newest = (entries: Entry[]) => entries.reduce((max, item) => ((item.lastmod ?? "") > max ? item.lastmod! : max), "")
 
-export function sitemapFiles() {
-  const posts = postEntries()
+export async function sitemapFiles() {
+  const [posts, published, templates] = await Promise.all([postEntries(), publishedPosts(), templateList()])
   const files = [
     { name: "post-sitemap.xml", label: "Artikel blog", entries: posts },
     {
       name: "category-sitemap.xml",
       label: "Kategori blog",
-      entries: groupByCategory(publishedPosts()).map((main): Entry => ({
+      entries: groupByCategory(published).map((main): Entry => ({
         path: `/blog/kategori/${main.slug}`,
         lastmod: main.posts.map((post) => updatedOf(post.slug, post.date)).sort().at(-1),
       })),
@@ -70,6 +74,11 @@ export function sitemapFiles() {
       label: "Produk",
       entries: products.map((item): Entry => ({ path: `/products/${item.slug}`, images: item.images })),
     },
+    {
+      name: "template-sitemap.xml",
+      label: "Template website",
+      entries: templates.map((item): Entry => ({ path: `/template/${item.slug}`, images: [item.shot_desktop, item.shot_mobile].filter(Boolean) })),
+    },
   ]
   return files.map((file) => ({ ...file, lastmod: newest(file.entries) }))
 }
@@ -80,16 +89,16 @@ const absolute = (src: string) => escapeXml(src.startsWith("http") ? src : encod
 const respond = (body: string) =>
   new Response(`<?xml version="1.0" encoding="UTF-8"?>\n${body}\n`, { headers: { "Content-Type": "application/xml; charset=utf-8" } })
 
-/** /sitemap.xml: daftar isi yang menunjuk ke empat file lainnya. */
-export function sitemapIndex() {
-  const items = sitemapFiles().map(
+/** /sitemap.xml: daftar isi yang menunjuk ke file lainnya. */
+export async function sitemapIndex() {
+  const items = (await sitemapFiles()).map(
     ({ name, lastmod }) => `  <sitemap>\n    <loc>${SITE_URL}/${name}</loc>${lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : ""}\n  </sitemap>`
   )
   return respond(`<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${items.join("\n")}\n</sitemapindex>`)
 }
 
-export function sitemapFile(name: string) {
-  const file = sitemapFiles().find((item) => item.name === name)
+export async function sitemapFile(name: string) {
+  const file = (await sitemapFiles()).find((item) => item.name === name)
   if (!file) return new Response("Not found", { status: 404 })
 
   const items = file.entries.map(({ path: url, lastmod, images = [] }) => {

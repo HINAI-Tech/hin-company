@@ -16,6 +16,9 @@ export const mainPages = [
 ]
 
 export const servicePages = [
+  { href: "/buat-website", label: "Buat Website" },
+  { href: "/buat-website/custom", label: "Custom Website" },
+  { href: "/pilih-template", label: "Pilih Template Website" },
   { href: "/services/web", label: "Pembuatan Website" },
   { href: "/services/landing-page", label: "Pembuatan Landing Page" },
   { href: "/services/applications", label: "Pembuatan Aplikasi" },

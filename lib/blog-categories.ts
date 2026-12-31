@@ -46,11 +46,17 @@ export const blogCategories: BlogCategory[] = [
 
 const OTHER: BlogCategory = { slug: "lainnya", name: "Lainnya", description: "Artikel lain dari HINAI Tech.", subs: [] }
 
-export const mainCategory = (sub: string): BlogCategory => blogCategories.find((item) => item.subs.includes(sub)) ?? OTHER
+const toSlug = (name: string) => name.toLowerCase().replace(/&/g, " ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
+
+/** Kategori yang dibuat lewat dashboard berdiri sendiri sebagai kategori utama. */
+export const mainCategory = (sub: string): BlogCategory =>
+  blogCategories.find((item) => item.subs.includes(sub) || item.name === sub) ??
+  (!sub || sub === OTHER.name ? OTHER : { slug: toSlug(sub), name: sub, description: "", subs: [sub] })
 
 /** Kategori utama yang punya artikel, lengkap dengan jumlah per subkategori. */
 export function groupByCategory<T extends { category: string }>(posts: T[]) {
-  return [...blogCategories, OTHER]
+  const custom = new Map(posts.map((post) => mainCategory(post.category)).filter((main) => main.slug !== OTHER.slug && !blogCategories.includes(main)).map((main) => [main.slug, main]))
+  return [...blogCategories, ...Array.from(custom.values()), OTHER]
     .map((main) => {
       const items = posts.filter((post) => mainCategory(post.category).slug === main.slug)
       const subs = Array.from(new Set([...main.subs, ...items.map((post) => post.category)]))

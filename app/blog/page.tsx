@@ -7,9 +7,11 @@ import { BlogFeatured } from "@/components/blog/blog-featured"
 import { BlogGrid } from "@/components/blog/blog-grid"
 import { BlogSidebar } from "@/components/blog/blog-sidebar"
 import { BlogPostsProvider } from "@/components/blog/blog-posts-provider"
-import { publishedPosts } from "@/lib/blog-data"
+import { BlogPages } from "@/components/blog/blog-pages"
+import { BlogPopular } from "@/components/blog/blog-popular"
+import { blogSettings, publishedPosts } from "@/lib/cms/public"
 
-export const revalidate = 1800
+export const revalidate = 300
 
 export const metadata: Metadata = {
   title: "Blog - HINAI Tech | PT Heroic Inovasi Nusantara",
@@ -31,10 +33,11 @@ export const metadata: Metadata = {
   },
 }
 
-export default function BlogPage() {
+export default async function BlogPage() {
+  const [posts, settings] = await Promise.all([publishedPosts(), blogSettings()])
   return (
     <LanguageProvider>
-      <BlogPostsProvider posts={publishedPosts()}>
+      <BlogPostsProvider posts={posts}>
       <div className="min-h-screen bg-background text-foreground">
 
         {/* NAVIGATION */}
@@ -63,6 +66,8 @@ export default function BlogPage() {
                 {/* BLOG GRID */}
                 <BlogGrid />
 
+                <BlogPages total={posts.length} perPage={settings.perPage} />
+
               </div>
 
               {/* SIDEBAR */}
@@ -71,6 +76,8 @@ export default function BlogPage() {
                 <div className="sticky top-24 space-y-8">
 
                   <BlogSidebar />
+
+                  {settings.showPopular && <BlogPopular posts={posts} />}
 
                 </div>
 

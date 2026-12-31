@@ -19,11 +19,16 @@ import { useLanguage } from "@/components/language-provider"
 export function BlogFeatured() {
 const { t } = useLanguage()
 
-const latest = useBlogPosts()[0]
+const posts = useBlogPosts()
+const latest = posts[0]
+
+// Artikel yang ditandai unggulan di dashboard tampil lebih dulu
+const chosen = posts.filter((post) => post.featured && post.slug !== latest?.slug).slice(0, 2)
 
 const featuredPosts = [
 // Artikel terbaru selalu tampil di depan
 { ...latest, href: `/blog/${latest.slug}` },
+...chosen.map((post) => ({ ...post, href: `/blog/${post.slug}` })),
 
 {
   title:
@@ -49,7 +54,7 @@ const featuredPosts = [
   href: "/blog/cara-website-muncul-di-halaman-pertama-google",
 },
 
-]
+].slice(0, 3)
 
 return ( <section className="py-20 bg-muted/30"> <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 

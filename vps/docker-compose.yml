@@ -1,0 +1,62 @@
+# Database situs hinaitech.com. Dipasang lewat pasang.sh
+name: hinaitech-data
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    command: ["postgres", "-c", "shared_buffers=64MB", "-c", "max_connections=30"]
+    environment:
+      POSTGRES_DB: hinaitech
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?jalankan pasang.sh}
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "hinaitech"]
+      interval: 5s
+      retries: 30
+
+  # Mengubah permintaan data menjadi SQL. Tidak terbuka ke luar.
+  api:
+    image: postgrest/postgrest:v12.2.3
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      PGRST_DB_URI: postgres://hin_gerbang:${API_PASSWORD}@db:5432/hinaitech
+      PGRST_DB_SCHEMAS: public
+      PGRST_DB_ANON_ROLE: cms_app
+      PGRST_DB_POOL: 8
+
+  gerbang:
+    build: ./gerbang
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      KEY: ${HIN_DATA_KEY}
+      REST_URL: http://api:3000
+      PGHOST: db
+      PGUSER: postgres
+      PGPASSWORD: ${DB_PASSWORD}
+      PGDATABASE: hinaitech
+      SIMPAN_BACKUP: ${SIMPAN_BACKUP:-14}
+    volumes:
+      - ./data:/data
+    # Hanya bisa dicapai dari VPS ini sendiri; HTTPS diurus Nginx atau Caddy.
+    ports:
+      - "127.0.0.1:${PORT:-8787}:8787"
+
+  # Hanya dinyalakan bila VPS belum punya web server.
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    profiles: ["caddy"]
+    command: caddy reverse-proxy --from ${DOMAIN} --to gerbang:8787
+    ports: ["80:80", "443:443"]
+    volumes:
+      - caddy:/data
+
+volumes:
+  db:
+  caddy:

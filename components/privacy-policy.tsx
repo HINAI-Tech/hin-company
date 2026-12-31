@@ -42,7 +42,7 @@ const SECTIONS: { title: Text3; body: Text3[] }[] = [
   {
     title: t("Pihak yang membantu kami", "Services that help us", "الجهات التي تساعدنا"),
     body: [
-      t("Data formulir diproses melalui penyedia layanan kami, yaitu Supabase untuk penyimpanan dan Resend untuk pengiriman email. Mereka memprosesnya untuk menjalankan layanan tersebut, dan servernya bisa berada di luar Indonesia.", "Form data is processed through our service providers: Supabase for storage and Resend for email delivery. They process it to run those services, and their servers may be outside Indonesia.", "تُعالج بيانات النماذج عبر مزودي خدماتنا: Supabase للتخزين وResend لإرسال البريد. يعالجونها لتشغيل تلك الخدمات، وقد تقع خوادمهم خارج إندونيسيا."),
+      t("Data formulir diproses di server basis data yang kami kelola sendiri dan melalui Resend untuk pengiriman email. Resend memprosesnya untuk menjalankan layanan tersebut, dan servernya bisa berada di luar Indonesia.", "Form data is processed on a database server we manage ourselves and through Resend for email delivery. Resend processes it to run that service, and its servers may be outside Indonesia.", "تُعالج بيانات النماذج على خادم قاعدة بيانات نديره بأنفسنا وعبر Resend لإرسال البريد. تعالجها Resend لتشغيل تلك الخدمة، وقد تقع خوادمها خارج إندونيسيا."),
       t("Kami juga dapat memberikan data bila diwajibkan oleh hukum.", "We may also disclose data when required by law.", "قد نفصح أيضًا عن البيانات إذا ألزمنا القانون بذلك."),
     ],
   },

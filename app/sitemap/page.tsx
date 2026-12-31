@@ -3,11 +3,11 @@ import Link from "next/link"
 
 import { products } from "@/data/products"
 import { groupByCategory } from "@/lib/blog-categories"
-import { publishedPosts } from "@/lib/blog-data"
+import { publishedPosts } from "@/lib/cms/public"
 import { mainPages, servicePages } from "@/lib/site-pages"
 import { sitemapFiles } from "@/lib/sitemap"
 
-export const revalidate = 1800
+export const revalidate = 300
 
 export const metadata: Metadata = {
   title: "Sitemap | HINAI Tech",
@@ -21,9 +21,9 @@ const link = "text-primary underline-offset-4 hover:underline"
 const head = "py-3 pe-4 text-start font-medium text-muted-foreground"
 const cell = "border-t border-border py-3 pe-4 align-top"
 
-export default function SitemapPage() {
-  const files = sitemapFiles()
-  const categories = groupByCategory(publishedPosts())
+export default async function SitemapPage() {
+  const files = await sitemapFiles()
+  const categories = groupByCategory(await publishedPosts())
   const columns = [
     { title: "Layanan", links: servicePages },
     { title: "Produk", links: products.map((item) => ({ href: `/products/${item.slug}`, label: item.name })) },

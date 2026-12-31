@@ -4,25 +4,29 @@ import { notFound } from "next/navigation"
 import { ArrowLeft } from "lucide-react"
 
 import { groupByCategory } from "@/lib/blog-categories"
-import { publishedPosts } from "@/lib/blog-data"
+import { cmsCategories, publishedPosts } from "@/lib/cms/public"
 
 type Props = { params: { slug: string } }
 
-const publishedCategories = () => groupByCategory(publishedPosts())
+const publishedCategories = async () => {
+  const [posts, custom] = await Promise.all([publishedPosts(), cmsCategories()])
+  return groupByCategory(posts).map((main) => ({ ...main, description: main.description || custom.find((item) => item.name === main.name)?.description || `Artikel ${main.name} dari HINAI Tech.` }))
+}
 
-export const revalidate = 1800
+export const revalidate = 300
 
-export const dynamicParams = false
+// Kategori baru dari dashboard langsung punya halaman; alamat asing dijawab 404 oleh middleware.ts
+export const dynamicParams = true
 
-export const generateStaticParams = () => publishedCategories().map(({ slug }) => ({ slug }))
+export const generateStaticParams = async () => (await publishedCategories()).map(({ slug }) => ({ slug }))
 
-export function generateMetadata({ params }: Props): Metadata {
-  const main = publishedCategories().find((item) => item.slug === params.slug)
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const main = (await publishedCategories()).find((item) => item.slug === params.slug)
   return main ? { title: `Artikel ${main.name} | HINAI Tech`, description: main.description } : {}
 }
 
-export default function BlogCategoryPage({ params }: Props) {
-  const categories = publishedCategories()
+export default async function BlogCategoryPage({ params }: Props) {
+  const categories = await publishedCategories()
   const main = categories.find((item) => item.slug === params.slug)
   if (!main) notFound()
 

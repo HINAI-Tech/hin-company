@@ -189,6 +189,14 @@ function NavigationBar() {
       icon: FaTools,
       submenu: [
         {
+          href: "/buat-website",
+          label: "Buat Website",
+        },
+        {
+          href: "/pilih-template",
+          label: "Pilih Template",
+        },
+        {
           href: "/services/web",
           label: t("services.web"),
         },

@@ -20,8 +20,13 @@ const nextConfig = {
     outputFileTracingIncludes: {
       "/blog/[slug]": ["./content/blog/*.md"],
       "/sitemap": ["./content/blog/*.md"],
+      "/api/admin/**": ["./content/blog/*.md"],
       "/*sitemap.xml": ["./content/blog/*.md"],
     },
+  },
+  // Halaman contoh template dibuka di bingkai terkurung, jadi hurufnya perlu izin lintas asal.
+  async headers() {
+    return [{ source: "/templates/fonts/:file*", headers: [{ key: "Access-Control-Allow-Origin", value: "*" }, { key: "Cache-Control", value: "public, max-age=31536000, immutable" }] }]
   },
   // Produk yang berganti nama: alamat lama tetap sampai ke halaman baru.
   async redirects() {

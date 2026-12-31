@@ -1,36 +1,12 @@
 // src/app/api/project-brief/route.ts
 
 import { NextResponse } from "next/server"
-import { createClient } from "@supabase/supabase-js"
+
+import { allow } from "@/lib/cms/auth"
+import { db, putFile } from "@/lib/cms/db"
 
 export const runtime = "nodejs"
 export const dynamic = "force-dynamic"
-
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
-const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY
-
-if (!supabaseUrl) {
-  throw new Error(
-    "NEXT_PUBLIC_SUPABASE_URL belum diatur"
-  )
-}
-
-if (!serviceRoleKey) {
-  throw new Error(
-    "SUPABASE_SERVICE_ROLE_KEY belum diatur"
-  )
-}
-
-const supabase = createClient(
-  supabaseUrl,
-  serviceRoleKey,
-  {
-    auth: {
-      persistSession: false,
-      autoRefreshToken: false,
-    },
-  }
-)
 
 const ALLOWED_TYPES = [
   "image/png",
@@ -74,6 +50,10 @@ function getFolderName(type: string) {
 
 export async function POST(request: Request) {
   try {
+    if (!(await allow("brief", 10, 3600))) {
+      return NextResponse.json({ success: false, message: "Terlalu banyak kiriman. Coba lagi nanti." }, { status: 429 })
+    }
+
     const formData = await request.formData()
 
     const rawData = formData.get("data")
@@ -123,7 +103,7 @@ export async function POST(request: Request) {
       }
 
       const extension =
-        file.name.split(".").pop() || ""
+        (file.name.split(".").pop() || "").replace(/[^a-z0-9]/gi, "")
 
       const folder = getFolderName(file.type)
 
@@ -133,16 +113,11 @@ export async function POST(request: Request) {
 
       const arrayBuffer = await file.arrayBuffer()
 
-      const { error } = await supabase.storage
-        .from("project-assets")
-        .upload(filePath, arrayBuffer, {
-          contentType: file.type,
-          upsert: false,
-        })
-
-      if (error) {
+      try {
+        await putFile("project-assets", filePath, Buffer.from(arrayBuffer), file.type)
+      } catch (error) {
         console.error(
-          "SUPABASE STORAGE ERROR:",
+          "PROJECT BRIEF FILE ERROR:",
           error
         )
 
@@ -167,7 +142,7 @@ export async function POST(request: Request) {
       serviceType: payload.serviceType,
     }
 
-    const { data, error } = await supabase
+    const { data, error } = await db()
       .from("project_briefs")
       .insert({
         service_type: payload.serviceType,
@@ -235,7 +210,7 @@ export async function POST(request: Request) {
 
     if (error) {
       console.error(
-        "SUPABASE DATABASE ERROR:",
+        "PROJECT BRIEF DATABASE ERROR:",
         error
       )
 
