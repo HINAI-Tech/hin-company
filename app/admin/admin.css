@@ -127,3 +127,14 @@ body:has(.adm) [data-sonner-toaster] { top: auto !important; bottom: 100px !impo
 .adm-bell .list > a span, .adm-bell .list > a small { color: var(--mute); font-size: 13.5px; overflow-wrap: anywhere; }
 .adm-bell .list .adm-btn { width: auto; min-height: 32px; color: var(--ink); justify-content: center; }
 @media (max-width: 1000px) { .adm-site { grid-template-columns: 1fr; } .adm-site > aside { max-height: none; order: 2; } .adm-site > .view { position: static; } .adm-bell .list { left: 4vw; } }
+/* Panduan harga */
+.adm-advice { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.adm-advice > div { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: grid; gap: 3px; justify-items: start; align-content: start; background: #fff; }
+.adm-advice > .on { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+.adm-advice span, .adm-advice small { color: var(--mute); font-size: 13.5px; }
+.adm-advice strong { font-size: 20px; font-variant-numeric: tabular-nums; }
+.adm-advice .adm-btn { margin-top: 8px; }
+.adm-quote { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.adm-steps { display: grid; gap: 10px; padding-left: 20px; list-style: decimal; max-width: 78ch; }
+.adm-warn { background: #fdf3dc; border-radius: 8px; padding: 10px 12px; }
+details.adm-card > summary { cursor: pointer; }

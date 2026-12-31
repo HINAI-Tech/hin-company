@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { useState } from "react"
 import {
-  ArrowUpRight, BookOpen, CalendarDays, CircleCheck, Download, Globe2, GraduationCap, MessageCircle, ReceiptText, Send, UsersRound,
+  ArrowUpRight, BookOpen, CalendarDays, CircleCheck, Download, Globe2, GraduationCap, HeartHandshake, MessageCircle, ReceiptText, Send, UsersRound, WalletMinimal,
 } from "lucide-react"
 
 import { useLanguage } from "@/components/language-provider"
@@ -11,7 +11,7 @@ import { CAPTIONS, type Text3 } from "@/data/portfolio-showcase"
 import { getProduct, products, type Product } from "@/data/products"
 import type { ProductGuide } from "@/lib/product-guide"
 
-const ICONS = { pos: ReceiptText, drop: Send, schedule: CalendarDays, globe: Globe2, campus: GraduationCap, crm: UsersRound }
+const ICONS = { pos: ReceiptText, drop: Send, schedule: CalendarDays, globe: Globe2, campus: GraduationCap, crm: UsersRound, wedding: HeartHandshake, finance: WalletMinimal }
 
 const UI = {
   title: { id: "Produk HINAI Tech", en: "HINAI Tech products", ar: "منتجات HINAI Tech" },

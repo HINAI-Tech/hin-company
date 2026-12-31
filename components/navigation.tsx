@@ -17,6 +17,8 @@ import {
   ReceiptText,
   Send,
   UsersRound,
+  HeartHandshake,
+  WalletMinimal,
   ChevronDown,
   Home,
   User,
@@ -66,6 +68,8 @@ const PRODUCT_ICONS = {
   globe: Globe2,
   campus: GraduationCap,
   crm: UsersRound,
+  wedding: HeartHandshake,
+  finance: WalletMinimal,
 } as const
 
 const isExternal = (href: string) => href.startsWith("https://")
@@ -172,7 +176,7 @@ function NavigationBar() {
         },
         ...products.filter((product) => !product.beforeFooter).map((product) => ({
           href: `/products/${product.slug}`,
-          label: product.name,
+          label: product.navName ?? product.name,
           note: product.kind,
           icon: PRODUCT_ICONS[product.icon],
         })),

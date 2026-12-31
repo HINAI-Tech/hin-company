@@ -47,6 +47,24 @@ const article = (
 /** Ditampilkan paling awal: produk yang bisa langsung dicoba. */
 export const featuredWork: OwnWork[] = [
   {
+    id: 109,
+    title: "NIKAHIN Digital – Website Undangan Pernikahan",
+    category: "Website",
+    images: [P + "nikahin-beranda.webp", P + "nikahin-template.webp", P + "nikahin-tema.webp"],
+    client: HINAI,
+    year: "2026",
+    description:
+      "Aplikasi website untuk membuat undangan pernikahan sendiri: pilih tema, isi nama dan acara, pilih paket, lalu bagikan lewat WhatsApp.",
+    results: [
+      "Sudah online di nikah.hinaitech.com",
+      "548 tema dengan motif dari 39 budaya Nusantara",
+      "Setiap tema punya demo yang bisa dibuka tanpa akun",
+    ],
+    services: ["Web Application", "UI/UX Design", "Backend Development"],
+    features: ["weddingthemes", "livepreview", "search", "responsive"],
+    link: { href: "/products/nikahin-digital", kind: "product" },
+  },
+  {
     id: 101,
     title: "HINPOS – Aplikasi Kasir untuk Semua Jenis Usaha",
     category: "Application",

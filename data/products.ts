@@ -2,7 +2,7 @@ import type { Text3 } from "@/data/portfolio-showcase"
 
 /**
  * Produk HINAI Tech untuk /products dan /products/[slug].
- * Fakta diambil dari situs resmi tiap produk (24-28 Desember 2026).
+ * Fakta diambil dari situs resmi tiap produk (24 Desember 2026 sampai 1 Januari 2027).
  * Ubah harga atau versi di sini bila situs produknya berubah.
  */
 
@@ -11,9 +11,11 @@ const t = (id: string, en: string, ar: string): Text3 => ({ id, en, ar })
 export type Product = {
   slug: string
   name: string
+  /** Nama singkat di navbar; kosong berarti sama dengan name */
+  navName?: string
   url: string
   host: string
-  icon: "pos" | "drop" | "schedule" | "globe" | "campus" | "crm"
+  icon: "pos" | "drop" | "schedule" | "globe" | "campus" | "crm" | "wedding" | "finance"
   /** Warna latar panel produk */
   tone: string
   kind: Text3
@@ -105,6 +107,57 @@ export const products: Product[] = [
       { title: t("Data tetap milik Anda", "Your data stays yours", "بياناتك تبقى ملكك"), body: t("Impor dari Excel, lalu backup dan ekspor kapan saja di semua paket.", "Import from Excel, then back up and export anytime on every plan.", "استورد من Excel، ثم انسخ احتياطيًا وصدّر في أي وقت ضمن كل الباقات.") },
     ],
     images: [IMG + "hinos-dasbor.webp", IMG + "hinos-pipeline.webp", IMG + "hinos-pelanggan.webp"],
+  },
+  {
+    slug: "nikahin-digital",
+    name: "NIKAHIN Digital",
+    navName: "NIKAHIN",
+    url: "https://nikah.hinaitech.com/",
+    host: "nikah.hinaitech.com",
+    icon: "wedding",
+    tone: "from-[#5c2747] to-[#1d2551]",
+    kind: t("Undangan pernikahan digital", "Digital wedding invitations", "دعوات زفاف رقمية"),
+    headline: t("Undangan pernikahan yang terasa seperti kalian.", "A wedding invitation that feels like the two of you.", "دعوة زفاف تشبهكما."),
+    summary: t(
+      "Pilih tema, isi nama dan acara, lalu kirim lewat WhatsApp. Tersedia 548 tema, termasuk motif dari 39 budaya Nusantara, dan semuanya bisa dilihat demonya sebelum membayar.",
+      "Pick a theme, fill in the names and events, then send it on WhatsApp. There are 548 themes, including motifs from 39 Indonesian cultures, and every one has a demo to view before you pay.",
+      "اختر تصميمًا واكتب الأسماء والمناسبات ثم أرسله عبر واتساب. يتوفر 548 تصميمًا، منها زخارف من 39 ثقافة إندونيسية، ويمكن معاينتها كلها قبل الدفع."
+    ),
+    price: t("Gratis. Paket berbayar mulai Rp49.000 per undangan", "Free. Paid plans from Rp49,000 per invitation", "مجاني. الباقات المدفوعة من Rp49.000 لكل دعوة"),
+    platforms: t("Browser di HP, tablet, dan komputer. Tamu tidak perlu membuat akun.", "Any browser on phone, tablet, or computer. Guests do not need an account.", "المتصفح على الهاتف والجهاز اللوحي والحاسوب. لا يحتاج الضيوف إلى حساب."),
+    forWhom: t("Calon pengantin, keluarga, dan wedding organizer.", "Couples, families, and wedding organizers.", "العرسان والعائلات ومنظمو حفلات الزفاف."),
+    points: [
+      { title: t("Tema yang benar-benar berbeda", "Themes that truly differ", "تصاميم مختلفة فعلًا"), body: t("Dari minimalis dan Islami sampai adat Jawa, Lampung, dan Minangkabau.", "From minimalist and Islamic to Javanese, Lampung, and Minangkabau traditions.", "من البسيطة والإسلامية إلى تقاليد جاوة ولامبونغ ومينانغكاباو.") },
+      { title: t("Nama tamu di setiap undangan", "A name on every invitation", "اسم الضيف على كل دعوة"), body: t("Setiap tamu mendapat tautan sendiri, jumlahnya mengikuti paket.", "Each guest gets a personal link, with the number depending on your plan.", "يحصل كل ضيف على رابط خاص، ويختلف العدد حسب الباقة.") },
+      { title: t("Kehadiran tercatat", "Attendance, recorded", "تسجيل الحضور"), body: t("RSVP, ucapan, dan rekening hadiah tersedia mulai paket Premium.", "RSVP, wishes, and gift accounts are available from the Premium plan.", "تأكيد الحضور والتهاني وحساب الهدايا متاحة من باقة Premium.") },
+      { title: t("Buku tamu di lokasi acara", "Guest book at the venue", "سجل الضيوف في مكان الحفل"), body: t("Daftar tamu diisi dari HP lewat kontak, Excel, atau tempel nama.", "Fill the guest list from a phone using contacts, Excel, or pasted names.", "املأ قائمة الضيوف من الهاتف عبر جهات الاتصال أو Excel أو لصق الأسماء.") },
+    ],
+    images: [IMG + "nikahin-beranda.webp", IMG + "nikahin-template.webp", IMG + "nikahin-tema.webp"],
+  },
+  {
+    slug: "catathin",
+    name: "CATATHIN",
+    url: "https://catat.hinaitech.com/",
+    host: "catat.hinaitech.com",
+    icon: "finance",
+    tone: "from-[#065f46] to-[#0b2a4a]",
+    kind: t("Aplikasi pencatat keuangan", "Money tracking app", "تطبيق لتسجيل الأموال"),
+    headline: t("Uang masuk dan keluar tercatat, laporannya langsung jadi.", "Money in and out recorded, with the report ready.", "سجّل الدخل والمصروف، والتقرير جاهز فورًا."),
+    summary: t(
+      "CATATHIN mencatat pemasukan, pengeluaran, utang, dan piutang untuk pribadi maupun usaha. Tetap bisa dipakai saat offline, lalu data disamakan di web dan Android ketika tersambung.",
+      "CATATHIN records income, expenses, debts, and receivables for personal or business use. It works offline, then syncs between web and Android once you are connected.",
+      "يسجل CATATHIN الدخل والمصروفات والديون والمستحقات للأفراد والأعمال. يعمل دون اتصال، ثم يزامن البيانات بين الويب وAndroid عند توفر الإنترنت."
+    ),
+    price: t("Gratis. Paket berbayar mulai Rp5.000 per bulan", "Free. Paid plans from Rp5,000 per month", "مجاني. الباقات المدفوعة من Rp5.000 شهريًا"),
+    platforms: t("Browser dan aplikasi Android.", "Web browser and Android app.", "المتصفح وتطبيق Android."),
+    forWhom: t("Pribadi, freelancer, toko, UMKM, dan bendahara organisasi.", "Individuals, freelancers, shops, small businesses, and club treasurers.", "الأفراد والمستقلون والمتاجر والمشاريع الصغيرة وأمناء الصناديق."),
+    points: [
+      { title: t("Catat dalam hitungan detik", "Record in seconds", "سجّل في ثوانٍ"), body: t("Nominal, kategori, dan metode bayar cukup di satu layar.", "Amount, category, and payment method on one screen.", "المبلغ والفئة وطريقة الدفع في شاشة واحدة.") },
+      { title: t("Laporan siap diunduh", "Reports ready to download", "تقارير جاهزة للتنزيل"), body: t("Lihat arus kas per bulan, lalu simpan sebagai PDF.", "See monthly cash flow, then save it as a PDF.", "اطّلع على التدفق النقدي الشهري ثم احفظه بصيغة PDF.") },
+      { title: t("Tetap jalan saat offline", "Works offline", "يعمل دون اتصال"), body: t("Data tersimpan di perangkat dan bisa dicadangkan kapan saja.", "Data stays on your device and can be backed up anytime.", "تُحفظ البيانات على جهازك ويمكن نسخها احتياطيًا في أي وقت.") },
+      { title: t("Bisa dipakai bersama tim", "Share it with your team", "شاركه مع فريقك"), body: t("Paket UMKM memuat 5 bisnis dan 5 anggota tim.", "The UMKM plan includes 5 businesses and 5 team members.", "تشمل باقة UMKM خمسة أنشطة وخمسة أعضاء.") },
+    ],
+    images: [IMG + "catathin-beranda.webp", IMG + "catathin-transaksi.webp", IMG + "catathin-laporan.webp"],
   },
   {
     slug: "jadwal-pintarku",

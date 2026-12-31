@@ -113,4 +113,7 @@ export function refreshPublic() {
   revalidateTag("cms")
   revalidatePath("/blog", "layout")
   revalidatePath("/sitemap")
+  // Halaman ini mungkin dibangun saat database belum terjangkau, jadi tidak cukup mengandalkan tag.
+  for (const path of ["/pilih-template", "/pesan-website", "/buat-website"]) revalidatePath(path)
+  revalidatePath("/template/[slug]", "page")
 }

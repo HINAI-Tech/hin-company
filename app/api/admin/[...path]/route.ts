@@ -14,6 +14,7 @@ import { refreshPublic } from "@/lib/cms/public"
 import { RESOURCES } from "@/lib/cms/resources"
 import { notesApi, sitesApi } from "@/lib/cms/sites"
 import { readImageType } from "@/lib/cms/upload"
+import { advise, pack } from "@/lib/pricing"
 import { sitemapFiles } from "@/lib/sitemap"
 
 export const dynamic = "force-dynamic"
@@ -230,6 +231,17 @@ async function handle(request: Request, path: string[], me: Me): Promise<unknown
     }
   }
 
+  if (area === "template" && id === "harga" && method === "POST") {
+    need(me, "admin", "editor")
+    // Hanya template tanpa harga; harga yang sudah ditetapkan admin tidak disentuh.
+    const rows = ((await take<{ id: string; slug: string; category: string; description: string; features: string[]; price: number | null }[]>(db().from("web_templates").select("id,slug,category,description,features,price").limit(2000))) ?? []).filter((item) => item.price == null)
+    const groups = new Map<number, string[]>()
+    for (const row of rows) { const { price } = pack(advise(row).hemat); groups.set(price, [...(groups.get(price) ?? []), row.id]) }
+    for (const [price, ids] of Array.from(groups)) for (let i = 0; i < ids.length; i += 50) await take(db().from("web_templates").update({ price, updated_at: new Date().toISOString() }).in("id", ids.slice(i, i + 50)))
+    await audit(me, "mengisi", "harga template dari pricelist", undefined, `${rows.length} template`)
+    refreshPublic()
+    return { count: rows.length }
+  }
   if (area === "template" && id === "bawaan" && method === "POST") {
     need(me, "admin", "editor")
     // Harga, status aktif, dan jumlah kunjungan yang sudah ada tidak ikut tertimpa.

@@ -4,9 +4,11 @@ import { useState } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 
+import { AdviceView, RequestAdvice } from "@/components/admin/pricing"
 import { MediaPicker } from "@/components/admin/media"
 import { act, api, Head, Modal, Pill, slugify, State, useApi, when } from "@/components/admin/ui"
 import type { WebTemplate } from "@/data/web-templates"
+import { advise, pack, rp } from "@/lib/pricing"
 
 type Template = WebTemplate & { id: string; active: boolean; views: number; picks: number }
 
@@ -18,12 +20,13 @@ export function TemplatesPage({ canWrite }: { canWrite: boolean }) {
     <>
       <Head title="Template website" sub="Dilihat dan dipilih dihitung dari kunjungan dan permintaan yang benar-benar masuk.">
         {canWrite && <button className="adm-btn" onClick={() => act(() => api("template/bawaan", "POST"), "200 template bawaan sudah yang terbaru.").then(load)}>Perbarui template bawaan</button>}
+        {canWrite && !!data?.length && <button className="adm-btn" onClick={async () => { if (window.confirm(`Isi harga ${data.filter((item) => item.price == null).length} template yang masih kosong dengan harga paket hemat dari pricelist? Harga langsung tampil di katalog sebagai "Mulai Rp...". Harga yang sudah Anda isi tidak berubah.`)) await act(() => api("template/harga", "POST"), "Harga template sudah diisi.").then(load) }}>Isi harga dari pricelist</button>}
         {canWrite && <Link className="adm-btn go" href="/admin/template/baru">Tambah template</Link>}
       </Head>
       <label className="adm-row" style={{ marginBottom: 14 }}><span>Urutkan</span><select style={{ width: 200 }} value={order} onChange={(event) => setOrder(event.target.value as typeof order)}><option value="sort">Urutan tampil</option><option value="views">Paling banyak dilihat</option><option value="picks">Paling banyak dipilih</option></select></label>
       <State error={error} loading={!data} empty={data?.length === 0 && <>Tabel template masih kosong. Situs menampilkan template bawaan sampai kamu memuatnya ke sini.</>}>
-        <div className="adm-scroll"><table className="adm-table"><thead><tr><th /><th>Template</th><th>Kategori</th><th>Harga</th><th>Status</th><th className="num">Dilihat</th><th className="num">Dipilih</th><th /></tr></thead>
-          <tbody>{list?.map((item) => <tr key={item.id}><td style={{ width: 110 }}>{item.thumbnail && <img loading="lazy" src={item.thumbnail} alt="" width={96} style={{ borderRadius: 6 }} />}</td><td><b>{item.name}</b><br /><span className="adm-sub" style={{ fontSize: 13 }}>/template/{item.slug}</span></td><td>{item.category}</td><td style={{ whiteSpace: "nowrap" }}>{item.price == null ? item.price_label : `Rp${item.price.toLocaleString("id-ID")}`}</td><td><Pill value={item.active ? "on" : ""} label={item.active ? "Aktif" : "Nonaktif"} /></td><td className="num">{item.views}</td><td className="num">{item.picks}</td>
+        <div className="adm-scroll"><table className="adm-table"><thead><tr><th /><th>Template</th><th>Kategori</th><th>Harga</th><th>Disarankan</th><th>Status</th><th className="num">Dilihat</th><th className="num">Dipilih</th><th /></tr></thead>
+          <tbody>{list?.map((item) => <tr key={item.id}><td style={{ width: 110 }}>{item.thumbnail && <img loading="lazy" src={item.thumbnail} alt="" width={96} style={{ borderRadius: 6 }} />}</td><td><b>{item.name}</b><br /><span className="adm-sub" style={{ fontSize: 13 }}>/template/{item.slug}</span></td><td>{item.category}</td><td style={{ whiteSpace: "nowrap" }}>{item.price == null ? item.price_label : `Rp${item.price.toLocaleString("id-ID")}`}</td><td>{pack(advise(item).saran).name}<br /><span className="adm-sub" style={{ fontSize: 13 }}>{rp(pack(advise(item).saran).price)}</span></td><td><Pill value={item.active ? "on" : ""} label={item.active ? "Aktif" : "Nonaktif"} /></td><td className="num">{item.views}</td><td className="num">{item.picks}</td>
             <td><div className="adm-row" style={{ flexWrap: "nowrap", justifyContent: "flex-end" }}>{canWrite && <Link className="adm-btn sm go" href={`/admin/situs?baru&template=${item.slug}`}>Buat website</Link>}{canWrite && <Link className="adm-btn sm" href={`/admin/template/${item.id}`}>Ubah</Link>}{canWrite && <button className="adm-btn sm bad" onClick={async () => { if (window.confirm(`Hapus template "${item.name}"?`) && (await act(() => api(`template/${item.id}?nama=${encodeURIComponent(item.name)}`, "DELETE"), "Template dihapus."))) await load() }}>Hapus</button>}</div></td></tr>)}</tbody></table></div>
       </State>
     </>
@@ -70,7 +73,8 @@ function TemplateForm({ id, start }: { id: string; start: Omit<Template, "id" | 
           <label className="adm-field"><span>Struktur halaman</span><textarea rows={6} value={item.pages} onChange={(event) => set({ pages: event.target.value })} /><small>Satu bagian per baris.</small></label>
         </section>
         <section className="adm-card adm-grid">
-          <label className="adm-field"><span>Harga (rupiah)</span><input inputMode="numeric" value={item.price} onChange={(event) => set({ price: event.target.value })} /><small>Kosongkan bila belum ditetapkan.</small></label>
+          <label className="adm-field"><span>Harga (rupiah)</span><input inputMode="numeric" value={item.price} onChange={(event) => set({ price: event.target.value })} /><small>Tampil di katalog sebagai harga mulai. Kosongkan bila belum ditetapkan.</small></label>
+          {item.category && <div className="adm-field"><span>Rekomendasi dari pricelist</span><AdviceView advice={advise({ slug: item.slug, category: item.category, description: item.description, features: lines(item.features) })} onPick={(id) => set({ price: String(pack(id).price) })} /></div>}
           {text("price_label", "Label saat harga kosong")}
           {text("preview_url", "Alamat pratinjau", "Halaman contoh yang ditampilkan di dalam bingkai pratinjau.")}
           {shot("thumbnail", "Thumbnail")}{shot("shot_desktop", "Screenshot desktop")}{shot("shot_mobile", "Screenshot HP")}
@@ -116,6 +120,7 @@ export function RequestsPage() {
             {Object.entries(LABELS).map(([key, label]) => { const value = open.data[key]; const text = Array.isArray(value) ? value.join(", ") : String(value ?? ""); return text && <tr key={key}><td>{label}</td><td style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{text}</td></tr> })}
             {open.files.map((file, i) => <tr key={file.name}><td>Berkas</td><td><button className="adm-btn sm" onClick={() => act(async () => { const { url } = await api<{ url: string }>(`permintaan/${open.id}/berkas?n=${i}`); window.open(url, "_blank", "noopener") }, "Berkas dibuka.")}>{file.name}</button></td></tr>)}
           </tbody></table>
+          <RequestAdvice key={open.id} data={open.data} slug={open.kind === "template" ? open.template_slug : ""} name={open.name} business={open.business} whatsapp={open.whatsapp} />
           <form className="adm-grid" onSubmit={async (event) => { event.preventDefault(); if (await act(() => api(`permintaan/${open.id}`, "PUT", { consult_status: open.consult_status, quote_status: open.quote_status, work_status: open.work_status, notes: open.notes }), "Status disimpan.")) { setOpen(null); await load() } }}>
             <div className="adm-grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))" }}>{FLOWS.map(([key, label, options]) => <label key={key} className="adm-field"><span>{label}</span><select value={open[key]} onChange={(event) => setOpen({ ...open, [key]: event.target.value })}>{options.map((option) => <option key={option}>{option}</option>)}</select></label>)}</div>
             <label className="adm-field"><span>Catatan tim</span><textarea value={open.notes} onChange={(event) => setOpen({ ...open, notes: event.target.value })} /></label>

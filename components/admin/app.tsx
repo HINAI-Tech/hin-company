@@ -9,6 +9,7 @@ import { toast } from "sonner"
 import { MediaPage } from "@/components/admin/media"
 import { BackupPage, BriefPage } from "@/components/admin/system"
 import { AccountPage, Bell, SitePage, SitesPage } from "@/components/admin/sites"
+import { PricingPage } from "@/components/admin/pricing"
 import { RequestsPage, TemplateEditor, TemplatesPage } from "@/components/admin/website"
 import { act, api, Crud, Head, Input, Pill, State, useApi, when, type Field, type Me } from "@/components/admin/ui"
 import { analyzeSeo } from "@/lib/seo-analyzer"
@@ -28,7 +29,7 @@ type Overview = {
 
 const MENU: { title: string; items: [string, string, Me["role"][]?, string?][] }[] = [
   { title: "Blog", items: [["blog", "Overview"], ["blog/artikel", "Semua artikel"], ["blog/artikel?status=draft", "Draft", undefined, "draft"], ["blog/artikel?status=pending", "Menunggu review", undefined, "pending"], ["blog/artikel?status=scheduled", "Terjadwal", undefined, "scheduled"], ["blog/artikel?status=published", "Terbit", undefined, "published"], ["blog/artikel?status=archived", "Arsip", undefined, "archived"], ["blog/kategori", "Kategori"], ["blog/tag", "Tag"], ["blog/media", "Media Library"], ["blog/seo", "SEO"], ["blog/penulis", "Penulis"], ["blog/redirect", "Redirect", ["admin"]], ["blog/sitemap", "Sitemap"], ["blog/pengaturan", "Pengaturan blog", ["admin"]]] },
-  { title: "Pembuatan website", items: [["situs", "Website klien", ["admin", "editor"]], ["permintaan", "Permintaan klien", ["admin", "editor"]], ["brief", "Brief proyek", ["admin", "editor"]], ["template", "Template"], ["template/kategori", "Kategori template"]] },
+  { title: "Pembuatan website", items: [["situs", "Website klien", ["admin", "editor"]], ["permintaan", "Permintaan klien", ["admin", "editor"]], ["brief", "Brief proyek", ["admin", "editor"]], ["template", "Template"], ["harga", "Panduan harga", ["admin", "editor"]], ["template/kategori", "Kategori template"]] },
   { title: "Sistem", items: [["pengguna", "Pengguna dan peran", ["admin"]], ["cadangan", "Database dan backup", ["admin"]], ["aktivitas", "Log aktivitas", ["admin"]], ["akun", "Akun saya"]] },
 ]
 const CLIENT_MENU: typeof MENU = [{ title: "Website", items: [["situs", "Website saya"], ["akun", "Akun saya"]] }]
@@ -99,6 +100,7 @@ function Screen({ me, path, query, write }: { me: Me; path: string[]; query: str
     if (page === "redirect") return <Crud path="redirect" title="Redirect" sub="Dibuat otomatis saat slug artikel terbit diubah atau artikel dihapus. Perubahan berlaku paling lambat 30 detik." noun="Redirect" blank={{ source: "", target: "", code: 301 }} fields={[{ key: "source", label: "Alamat lama", help: "Diawali garis miring, misalnya /promo-lama" }, { key: "target", label: "Tujuan", help: "Kosongkan untuk kode 410." }, { key: "code", label: "Jenis", type: "select", options: [["301", "301 pindah permanen"], ["302", "302 sementara"], ["410", "410 dihapus"]] }]} columns={[["Alamat lama", (item) => String(item.source)], ["Tujuan", (item) => String(item.target || "-")], ["Kode", (item) => String(item.code)]]} />
   }
   if (area === "permintaan") return <RequestsPage />
+  if (area === "harga" && editor) return <PricingPage />
   if (area === "template") {
     if (page === "kategori") return <Crud path="template-kategori" title="Kategori template" noun="Kategori template" canWrite={editor} blank={{ name: "", slug: "", sort: 50 }} fields={[{ key: "name", label: "Nama" }, { key: "slug", label: "Slug", from: "name" }, { key: "sort", label: "Urutan", type: "number" }]} columns={[["Nama", (item) => <b>{String(item.name)}</b>], ["Slug", (item) => String(item.slug)], ["Urutan", (item) => String(item.sort)]]} />
     return page ? <TemplateEditor key={page} id={page} canWrite={editor} /> : <TemplatesPage canWrite={editor} />

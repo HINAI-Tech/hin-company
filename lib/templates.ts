@@ -37,4 +37,4 @@ export const templateCategories = cache(async (): Promise<{ name: string; slug: 
 })
 
 export const priceText = (item: Pick<WebTemplate, "price" | "price_label">) =>
-  item.price == null ? item.price_label || "Konsultasi Penawaran" : `Rp${item.price.toLocaleString("id-ID")}`
+  item.price == null ? item.price_label || "Konsultasi Penawaran" : `Mulai Rp${item.price.toLocaleString("id-ID")}`

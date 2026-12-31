@@ -24,7 +24,7 @@ export function LiveShot({ url, image, name, width = 1360, ratio = 0.66, frame =
   const src = url.startsWith("/contoh/") ? `${url}?kartu${frame ? "&rangka" : ""}` : url
   return (
     <span ref={box} className="ls" style={{ aspectRatio: `1 / ${ratio}` }}>
-      {near && scale > 0 && <iframe title={`Tampilan template ${name}`} src={src} sandbox="allow-scripts" loading="lazy" tabIndex={-1} aria-hidden onLoad={() => setReady(true)} style={{ width, height: width * ratio, transform: `scale(${scale})`, opacity: ready ? 1 : 0 }} />}
+      {near && scale > 0 && <iframe title={`Tampilan template ${name}`} src={src} scrolling="no" sandbox="allow-scripts" loading="lazy" tabIndex={-1} aria-hidden onLoad={() => setReady(true)} style={{ width, height: width * ratio, transform: `scale(${scale})`, opacity: ready ? 1 : 0 }} />}
     </span>
   )
 }
