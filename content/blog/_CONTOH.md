@@ -33,5 +33,8 @@ Paragraf biasa. Pakai **tebal**, *miring*, dan [tautan](/contact).
 Gambar sampul: simpan di public/blog-img/ dengan nama yang sama seperti file ini,
 misalnya cara-membuat-logo.webp, ukuran 1200 x 675.
 
+Terbit terjadwal: isi "date" dengan tanggal yang akan datang. Artikel muncul sendiri mulai
+pukul 00.00 WIB pada tanggal itu (paling lambat sekitar 30 menit), tanpa push lagi.
+
 Pilihan category ada di lib/blog-categories.ts.
 Tambahkan baris "draft: true" di bagian atas bila belum mau diterbitkan.

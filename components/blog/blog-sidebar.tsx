@@ -22,11 +22,12 @@ import {
 
 import { setBlogFilter, useBlogFilter } from "@/lib/blog-filter"
 import { groupByCategory } from "@/lib/blog-categories"
-import { sortedBlogPosts } from "@/lib/blog-data"
+import { useBlogPosts } from "@/components/blog/blog-posts-provider"
 
 export function BlogSidebar() {
   const { query, category: activeCategory } = useBlogFilter()
 
+  const sortedBlogPosts = useBlogPosts()
   const categories = groupByCategory(sortedBlogPosts)
 
   const tags = [

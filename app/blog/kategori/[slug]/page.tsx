@@ -4,22 +4,25 @@ import { notFound } from "next/navigation"
 import { ArrowLeft } from "lucide-react"
 
 import { groupByCategory } from "@/lib/blog-categories"
-import { sortedBlogPosts } from "@/lib/blog-data"
+import { publishedPosts } from "@/lib/blog-data"
 
 type Props = { params: { slug: string } }
 
-const categories = groupByCategory(sortedBlogPosts)
+const publishedCategories = () => groupByCategory(publishedPosts())
+
+export const revalidate = 1800
 
 export const dynamicParams = false
 
-export const generateStaticParams = () => categories.map(({ slug }) => ({ slug }))
+export const generateStaticParams = () => publishedCategories().map(({ slug }) => ({ slug }))
 
 export function generateMetadata({ params }: Props): Metadata {
-  const main = categories.find((item) => item.slug === params.slug)
+  const main = publishedCategories().find((item) => item.slug === params.slug)
   return main ? { title: `Artikel ${main.name} | HINAI Tech`, description: main.description } : {}
 }
 
 export default function BlogCategoryPage({ params }: Props) {
+  const categories = publishedCategories()
   const main = categories.find((item) => item.slug === params.slug)
   if (!main) notFound()
 

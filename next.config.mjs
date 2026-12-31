@@ -15,6 +15,14 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  // Artikel terjadwal dibaca di server setelah situs terbit, jadi isinya ikut dikirim.
+  experimental: {
+    outputFileTracingIncludes: {
+      "/blog/[slug]": ["./content/blog/*.md"],
+      "/sitemap": ["./content/blog/*.md"],
+      "/*sitemap.xml": ["./content/blog/*.md"],
+    },
+  },
   // Produk yang berganti nama: alamat lama tetap sampai ke halaman baru.
   async redirects() {
     return [

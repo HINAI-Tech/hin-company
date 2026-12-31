@@ -12,14 +12,14 @@ Clock,
 ArrowRight,
 } from "lucide-react"
 
-import { sortedBlogPosts } from "@/lib/blog-data"
+import { useBlogPosts } from "@/components/blog/blog-posts-provider"
 import { mainCategory } from "@/lib/blog-categories"
 import { useLanguage } from "@/components/language-provider"
 
 export function BlogFeatured() {
 const { t } = useLanguage()
 
-const latest = sortedBlogPosts[0]
+const latest = useBlogPosts()[0]
 
 const featuredPosts = [
 // Artikel terbaru selalu tampil di depan

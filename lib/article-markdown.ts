@@ -6,6 +6,9 @@
 
 const escape = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
 
+/** Tautan ke artikel yang belum terbit ditulis sebagai teks biasa sampai harinya tiba. */
+let isLinkable = (_url: string) => true
+
 const inline = (raw: string): string =>
   raw
     .split(/(`[^`]+`)/)
@@ -16,7 +19,9 @@ const inline = (raw: string): string =>
             .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, url) =>
               /^https?:/.test(url)
                 ? `<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`
-                : `<a href="${url}">${label}</a>`
+                : isLinkable(url)
+                  ? `<a href="${url}">${label}</a>`
+                  : label
             )
             .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
             .replace(/\*([^*\s][^*]*)\*/g, "<em>$1</em>")
@@ -34,7 +39,8 @@ export const stripFrontmatter = (text: string) => text.replace(/^\uFEFF/, "").re
 export const articleImages = (markdown: string) =>
   Array.from(markdown.matchAll(/^!\[([^\]]*)\]\(([^)]+)\)$/gm)).map(([, alt, src]) => ({ src, alt }))
 
-export function renderArticle(markdown: string): string[] {
+export function renderArticle(markdown: string, linkable: (url: string) => boolean = () => true): string[] {
+  isLinkable = linkable
   const blocks: string[] = []
 
   for (const chunk of markdown.trim().split(/\n\s*\n/)) {

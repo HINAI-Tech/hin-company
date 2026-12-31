@@ -10,6 +10,7 @@ import path from "node:path"
 
 const DIR = "content/blog"
 const OUT = "data/blog-articles.ts"
+const DATES = "data/blog-dates.ts"
 
 const HEADER = `/**
  * DIBUAT OTOMATIS oleh scripts/build-blog.mjs. Jangan diubah manual.
@@ -28,6 +29,8 @@ export type BlogArticle = {
   readTime: number
   slug: string
   keywords: string[]
+  /** Artikel lain yang ditautkan dari isi artikel ini. */
+  links: string[]
   /** Khusus artikel layanan: halaman jasa dan pesan awal WhatsApp. */
   service?: { href: string; message: string }
 }
@@ -81,6 +84,7 @@ function readArticle(file) {
     readTime: Math.max(1, Math.round(words / 200)),
     slug,
     keywords: (data.keywords ?? "").split(",").map((item) => item.trim()).filter(Boolean),
+    links: [...new Set([...body.matchAll(/\]\(\/blog\/([a-z0-9-]+)\)/g)].map((match) => match[1]))].filter((item) => item !== slug),
     ...(href ? { service: { href, message: message || "Halo HINAI Tech, saya ingin konsultasi." } } : {}),
   }
 }
@@ -95,6 +99,12 @@ export function buildBlog() {
   const next = HEADER + JSON.stringify(articles, null, 2) + FOOTER
   const previous = fs.existsSync(OUT) ? fs.readFileSync(OUT, "utf8") : ""
   if (next !== previous) fs.writeFileSync(OUT, next)
+
+  // Daftar ringkas alamat dan tanggalnya, dipakai middleware.ts. Halaman berbentuk folder selalu terbit.
+  const folders = fs.readdirSync("app/blog").filter((name) => /^[a-z0-9-]+$/.test(name) && fs.existsSync(`app/blog/${name}/page.tsx`))
+  const dates = Object.fromEntries([...folders.map((name) => [name, ""]), ...articles.map(({ slug, date }) => [slug, date])])
+  const list = `// DIBUAT OTOMATIS oleh scripts/build-blog.mjs. Jangan diubah manual.\nexport const blogDates: Record<string, string> = ${JSON.stringify(dates, null, 2)}\n`
+  if (!fs.existsSync(DATES) || fs.readFileSync(DATES, "utf8") !== list) fs.writeFileSync(DATES, list)
   return articles.length
 }
 

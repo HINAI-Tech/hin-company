@@ -1,5 +1,6 @@
 import { sitemapFile } from "@/lib/sitemap"
 
-export const dynamic = "force-static"
+// Disusun saat diminta, supaya artikel terjadwal langsung ikut di hari terbitnya.
+export const dynamic = "force-dynamic"
 
 export const GET = () => sitemapFile("category-sitemap.xml")

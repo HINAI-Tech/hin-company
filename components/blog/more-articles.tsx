@@ -6,10 +6,10 @@ import { ArrowRight } from "lucide-react"
 
 import { AdUnit } from "@/components/ads/adsense"
 import { mainCategory } from "@/lib/blog-categories"
-import { sortedBlogPosts } from "@/lib/blog-data"
+import type { BlogPost } from "@/lib/blog-data"
 
 /** Tiga artikel lain di bawah setiap artikel, lama maupun baru. */
-export function MoreArticles() {
+export function MoreArticles({ posts: sortedBlogPosts }: { posts: Omit<BlogPost, "excerpt" | "readTime">[] }) {
   const slug = (usePathname() ?? "").match(/^\/blog\/([^/]+)/)?.[1]
   if (!slug) return null
 
@@ -21,7 +21,10 @@ export function MoreArticles() {
   const others = [...sortedBlogPosts.slice(index + 1), ...sortedBlogPosts.slice(0, index)]
   const main = mainCategory(current.category).slug
   const closeness = (category: string) => (category === current.category ? 0 : mainCategory(category).slug === main ? 1 : 2)
-  const picks = [...others].sort((a, b) => closeness(a.category) - closeness(b.category)).slice(0, 3)
+  const ranked = [...others].sort((a, b) => closeness(a.category) - closeness(b.category))
+  // Satu tempat untuk artikel terbaru di kategori yang sama, jadi artikel lama ikut menunjuk ke yang baru.
+  const newest = sortedBlogPosts.find((post, at) => at < index && closeness(post.category) < 2)
+  const picks = [...(newest ? [newest] : []), ...ranked.filter((post) => post !== newest)].slice(0, 3)
 
   return (
     <section className="border-t border-border bg-muted/30 py-16">

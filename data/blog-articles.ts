@@ -15,11 +15,417 @@ export type BlogArticle = {
   readTime: number
   slug: string
   keywords: string[]
+  /** Artikel lain yang ditautkan dari isi artikel ini. */
+  links: string[]
   /** Khusus artikel layanan: halaman jasa dan pesan awal WhatsApp. */
   service?: { href: string; message: string }
 }
 
 export const blogArticles: BlogArticle[] = [
+  {
+    "title": "Cara Membaca Google Analytics 4 untuk Pemula: 5 Laporan yang Benar-Benar Berguna",
+    "excerpt": "GA4 penuh menu, tapi pemilik usaha cukup melihat lima laporan. Pahami istilahnya, contoh membacanya, dan rutinitas 15 menit seminggu.",
+    "image": "/blog-img/cara-membaca-google-analytics.webp",
+    "imageAlt": "Ilustrasi dasbor statistik website dengan grafik pengunjung dan sumber kunjungan",
+    "category": "SEO",
+    "date": "2027-01-15",
+    "updated": "2027-01-15",
+    "readTime": 4,
+    "slug": "cara-membaca-google-analytics",
+    "keywords": [
+      "cara membaca google analytics",
+      "google analytics 4 pemula",
+      "ga4 untuk umkm",
+      "laporan ga4",
+      "statistik website",
+      "engagement rate"
+    ],
+    "links": [
+      "cara-mempercepat-website",
+      "cara-membaca-google-search-console",
+      "website-sudah-jadi-tapi-sepi-pengunjung"
+    ]
+  },
+  {
+    "title": "Cara Membuat Formulir Online yang Tidak Ditinggalkan di Tengah Jalan",
+    "excerpt": "Setiap kolom tambahan memberi alasan untuk pergi. Pelajari cara memangkas, menyusun, dan menulis formulir yang nyaman diisi lewat HP.",
+    "image": "/blog-img/formulir-online-yang-tidak-ditinggalkan.webp",
+    "imageAlt": "Ilustrasi formulir panjang berisi banyak kolom di sebelah formulir pendek dengan tombol jelas",
+    "category": "Landing Page",
+    "date": "2027-01-14",
+    "updated": "2027-01-14",
+    "readTime": 4,
+    "slug": "formulir-online-yang-tidak-ditinggalkan",
+    "keywords": [
+      "cara membuat formulir online",
+      "formulir pendaftaran online",
+      "desain formulir website",
+      "formulir landing page",
+      "meningkatkan konversi formulir"
+    ],
+    "links": [
+      "prinsip-desain-aplikasi-mudah-dipakai",
+      "cara-follow-up-pelanggan-whatsapp",
+      "kalimat-pembuka-landing-page"
+    ]
+  },
+  {
+    "title": "Apa Itu Augmented Reality? Cara Kerja, Jenis, dan Contoh yang Bisa Dicoba",
+    "excerpt": "AR menempelkan benda digital ke dunia nyata lewat kamera. Pahami cara kerjanya, bedanya dengan VR, dan kapan AR berguna untuk sekolah atau usaha.",
+    "image": "/blog-img/apa-itu-augmented-reality.webp",
+    "imageAlt": "Ilustrasi tablet menampilkan model tata surya 3D di atas meja lewat kamera",
+    "category": "AR & Animasi",
+    "date": "2027-01-13",
+    "updated": "2027-01-13",
+    "readTime": 4,
+    "slug": "apa-itu-augmented-reality",
+    "keywords": [
+      "apa itu augmented reality",
+      "contoh augmented reality",
+      "perbedaan ar dan vr",
+      "cara kerja ar",
+      "ar untuk pendidikan",
+      "marker based ar"
+    ],
+    "links": [
+      "belajar-geometri-dari-siger-lampung",
+      "jasa-pembuatan-aplikasi-ar-media-pembelajaran",
+      "belajar-coding-untuk-pemula"
+    ]
+  },
+  {
+    "title": "8 Prinsip Desain Aplikasi yang Mudah Dipakai, dengan Contoh Sehari-hari",
+    "excerpt": "Aplikasi yang baik tidak butuh buku petunjuk. Kenali delapan prinsip UI/UX lewat contoh nyata, lalu uji aplikasimu dengan lima orang.",
+    "image": "/blog-img/prinsip-desain-aplikasi-mudah-dipakai.webp",
+    "imageAlt": "Ilustrasi dua layar aplikasi, satu ramai membingungkan dan satu rapi dengan tombol jelas",
+    "category": "Pembuatan Aplikasi",
+    "date": "2027-01-12",
+    "updated": "2027-01-12",
+    "readTime": 4,
+    "slug": "prinsip-desain-aplikasi-mudah-dipakai",
+    "keywords": [
+      "prinsip desain aplikasi",
+      "ui ux design",
+      "desain aplikasi mudah dipakai",
+      "prinsip ux",
+      "contoh ui ux yang baik",
+      "usability testing"
+    ],
+    "links": [
+      "tahapan-membuat-aplikasi-android",
+      "formulir-online-yang-tidak-ditinggalkan"
+    ]
+  },
+  {
+    "title": "Persiapan Wawancara Kerja Online: Pertanyaan, Contoh Jawaban, dan Cek Alat",
+    "excerpt": "Siapkan jawaban dengan rumus STAR, atur kamera dan suara, dan tahu harus apa saat internet putus. Ada daftar cek 30 menit sebelum mulai.",
+    "image": "/blog-img/persiapan-wawancara-kerja-online.webp",
+    "imageAlt": "Ilustrasi wawancara kerja online di laptop dengan daftar cek persiapan",
+    "category": "Kampus & Karier",
+    "date": "2027-01-11",
+    "updated": "2027-01-11",
+    "readTime": 5,
+    "slug": "persiapan-wawancara-kerja-online",
+    "keywords": [
+      "persiapan wawancara kerja online",
+      "tips interview online",
+      "pertanyaan interview dan jawabannya",
+      "metode star",
+      "interview zoom"
+    ],
+    "links": [
+      "cara-mengirim-lamaran-kerja-lewat-email",
+      "cara-membuat-cv-ats-friendly",
+      "cara-membuat-presentasi-yang-menarik"
+    ]
+  },
+  {
+    "title": "Ide Promosi Ramadan 2027 untuk UMKM dan Jadwal Persiapannya",
+    "excerpt": "Ramadan 2027 diperkirakan mulai 8 Februari. Ini 10 ide promosi, jadwal empat minggu persiapan, dan cara menghitung paket tanpa rugi.",
+    "image": "/blog-img/ide-promosi-ramadan-untuk-umkm.webp",
+    "imageAlt": "Ilustrasi kios takjil dengan lampion, bulan sabit, dan kalender persiapan Ramadan 2027",
+    "category": "Iklan & Media Sosial",
+    "date": "2027-01-10",
+    "updated": "2027-01-10",
+    "readTime": 4,
+    "slug": "ide-promosi-ramadan-untuk-umkm",
+    "keywords": [
+      "ide promosi ramadan",
+      "promosi ramadan 2027",
+      "jualan ramadan",
+      "ide jualan bulan puasa",
+      "paket lebaran umkm",
+      "hampers lebaran"
+    ],
+    "links": [
+      "cara-follow-up-pelanggan-whatsapp",
+      "cara-menghitung-hpp-dan-harga-jual",
+      "cara-membuat-video-pendek-untuk-usaha",
+      "kalender-konten-usaha-kecil",
+      "iklan-50-ribu-sehari",
+      "cara-mengatur-stok-barang"
+    ]
+  },
+  {
+    "title": "Cara Membuat Halaman FAQ yang Benar-Benar Menjawab, Bukan Sekadar Pajangan",
+    "excerpt": "Ambil pertanyaan dari chat, jawab di kalimat pertama, dan susun menurut kebutuhan. Lengkap dengan contoh dan kabar terbaru soal FAQ di Google.",
+    "image": "/blog-img/cara-membuat-halaman-faq.webp",
+    "imageAlt": "Ilustrasi halaman FAQ dengan kartu pertanyaan yang terbuka dan jawaban singkat",
+    "category": "SEO",
+    "date": "2027-01-09",
+    "updated": "2027-01-09",
+    "readTime": 4,
+    "slug": "cara-membuat-halaman-faq",
+    "keywords": [
+      "cara membuat halaman faq",
+      "contoh faq website",
+      "faq toko online",
+      "faq schema",
+      "pertanyaan yang sering diajukan"
+    ],
+    "links": [
+      "cara-membaca-google-search-console",
+      "cara-menangani-keluhan-pelanggan",
+      "kalimat-pembuka-landing-page",
+      "cara-optimasi-seo-on-page"
+    ]
+  },
+  {
+    "title": "WiFi Publik Aman atau Tidak? Yang Masih Berbahaya dan yang Cuma Mitos",
+    "excerpt": "WiFi kafe dan bandara tidak semenakutkan dulu, tapi tetap ada jebakannya. Kenali hotspot palsu dan enam kebiasaan yang melindungimu.",
+    "image": "/blog-img/wifi-publik-aman-atau-tidak.webp",
+    "imageAlt": "Ilustrasi laptop di kafe dengan dua sinyal WiFi, satu asli dan satu palsu",
+    "category": "Keamanan Digital",
+    "date": "2027-01-08",
+    "updated": "2027-01-08",
+    "readTime": 4,
+    "slug": "wifi-publik-aman-atau-tidak",
+    "keywords": [
+      "wifi publik aman",
+      "bahaya wifi publik",
+      "wifi gratis",
+      "hotspot palsu",
+      "vpn untuk wifi publik",
+      "tips keamanan wifi"
+    ],
+    "links": [
+      "arti-tidak-aman-di-browser-dan-ssl",
+      "waspada-undangan-apk-di-whatsapp",
+      "cara-mengamankan-akun-dari-peretasan"
+    ]
+  },
+  {
+    "title": "Cara Memakai WhatsApp Business: Profil, Katalog, dan Label yang Berguna",
+    "excerpt": "Pindah ke WhatsApp Business tanpa kehilangan chat, lalu atur profil, katalog, balasan cepat, dan label supaya pesanan tidak tercecer.",
+    "image": "/blog-img/cara-memakai-whatsapp-business.webp",
+    "imageAlt": "Ilustrasi HP dengan tampilan toko, katalog produk, dan label warna untuk pelanggan",
+    "category": "Iklan & Media Sosial",
+    "date": "2027-01-07",
+    "updated": "2027-01-07",
+    "readTime": 4,
+    "slug": "cara-memakai-whatsapp-business",
+    "keywords": [
+      "cara memakai whatsapp business",
+      "whatsapp business untuk jualan",
+      "katalog whatsapp",
+      "balasan cepat whatsapp",
+      "label whatsapp business"
+    ],
+    "links": [
+      "cara-mengamankan-akun-dari-peretasan",
+      "cara-foto-produk-pakai-hp",
+      "cara-follow-up-pelanggan-whatsapp",
+      "apa-itu-crm-untuk-usaha-kecil"
+    ]
+  },
+  {
+    "title": "Cara Mengecek Jawaban AI: Kenapa Bisa Salah dan Apa yang Harus Dicurigai",
+    "excerpt": "AI bisa salah dengan nada sangat yakin. Pelajari penyebabnya, lima tanda yang patut dicurigai, dan cara memeriksa dalam tiga menit.",
+    "image": "/blog-img/cara-mengecek-jawaban-ai.webp",
+    "imageAlt": "Ilustrasi kaca pembesar memeriksa jawaban robot AI dengan tanda benar dan salah",
+    "category": "AI & Data",
+    "date": "2027-01-06",
+    "updated": "2027-01-06",
+    "readTime": 4,
+    "slug": "cara-mengecek-jawaban-ai",
+    "keywords": [
+      "jawaban ai salah",
+      "halusinasi ai",
+      "cara mengecek jawaban ai",
+      "chatgpt salah",
+      "verifikasi informasi ai"
+    ],
+    "links": [
+      "cara-daftar-qris-untuk-usaha",
+      "cara-membuat-prompt-ai",
+      "belajar-dengan-ai-tanpa-menyontek"
+    ]
+  },
+  {
+    "title": "Cara Mempercepat Website: Urutan yang Paling Terasa Hasilnya",
+    "excerpt": "Website lambat membuat pengunjung pergi. Pelajari cara mengukurnya, arti LCP, INP, dan CLS, lalu perbaiki dari yang dampaknya terbesar.",
+    "image": "/blog-img/cara-mempercepat-website.webp",
+    "imageAlt": "Ilustrasi speedometer website bergerak dari merah ke hijau di layar HP",
+    "category": "Domain & Performa",
+    "date": "2027-01-05",
+    "updated": "2027-01-05",
+    "readTime": 4,
+    "slug": "cara-mempercepat-website",
+    "keywords": [
+      "cara mempercepat website",
+      "website lambat",
+      "core web vitals",
+      "lcp inp cls",
+      "pagespeed insights",
+      "optimasi kecepatan website"
+    ],
+    "links": [
+      "gambar-website-berat-bikin-lemot",
+      "perbedaan-domain-dan-hosting",
+      "cara-optimasi-seo-on-page"
+    ]
+  },
+  {
+    "title": "Cara Mengirim Lamaran Kerja Lewat Email, dengan Contoh yang Bisa Ditiru",
+    "excerpt": "Subjek, isi, nama file, sampai jam kirim. Ini susunan email lamaran yang mudah dibaca HRD, plus contoh untuk lulusan baru.",
+    "image": "/blog-img/cara-mengirim-lamaran-kerja-lewat-email.webp",
+    "imageAlt": "Ilustrasi email lamaran kerja di layar laptop dengan lampiran CV",
+    "category": "Kampus & Karier",
+    "date": "2027-01-04",
+    "updated": "2027-01-04",
+    "readTime": 4,
+    "slug": "cara-mengirim-lamaran-kerja-lewat-email",
+    "keywords": [
+      "cara mengirim lamaran kerja lewat email",
+      "contoh email lamaran kerja",
+      "subjek email lamaran",
+      "body email lamaran",
+      "lamaran fresh graduate"
+    ],
+    "links": [
+      "cara-cek-website-penipu",
+      "cara-membuat-cv-ats-friendly",
+      "persiapan-wawancara-kerja-online"
+    ]
+  },
+  {
+    "title": "Cara Mengatur Stok Barang: Tidak Kehabisan, Tidak Juga Menumpuk",
+    "excerpt": "Kapan harus belanja lagi dan berapa banyak? Pakai rumus titik pesan ulang, kelompok ABC, dan aturan barang lama keluar dulu.",
+    "image": "/blog-img/cara-mengatur-stok-barang.webp",
+    "imageAlt": "Ilustrasi rak toko dengan penanda batas stok minimum dan barang lama di depan",
+    "category": "Kasir & Toko",
+    "date": "2027-01-03",
+    "updated": "2027-01-03",
+    "readTime": 4,
+    "slug": "cara-mengatur-stok-barang",
+    "keywords": [
+      "cara mengatur stok barang",
+      "reorder point",
+      "stok minimum",
+      "metode fifo",
+      "analisis abc",
+      "manajemen stok toko"
+    ],
+    "links": [
+      "cara-memakai-google-sheets-untuk-usaha",
+      "cara-stok-opname-toko"
+    ]
+  },
+  {
+    "title": "Cara Memakai Google Sheets untuk Usaha: Catatan Penjualan yang Menghitung Sendiri",
+    "excerpt": "Buat catatan penjualan di Google Sheets yang menjumlah, merangkum per bulan, dan bisa diisi dari HP. Lengkap dengan rumus siap salin.",
+    "image": "/blog-img/cara-memakai-google-sheets-untuk-usaha.webp",
+    "imageAlt": "Ilustrasi tabel penjualan di laptop dan HP yang isinya tersinkron dengan grafik bulanan",
+    "category": "AI & Data",
+    "date": "2027-01-02",
+    "updated": "2027-01-02",
+    "readTime": 4,
+    "slug": "cara-memakai-google-sheets-untuk-usaha",
+    "keywords": [
+      "cara memakai google sheets",
+      "catatan penjualan google sheets",
+      "rumus sumifs",
+      "pembukuan google sheets",
+      "spreadsheet umkm"
+    ],
+    "links": [
+      "rumus-excel-yang-sering-dipakai",
+      "cara-backup-data-usaha-321",
+      "tanda-warung-butuh-aplikasi-kasir"
+    ]
+  },
+  {
+    "title": "Cara Memulai Usaha Rumahan Modal Kecil Tanpa Buru-Buru Besar",
+    "excerpt": "Uji dulu, baru beli peralatan. Ini cara memilih ide, menghitung modal dan titik impas, serta rencana 30 hari untuk usaha dari rumah.",
+    "image": "/blog-img/cara-memulai-usaha-rumahan-modal-kecil.webp",
+    "imageAlt": "Ilustrasi rumah dengan etalase kecil, tanaman koin, dan daftar rencana 30 hari",
+    "category": "Penjualan & Keuangan",
+    "date": "2027-01-01",
+    "updated": "2027-01-01",
+    "readTime": 4,
+    "slug": "cara-memulai-usaha-rumahan-modal-kecil",
+    "keywords": [
+      "cara memulai usaha rumahan",
+      "usaha modal kecil",
+      "ide usaha dari rumah",
+      "cara menghitung titik impas",
+      "usaha sampingan"
+    ],
+    "links": [
+      "cara-menghitung-hpp-dan-harga-jual",
+      "cara-foto-produk-pakai-hp",
+      "cara-memakai-whatsapp-business",
+      "laporan-keuangan-sederhana-umkm"
+    ]
+  },
+  {
+    "title": "Beres-Beres Digital Akhir Tahun: 9 Hal yang Perlu Dirapikan dalam 90 Menit",
+    "excerpt": "Memori HP penuh, langganan lupa dimatikan, foto belum disalin. Rapikan sembilan hal ini sebelum tahun berganti, cukup satu kali duduk.",
+    "image": "/blog-img/beres-beres-digital-akhir-tahun.webp",
+    "imageAlt": "Ilustrasi HP dan laptop yang dirapikan dengan daftar centang di samping kalender akhir tahun",
+    "category": "Tips Digital",
+    "date": "2026-12-31",
+    "updated": "2026-12-31",
+    "readTime": 4,
+    "slug": "beres-beres-digital-akhir-tahun",
+    "keywords": [
+      "memori hp penuh",
+      "cara membersihkan hp",
+      "beres beres digital",
+      "menghapus aplikasi tidak terpakai",
+      "backup foto hp",
+      "digital declutter"
+    ],
+    "links": [
+      "cara-backup-data-usaha-321",
+      "cara-mengamankan-akun-dari-peretasan",
+      "evaluasi-usaha-akhir-tahun"
+    ]
+  },
+  {
+    "title": "Cara Menangani Keluhan Pelanggan, Lengkap dengan Contoh Balasannya",
+    "excerpt": "Satu keluhan yang ditangani baik bisa membuat pelanggan bertahan. Ini lima langkah, contoh balasan chat, dan cara menjawab ulasan buruk.",
+    "image": "/blog-img/cara-menangani-keluhan-pelanggan.webp",
+    "imageAlt": "Ilustrasi percakapan chat keluhan pelanggan yang dijawab dengan solusi",
+    "category": "Penjualan & Keuangan",
+    "date": "2026-12-30",
+    "updated": "2026-12-30",
+    "readTime": 5,
+    "slug": "cara-menangani-keluhan-pelanggan",
+    "keywords": [
+      "cara menangani keluhan pelanggan",
+      "contoh balasan komplain",
+      "cara menjawab ulasan buruk",
+      "layanan pelanggan umkm",
+      "komplain pelanggan"
+    ],
+    "links": [
+      "cara-membuat-halaman-faq",
+      "usaha-muncul-di-google-maps",
+      "apa-itu-crm-untuk-usaha-kecil",
+      "pakai-ai-balas-chat-pelanggan"
+    ]
+  },
   {
     "title": "Cara Evaluasi Usaha Akhir Tahun dan Menyusun Target 2027 yang Masuk Akal",
     "excerpt": "Jangan cuma menulis \"omzet naik dua kali lipat\". Ikuti cara mengevaluasi usaha setahun, memilih yang dihentikan, dan memecah target jadi angka harian.",
@@ -37,6 +443,63 @@ export const blogArticles: BlogArticle[] = [
       "rencana bisnis umkm",
       "resolusi usaha",
       "cara menentukan target penjualan"
+    ],
+    "links": [
+      "laporan-keuangan-sederhana-umkm",
+      "cara-menghitung-hpp-dan-harga-jual",
+      "cara-follow-up-pelanggan-whatsapp",
+      "usaha-muncul-di-google-maps",
+      "kalender-konten-usaha-kecil",
+      "cara-backup-data-usaha-321",
+      "rumus-excel-yang-sering-dipakai"
+    ]
+  },
+  {
+    "title": "Perbedaan Domain dan Hosting, Dijelaskan Seperti Menyewa Ruko",
+    "excerpt": "Domain itu alamat, hosting itu tempatnya. Pahami bedanya, cara memilih jenis hosting, dan yang harus dipegang sendiri supaya website tidak hilang.",
+    "image": "/blog-img/perbedaan-domain-dan-hosting.webp",
+    "imageAlt": "Ilustrasi papan alamat toko sebagai domain dan bangunan ruko sebagai hosting",
+    "category": "Domain & Performa",
+    "date": "2026-12-30",
+    "updated": "2026-12-30",
+    "readTime": 4,
+    "slug": "perbedaan-domain-dan-hosting",
+    "keywords": [
+      "perbedaan domain dan hosting",
+      "apa itu hosting",
+      "apa itu domain",
+      "jenis hosting",
+      "shared hosting vs vps",
+      "cara memilih hosting"
+    ],
+    "links": [
+      "pilih-domain-com-id-atau-my-id",
+      "cara-mengamankan-akun-dari-peretasan",
+      "cara-backup-data-usaha-321",
+      "cara-mempercepat-website"
+    ]
+  },
+  {
+    "title": "Cara Foto Produk Pakai HP: Terang, Tajam, dan Sesuai Aslinya",
+    "excerpt": "Tidak perlu studio. Dengan jendela, karton putih, dan HP, foto produkmu bisa terlihat bersih dan meyakinkan. Ini urutan kerjanya.",
+    "image": "/blog-img/cara-foto-produk-pakai-hp.webp",
+    "imageAlt": "Ilustrasi HP memotret botol produk di dekat jendela dengan alas karton putih",
+    "category": "Konten & Desain",
+    "date": "2026-12-29",
+    "updated": "2026-12-29",
+    "readTime": 5,
+    "slug": "cara-foto-produk-pakai-hp",
+    "keywords": [
+      "cara foto produk pakai hp",
+      "foto produk sederhana",
+      "tips foto produk umkm",
+      "background foto produk",
+      "foto produk makanan"
+    ],
+    "links": [
+      "gambar-website-berat-bikin-lemot",
+      "cara-membuat-video-pendek-untuk-usaha",
+      "kalender-konten-usaha-kecil"
     ]
   },
   {
@@ -56,6 +519,34 @@ export const blogArticles: BlogArticle[] = [
       "cara presentasi yang baik",
       "susunan presentasi",
       "slide presentasi"
+    ],
+    "links": [
+      "akurasi-99-persen-bisa-menipu",
+      "belajar-dengan-ai-tanpa-menyontek"
+    ]
+  },
+  {
+    "title": "Cara Membuat Video Pendek untuk Usaha Tanpa Harus Joget",
+    "excerpt": "Bingung mau rekam apa untuk Reels, TikTok, atau Shorts? Pakai rumus tiga bagian ini, lengkap dengan 12 ide dan contoh naskah 20 detik.",
+    "image": "/blog-img/cara-membuat-video-pendek-untuk-usaha.webp",
+    "imageAlt": "Ilustrasi HP di tripod merekam proses membuat minuman di meja usaha",
+    "category": "Iklan & Media Sosial",
+    "date": "2026-12-29",
+    "updated": "2026-12-29",
+    "readTime": 4,
+    "slug": "cara-membuat-video-pendek-untuk-usaha",
+    "keywords": [
+      "cara membuat video pendek",
+      "ide konten reels untuk jualan",
+      "konten tiktok umkm",
+      "naskah video promosi",
+      "video pendek untuk usaha"
+    ],
+    "links": [
+      "cara-foto-produk-pakai-hp",
+      "kalender-konten-usaha-kecil",
+      "cara-follow-up-pelanggan-whatsapp",
+      "iklan-50-ribu-sehari"
     ]
   },
   {
@@ -75,6 +566,11 @@ export const blogArticles: BlogArticle[] = [
       "etika menggunakan ai untuk tugas",
       "prompt ai untuk belajar",
       "ai untuk mahasiswa"
+    ],
+    "links": [
+      "atur-jadwal-kuliah-dan-hitung-ipk",
+      "belajar-coding-untuk-pemula",
+      "cara-membuat-prompt-ai"
     ]
   },
   {
@@ -94,6 +590,12 @@ export const blogArticles: BlogArticle[] = [
       "biaya mdr qris 2026",
       "qris umkm",
       "qris statis dan dinamis"
+    ],
+    "links": [
+      "cara-membuat-qr-code-yang-gampang-dipindai",
+      "cara-menghitung-hpp-dan-harga-jual",
+      "tanda-warung-butuh-aplikasi-kasir",
+      "laporan-keuangan-sederhana-umkm"
     ]
   },
   {
@@ -113,6 +615,11 @@ export const blogArticles: BlogArticle[] = [
       "cara menagih pembayaran dengan sopan",
       "invoice usaha kecil",
       "contoh kata menagih invoice"
+    ],
+    "links": [
+      "rumus-excel-yang-sering-dipakai",
+      "laporan-keuangan-sederhana-umkm",
+      "cara-follow-up-pelanggan-whatsapp"
     ]
   },
   {
@@ -131,6 +638,11 @@ export const blogArticles: BlogArticle[] = [
       "contoh kerangka artikel seo",
       "teknik menulis artikel",
       "struktur artikel seo friendly"
+    ],
+    "links": [
+      "cara-riset-keyword-gratis",
+      "cara-optimasi-seo-on-page",
+      "cara-membaca-google-search-console"
     ]
   },
   {
@@ -149,6 +661,11 @@ export const blogArticles: BlogArticle[] = [
       "bahasa pemrograman untuk pemula",
       "belajar pemrograman dari nol",
       "belajar coding gratis"
+    ],
+    "links": [
+      "tahapan-membuat-aplikasi-android",
+      "belajar-dengan-ai-tanpa-menyontek",
+      "cara-membuat-cv-ats-friendly"
     ]
   },
   {
@@ -167,6 +684,11 @@ export const blogArticles: BlogArticle[] = [
       "cara membuat laporan laba rugi",
       "laporan arus kas sederhana",
       "pembukuan umkm"
+    ],
+    "links": [
+      "cara-menghitung-hpp-dan-harga-jual",
+      "cara-membuat-invoice-dan-menagih",
+      "rumus-excel-yang-sering-dipakai"
     ]
   },
   {
@@ -185,6 +707,11 @@ export const blogArticles: BlogArticle[] = [
       "cara mengetahui website palsu",
       "cek toko online penipu",
       "lapor penipuan online"
+    ],
+    "links": [
+      "arti-tidak-aman-di-browser-dan-ssl",
+      "waspada-undangan-apk-di-whatsapp",
+      "cara-mengamankan-akun-dari-peretasan"
     ]
   },
   {
@@ -203,6 +730,10 @@ export const blogArticles: BlogArticle[] = [
       "follow up customer",
       "kata kata follow up pelanggan",
       "jarak waktu follow up"
+    ],
+    "links": [
+      "apa-itu-crm-untuk-usaha-kecil",
+      "pakai-ai-balas-chat-pelanggan"
     ]
   },
   {
@@ -221,6 +752,11 @@ export const blogArticles: BlogArticle[] = [
       "checklist seo on page",
       "on page seo adalah",
       "cara membuat meta description"
+    ],
+    "links": [
+      "cara-riset-keyword-gratis",
+      "gambar-website-berat-bikin-lemot",
+      "cara-membaca-google-search-console"
     ]
   },
   {
@@ -239,6 +775,13 @@ export const blogArticles: BlogArticle[] = [
       "manfaat crm",
       "contoh crm untuk umkm",
       "aplikasi crm usaha kecil"
+    ],
+    "links": [
+      "tanda-warung-butuh-aplikasi-kasir",
+      "aplikasi-tetap-jalan-saat-internet-mati",
+      "cara-backup-data-usaha-321",
+      "iklan-50-ribu-sehari",
+      "cara-follow-up-pelanggan-whatsapp"
     ]
   },
   {
@@ -258,6 +801,10 @@ export const blogArticles: BlogArticle[] = [
       "contoh vlookup",
       "rumus if excel",
       "sumif excel"
+    ],
+    "links": [
+      "rapikan-data-excel-sebelum-dashboard",
+      "cara-membuat-prompt-ai"
     ]
   },
   {
@@ -274,7 +821,8 @@ export const blogArticles: BlogArticle[] = [
       "website multibahasa",
       "website bahasa arab",
       "RTL website"
-    ]
+    ],
+    "links": []
   },
   {
     "title": "Dari 89 MB Jadi 4 MB: Cerita Gambar yang Bikin Website Kami Berat",
@@ -290,7 +838,8 @@ export const blogArticles: BlogArticle[] = [
       "kompres gambar website",
       "webp",
       "mempercepat website"
-    ]
+    ],
+    "links": []
   },
   {
     "title": "Printer Struk 58 mm atau 80 mm? Jangan Salah Beli, Ini Bedanya",
@@ -306,7 +855,8 @@ export const blogArticles: BlogArticle[] = [
       "printer thermal 58 vs 80",
       "printer struk kasir",
       "kertas thermal"
-    ]
+    ],
+    "links": []
   },
   {
     "title": "Menulis Kalimat Pembuka Landing Page: Berhenti Bilang \"Solusi Terbaik\"",
@@ -322,6 +872,9 @@ export const blogArticles: BlogArticle[] = [
       "headline landing page",
       "copywriting landing page",
       "cara menulis headline"
+    ],
+    "links": [
+      "iklan-50-ribu-sehari"
     ]
   },
   {
@@ -338,7 +891,8 @@ export const blogArticles: BlogArticle[] = [
       "aplikasi offline",
       "offline first",
       "aplikasi desktop bisnis"
-    ]
+    ],
+    "links": []
   },
   {
     "title": "Akurasi 99% Bisa Menipu: Memahami Model Machine Learning Pakai Contoh Spam",
@@ -354,6 +908,9 @@ export const blogArticles: BlogArticle[] = [
       "confusion matrix",
       "presisi dan recall",
       "akurasi machine learning"
+    ],
+    "links": [
+      "mengenal-artificial-intelligence-machine-learning-deep-learning"
     ]
   },
   {
@@ -370,7 +927,8 @@ export const blogArticles: BlogArticle[] = [
       "merapikan data excel",
       "data cleaning excel",
       "dashboard excel"
-    ]
+    ],
+    "links": []
   },
   {
     "title": "Iklan 50 Ribu Sehari, Cukup Nggak Sih? Hitung Dulu Sebelum Pasang",
@@ -386,6 +944,9 @@ export const blogArticles: BlogArticle[] = [
       "biaya iklan instagram",
       "budget iklan kecil",
       "cara menghitung iklan"
+    ],
+    "links": [
+      "kalimat-pembuka-landing-page"
     ]
   },
   {
@@ -402,7 +963,8 @@ export const blogArticles: BlogArticle[] = [
       "kalender konten",
       "ide konten jualan",
       "konten instagram UMKM"
-    ]
+    ],
+    "links": []
   },
   {
     "title": "Jadwal Kuliah Berantakan? Begini Cara Menatanya, Sekalian Hitung Target IPK",
@@ -418,7 +980,8 @@ export const blogArticles: BlogArticle[] = [
       "cara mengatur jadwal kuliah",
       "cara menghitung IPK",
       "target IPK"
-    ]
+    ],
+    "links": []
   },
   {
     "title": "Mau Rilis Aplikasi di Google Play? Siapkan Ini Biar Tidak Kaget",
@@ -434,6 +997,10 @@ export const blogArticles: BlogArticle[] = [
       "cara upload aplikasi ke play store",
       "syarat google play",
       "12 penguji 14 hari"
+    ],
+    "links": [
+      "tahapan-membuat-aplikasi-android",
+      "aplikasi-web-mobile-dan-desktop-perbedaan-keunggulan"
     ]
   },
   {
@@ -450,7 +1017,8 @@ export const blogArticles: BlogArticle[] = [
       "brief desain logo",
       "cara membuat brief",
       "revisi logo"
-    ]
+    ],
+    "links": []
   },
   {
     "title": "Pakai AI Buat Balas Chat Pelanggan Tanpa Terasa Ngobrol dengan Robot",
@@ -466,6 +1034,9 @@ export const blogArticles: BlogArticle[] = [
       "AI customer service",
       "balas chat otomatis",
       "chatbot UMKM"
+    ],
+    "links": [
+      "cara-membuat-prompt-ai"
     ]
   },
   {
@@ -482,6 +1053,9 @@ export const blogArticles: BlogArticle[] = [
       "cara daftar google maps usaha",
       "profil bisnis google",
       "SEO lokal"
+    ],
+    "links": [
+      "website-vs-landing-page"
     ]
   },
   {
@@ -498,6 +1072,10 @@ export const blogArticles: BlogArticle[] = [
       "penipuan APK WhatsApp",
       "undangan nikah APK",
       "cara mengatasi APK penipuan"
+    ],
+    "links": [
+      "cara-mengamankan-akun-dari-peretasan",
+      "cara-melindungi-website-dari-hacker"
     ]
   },
   {
@@ -515,7 +1093,8 @@ export const blogArticles: BlogArticle[] = [
       "media pembelajaran AR",
       "budaya Lampung",
       "Menara Siger"
-    ]
+    ],
+    "links": []
   },
   {
     "title": "Kirim File Besar Tanpa Flashdisk dan Tanpa Hasil Foto Jadi Buram",
@@ -531,7 +1110,8 @@ export const blogArticles: BlogArticle[] = [
       "kirim file besar",
       "transfer file laptop ke hp",
       "kirim file tanpa flashdisk"
-    ]
+    ],
+    "links": []
   },
   {
     "title": "Domain .com, .id, atau .my.id? Pilih yang Cocok, Bukan yang Keren",
@@ -547,7 +1127,8 @@ export const blogArticles: BlogArticle[] = [
       "beda domain com dan id",
       "domain my.id",
       "syarat domain co.id"
-    ]
+    ],
+    "links": []
   },
   {
     "title": "Masih Catat Penjualan di Buku? Ini Tanda Warungmu Sudah Butuh Aplikasi Kasir",
@@ -563,6 +1144,9 @@ export const blogArticles: BlogArticle[] = [
       "aplikasi kasir warung",
       "kasir UMKM",
       "pembukuan warung"
+    ],
+    "links": [
+      "printer-struk-58-atau-80-mm"
     ]
   },
   {
@@ -579,6 +1163,11 @@ export const blogArticles: BlogArticle[] = [
       "website sepi pengunjung",
       "cara menaikkan pengunjung website",
       "website bisnis"
+    ],
+    "links": [
+      "gambar-website-berat-bikin-lemot",
+      "usaha-muncul-di-google-maps",
+      "cara-membaca-google-search-console"
     ]
   },
   {
@@ -595,6 +1184,9 @@ export const blogArticles: BlogArticle[] = [
       "jasa pembuatan website",
       "jasa website profesional",
       "jasa pembuatan website company profile"
+    ],
+    "links": [
+      "cara-membuat-website-untuk-usaha"
     ],
     "service": {
       "href": "/services/web",
@@ -615,6 +1207,11 @@ export const blogArticles: BlogArticle[] = [
       "cara membaca google search console",
       "google search console pemula",
       "cara cek performa website"
+    ],
+    "links": [
+      "gambar-website-berat-bikin-lemot",
+      "cara-riset-keyword-gratis",
+      "website-sudah-jadi-tapi-sepi-pengunjung"
     ]
   },
   {
@@ -631,6 +1228,10 @@ export const blogArticles: BlogArticle[] = [
       "jasa pembuatan landing page",
       "jasa landing page",
       "landing page untuk iklan"
+    ],
+    "links": [
+      "website-vs-landing-page",
+      "iklan-50-ribu-sehari"
     ],
     "service": {
       "href": "/services/landing-page",
@@ -651,7 +1252,8 @@ export const blogArticles: BlogArticle[] = [
       "cara membuat qr code",
       "qr code menu",
       "ukuran qr code"
-    ]
+    ],
+    "links": []
   },
   {
     "title": "Jasa Pembuatan Aplikasi Custom: Kalau Aplikasi Jadi Tidak Lagi Pas",
@@ -667,6 +1269,10 @@ export const blogArticles: BlogArticle[] = [
       "jasa pembuatan aplikasi",
       "jasa pembuatan aplikasi android",
       "jasa aplikasi custom"
+    ],
+    "links": [
+      "tahapan-membuat-aplikasi-android",
+      "aplikasi-web-mobile-dan-desktop-perbedaan-keunggulan"
     ],
     "service": {
       "href": "/services/applications",
@@ -687,6 +1293,9 @@ export const blogArticles: BlogArticle[] = [
       "website tidak aman",
       "apa itu SSL",
       "cara mengaktifkan https"
+    ],
+    "links": [
+      "cara-melindungi-website-dari-hacker"
     ]
   },
   {
@@ -703,6 +1312,12 @@ export const blogArticles: BlogArticle[] = [
       "jasa penulisan artikel SEO",
       "jasa artikel SEO",
       "jasa penulis konten"
+    ],
+    "links": [
+      "printer-struk-58-atau-80-mm",
+      "akurasi-99-persen-bisa-menipu",
+      "website-sudah-jadi-tapi-sepi-pengunjung",
+      "cara-riset-keyword-gratis"
     ],
     "service": {
       "href": "/services/seo-articles",
@@ -723,7 +1338,8 @@ export const blogArticles: BlogArticle[] = [
       "cara backup data usaha",
       "backup 3-2-1",
       "cara mencadangkan data"
-    ]
+    ],
+    "links": []
   },
   {
     "title": "Jasa Pembuatan Aplikasi AR untuk Media Pembelajaran, dari Ide sampai Siap Dipakai",
@@ -739,6 +1355,9 @@ export const blogArticles: BlogArticle[] = [
       "jasa pembuatan aplikasi AR",
       "aplikasi AR media pembelajaran",
       "jasa augmented reality"
+    ],
+    "links": [
+      "belajar-geometri-dari-siger-lampung"
     ],
     "service": {
       "href": "/services/ar-development",
@@ -759,7 +1378,8 @@ export const blogArticles: BlogArticle[] = [
       "cara membuat CV ATS friendly",
       "CV ATS",
       "CV fresh graduate"
-    ]
+    ],
+    "links": []
   },
   {
     "title": "Cara Membuat Website untuk Usaha dari Nol: Panduan Lengkap untuk Pemula",
@@ -776,6 +1396,13 @@ export const blogArticles: BlogArticle[] = [
       "cara membuat website usaha",
       "membuat website dari nol",
       "website bisnis pemula"
+    ],
+    "links": [
+      "website-vs-landing-page",
+      "pilih-domain-com-id-atau-my-id",
+      "cara-riset-keyword-gratis",
+      "berapa-biaya-pembuatan-website-faktor-yang-memengaruhi-harga",
+      "website-tiga-bahasa-termasuk-arab"
     ]
   },
   {
@@ -793,6 +1420,10 @@ export const blogArticles: BlogArticle[] = [
       "riset keyword gratis",
       "cara mencari kata kunci",
       "riset kata kunci pemula"
+    ],
+    "links": [
+      "cara-membaca-google-search-console",
+      "usaha-muncul-di-google-maps"
     ]
   },
   {
@@ -810,6 +1441,9 @@ export const blogArticles: BlogArticle[] = [
       "rumus HPP",
       "cara menentukan harga jual",
       "harga pokok penjualan UMKM"
+    ],
+    "links": [
+      "tanda-warung-butuh-aplikasi-kasir"
     ]
   },
   {
@@ -827,6 +1461,15 @@ export const blogArticles: BlogArticle[] = [
       "jualan online untuk pemula",
       "cara memulai bisnis online",
       "jualan online modal kecil"
+    ],
+    "links": [
+      "cara-menghitung-hpp-dan-harga-jual",
+      "cara-riset-keyword-gratis",
+      "pakai-ai-balas-chat-pelanggan",
+      "waspada-undangan-apk-di-whatsapp",
+      "cara-stok-opname-toko",
+      "iklan-50-ribu-sehari",
+      "cara-bikin-brief-logo"
     ]
   },
   {
@@ -844,6 +1487,10 @@ export const blogArticles: BlogArticle[] = [
       "tahapan pembuatan aplikasi",
       "membuat aplikasi untuk pemula",
       "biaya membuat aplikasi"
+    ],
+    "links": [
+      "aplikasi-web-mobile-dan-desktop-perbedaan-keunggulan",
+      "sebelum-rilis-aplikasi-di-google-play"
     ]
   },
   {
@@ -861,6 +1508,9 @@ export const blogArticles: BlogArticle[] = [
       "contoh prompt AI",
       "prompt ChatGPT bahasa Indonesia",
       "prompt AI untuk bisnis"
+    ],
+    "links": [
+      "pakai-ai-balas-chat-pelanggan"
     ]
   },
   {
@@ -878,6 +1528,10 @@ export const blogArticles: BlogArticle[] = [
       "stok opname toko",
       "contoh tabel stok opname",
       "cara mengatasi selisih stok"
+    ],
+    "links": [
+      "cara-menghitung-hpp-dan-harga-jual",
+      "rapikan-data-excel-sebelum-dashboard"
     ]
   },
   {
@@ -895,6 +1549,10 @@ export const blogArticles: BlogArticle[] = [
       "cara mengamankan WhatsApp",
       "verifikasi dua langkah",
       "akun diretas"
+    ],
+    "links": [
+      "waspada-undangan-apk-di-whatsapp",
+      "cara-melindungi-website-dari-hacker"
     ]
   }
 ]

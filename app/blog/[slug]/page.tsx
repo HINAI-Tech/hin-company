@@ -11,14 +11,28 @@ import { AdUnit } from "@/components/ads/adsense"
 import { blogArticles, getBlogArticle } from "@/data/blog-articles"
 import { articleImages, renderArticle, stripFrontmatter } from "@/lib/article-markdown"
 import { mainCategory } from "@/lib/blog-categories"
+import { isPublished } from "@/lib/blog-schedule"
 import { imageCredit } from "@/lib/image-credit"
 import { SITE_URL } from "@/lib/site"
 
 type Props = { params: { slug: string } }
 
-export const dynamicParams = false
+// Artikel terjadwal belum dibuat saat build; halamannya jadi saat dibuka setelah tanggalnya tiba.
+export const dynamicParams = true
+export const revalidate = 1800
 
-export const generateStaticParams = () => blogArticles.map(({ slug }) => ({ slug }))
+const getPublished = (slug: string) => {
+  const post = getBlogArticle(slug)
+  return post && isPublished(post) ? post : undefined
+}
+
+/** Tautan ke artikel terjadwal baru aktif setelah artikelnya terbit. */
+const linkable = (url: string) => {
+  const target = getBlogArticle(url.match(/^\/blog\/([a-z0-9-]+)/)?.[1] ?? "")
+  return !target || isPublished(target)
+}
+
+export const generateStaticParams = () => blogArticles.filter(isPublished).map(({ slug }) => ({ slug }))
 
 const AUTHOR = "Rodhi Faisal Mufid"
 
@@ -26,7 +40,7 @@ const longDate = (date: string) =>
   new Date(`${date}T00:00:00Z`).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
 
 export function generateMetadata({ params }: Props): Metadata {
-  const post = getBlogArticle(params.slug)
+  const post = getPublished(params.slug)
   if (!post) return {}
 
   const url = `${SITE_URL}/blog/${post.slug}`
@@ -54,12 +68,15 @@ export function generateMetadata({ params }: Props): Metadata {
 }
 
 export default function BlogArticlePage({ params }: Props) {
-  const post = getBlogArticle(params.slug)
+  const post = getPublished(params.slug)
   if (!post) notFound()
 
   const main = mainCategory(post.category)
   const markdown = stripFrontmatter(fs.readFileSync(path.join(process.cwd(), "content/blog", `${post.slug}.md`), "utf8"))
-  const blocks = renderArticle(markdown)
+  const blocks = renderArticle(markdown, linkable)
+
+  // Artikel lain yang menyebut artikel ini, terbaru lebih dulu. Bertambah sendiri saat ada artikel baru.
+  const mentions = blogArticles.filter((item) => isPublished(item) && item.links.includes(post.slug) && !post.links.includes(item.slug)).slice(0, 4)
 
   // Iklan diletakkan sebelum subjudul di sekitar tengah, tidak memotong paragraf.
   const middle = blocks.findIndex((block, index) => index >= blocks.length / 2 && block.startsWith("<h2"))
@@ -131,6 +148,19 @@ export default function BlogArticlePage({ params }: Props) {
       {/* Artikel layanan berisi ajakan sendiri, jadi tanpa iklan di tengahnya. */}
       {!post.service && <AdUnit className="my-10" />}
       <div className="article-body mt-11" dangerouslySetInnerHTML={{ __html: blocks.slice(split).join("") }} />
+
+      {mentions.length > 0 && (
+        <nav aria-labelledby="artikel-terkait" className="mt-12 rounded-2xl border border-border p-6">
+          <h2 id="artikel-terkait" className="text-lg font-semibold text-foreground">Artikel terkait</h2>
+          <ul className="mt-4 space-y-3">
+            {mentions.map((item) => (
+              <li key={item.slug}>
+                <Link href={`/blog/${item.slug}`} className="font-medium text-primary underline-offset-4 hover:underline">{item.title}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
 
       {post.service && <ServiceCta {...post.service} />}
     </article>

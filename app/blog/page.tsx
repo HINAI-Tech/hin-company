@@ -6,6 +6,10 @@ import { BlogHero } from "@/components/blog/blog-hero"
 import { BlogFeatured } from "@/components/blog/blog-featured"
 import { BlogGrid } from "@/components/blog/blog-grid"
 import { BlogSidebar } from "@/components/blog/blog-sidebar"
+import { BlogPostsProvider } from "@/components/blog/blog-posts-provider"
+import { publishedPosts } from "@/lib/blog-data"
+
+export const revalidate = 1800
 
 export const metadata: Metadata = {
   title: "Blog - HINAI Tech | PT Heroic Inovasi Nusantara",
@@ -30,6 +34,7 @@ export const metadata: Metadata = {
 export default function BlogPage() {
   return (
     <LanguageProvider>
+      <BlogPostsProvider posts={publishedPosts()}>
       <div className="min-h-screen bg-background text-foreground">
 
         {/* NAVIGATION */}
@@ -76,6 +81,7 @@ export default function BlogPage() {
 
         </main>
       </div>
+      </BlogPostsProvider>
     </LanguageProvider>
   )
 }

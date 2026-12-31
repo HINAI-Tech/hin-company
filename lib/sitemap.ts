@@ -5,7 +5,8 @@ import { blogArticles } from "@/data/blog-articles"
 import { products } from "@/data/products"
 import { articleImages, stripFrontmatter } from "@/lib/article-markdown"
 import { groupByCategory } from "@/lib/blog-categories"
-import { blogPosts, sortedBlogPosts } from "@/lib/blog-data"
+import { blogPosts, publishedPosts } from "@/lib/blog-data"
+import { isPublished } from "@/lib/blog-schedule"
 import { SITE_URL } from "@/lib/site"
 import { mainPages, servicePages } from "@/lib/site-pages"
 
@@ -24,7 +25,7 @@ const bodyImages = (slug: string) => {
 
 function postEntries(): Entry[] {
   const listed = [
-    ...blogArticles.map((item) => ({ path: `/blog/${item.slug}`, lastmod: item.updated, images: [item.image, ...bodyImages(item.slug)] })),
+    ...blogArticles.filter(isPublished).map((item) => ({ path: `/blog/${item.slug}`, lastmod: item.updated, images: [item.image, ...bodyImages(item.slug)] })),
     ...blogPosts.map((item) => ({ path: `/blog/${item.slug}`, lastmod: item.date, images: [item.image] })),
   ]
 
@@ -51,7 +52,7 @@ export function sitemapFiles() {
     {
       name: "category-sitemap.xml",
       label: "Kategori blog",
-      entries: groupByCategory(sortedBlogPosts).map((main): Entry => ({
+      entries: groupByCategory(publishedPosts()).map((main): Entry => ({
         path: `/blog/kategori/${main.slug}`,
         lastmod: main.posts.map((post) => updatedOf(post.slug, post.date)).sort().at(-1),
       })),

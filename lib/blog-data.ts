@@ -1,5 +1,6 @@
 
 import { blogArticles } from "@/data/blog-articles"
+import { isPublished } from "@/lib/blog-schedule"
 
 export type BlogPost = {
   title: string
@@ -143,8 +144,9 @@ export const blogPosts: BlogPost[] = [
   },
 ]
 
-// Urutkan artikel dari tanggal terbaru
-export const sortedBlogPosts: BlogPost[] = [...blogArticles, ...blogPosts].sort(
-  (a, b) =>
-    new Date(b.date).getTime() - new Date(a.date).getTime()
-)
+// Semua artikel yang sudah waktunya terbit, dari tanggal terbaru.
+export const publishedPosts = (): BlogPost[] =>
+  [...blogArticles, ...blogPosts]
+    .filter(isPublished)
+    .map(({ title, excerpt, image, category, date, readTime, slug }) => ({ title, excerpt, image, category, date, readTime, slug }))
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())

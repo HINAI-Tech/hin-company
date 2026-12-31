@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Calendar, Clock, ArrowRight } from "lucide-react"
 import Link from "next/link"
 import { setBlogFilter, useBlogFilter, useBlogFilterFromUrl } from "@/lib/blog-filter"
-import { sortedBlogPosts } from "@/lib/blog-data"
+import { useBlogPosts } from "@/components/blog/blog-posts-provider"
 import { mainCategory } from "@/lib/blog-categories"
 
 const INITIAL_POSTS = 6
@@ -30,6 +30,7 @@ function formatDate(date: string) {
 }
 
 export function BlogGrid() {
+  const sortedBlogPosts = useBlogPosts()
   const [showAll, setShowAll] = useState(false)
 
   const { query, category } = useBlogFilter()
@@ -46,7 +47,7 @@ export function BlogGrid() {
       const text = `${post.title} ${post.excerpt} ${post.category} ${main}`.toLowerCase()
       return words.every((word) => text.includes(word))
     })
-  }, [query, category])
+  }, [query, category, sortedBlogPosts])
 
   const visiblePosts = showAll || isFiltered
     ? posts
