@@ -355,6 +355,80 @@ export const blogArticles: BlogArticle[] = [
     ]
   },
   {
+    "title": "Cara Membuat Undangan Digital Pernikahan: Isi, Contoh Kata-Kata, dan Cara Mengirimnya",
+    "excerpt": "Panduan membuat undangan digital pernikahan dari nol, lengkap dengan isi yang wajib ada, contoh kata-kata WhatsApp, cara mengatur RSVP, dan jadwal mengirim.",
+    "image": "/blog-img/cara-membuat-undangan-digital-pernikahan.webp",
+    "imageAlt": "Ilustrasi ponsel menampilkan undangan pernikahan digital dikelilingi bunga dan amplop",
+    "category": "Tips Digital",
+    "date": "2027-01-02",
+    "updated": "2027-01-02",
+    "readTime": 10,
+    "slug": "cara-membuat-undangan-digital-pernikahan",
+    "keywords": [
+      "cara membuat undangan digital",
+      "undangan digital pernikahan",
+      "contoh kata-kata undangan WhatsApp",
+      "undangan pernikahan online",
+      "RSVP undangan"
+    ],
+    "links": [
+      "waspada-undangan-apk-di-whatsapp",
+      "cara-membuat-qr-code-yang-gampang-dipindai",
+      "formulir-online-yang-tidak-ditinggalkan"
+    ]
+  },
+  {
+    "title": "Cara Memilih Aplikasi Kasir untuk Toko dan UMKM: 10 Hal yang Dicek Sebelum Membayar",
+    "excerpt": "Jangan pilih aplikasi kasir dari iklannya. Cek 10 hal ini, hitung biaya tiga tahunnya, lalu uji dengan transaksi tokomu sendiri sebelum membayar.",
+    "image": "/blog-img/cara-memilih-aplikasi-kasir.webp",
+    "imageAlt": "Ilustrasi meja kasir dengan layar penjualan, pemindai barcode, printer struk, dan daftar periksa",
+    "category": "Kasir & Toko",
+    "date": "2027-01-02",
+    "updated": "2027-01-02",
+    "readTime": 10,
+    "slug": "cara-memilih-aplikasi-kasir",
+    "keywords": [
+      "cara memilih aplikasi kasir",
+      "aplikasi kasir untuk toko",
+      "aplikasi kasir UMKM",
+      "aplikasi kasir offline",
+      "aplikasi kasir sekali bayar"
+    ],
+    "links": [
+      "tanda-warung-butuh-aplikasi-kasir",
+      "aplikasi-tetap-jalan-saat-internet-mati",
+      "cara-daftar-qris-untuk-usaha",
+      "printer-struk-58-atau-80-mm",
+      "cara-stok-opname-toko",
+      "jasa-pembuatan-aplikasi-custom",
+      "cara-menghitung-hpp-dan-harga-jual",
+      "cara-backup-data-usaha-321"
+    ]
+  },
+  {
+    "title": "Template Website atau Desain Custom? Cara Memilih yang Pas untuk Usahamu",
+    "excerpt": "Template lebih cepat dan hemat, custom lebih leluasa. Kenali perbedaannya, hitung biayanya, lalu jawab 7 pertanyaan untuk memilih yang cocok bagi usahamu.",
+    "image": "/blog-img/template-website-atau-desain-custom.webp",
+    "imageAlt": "Ilustrasi dua bingkai website berdampingan, satu tersusun dari balok jadi dan satu dari gambar rancangan",
+    "category": "Pembuatan Website",
+    "date": "2027-01-02",
+    "updated": "2027-01-02",
+    "readTime": 10,
+    "slug": "template-website-atau-desain-custom",
+    "keywords": [
+      "template website atau custom",
+      "perbedaan template website dan custom",
+      "template website untuk usaha",
+      "website custom",
+      "cara memilih template website"
+    ],
+    "links": [
+      "perbedaan-domain-dan-hosting",
+      "berapa-biaya-pembuatan-website-faktor-yang-memengaruhi-harga",
+      "cara-foto-produk-pakai-hp"
+    ]
+  },
+  {
     "title": "Cara Memulai Usaha Rumahan Modal Kecil Tanpa Buru-Buru Besar",
     "excerpt": "Uji dulu, baru beli peralatan. Ini cara memilih ide, menghitung modal dan titik impas, serta rencana 30 hari untuk usaha dari rumah.",
     "image": "/blog-img/cara-memulai-usaha-rumahan-modal-kecil.webp",
